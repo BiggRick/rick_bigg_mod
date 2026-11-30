@@ -1,0 +1,16 @@
+//PREEMPTIVE SIGHT//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI799.spl" "override"
+	SAY NAME1 "Preemptive Sight"
+	SAY UNIDENTIFIED_DESC 
+"Preemptive Sight
+Level: 7
+School: Divination
+Range: Personal
+Duration: 5 rounds
+Casting Time: 6
+Area of Effect: 30' radius
+Saving Throw: None
+
+By casting this spell, the wizard opens their mind to the immediate currents of fate and shares this precognitive vision with all nearby allies, granting them an uncanny foresight of enemy maneuvers that bestows a +10 bonus to THAC0 and increases their critical hit chance by 10% for the duration of the spell.
+"
+SAY 0xfe "Preemptive Sight"

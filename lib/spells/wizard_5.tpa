@@ -1,4 +1,3 @@
-/*
 //SPELL SHIELD//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI519.spl" "override"
 	SAY NAME1 "Spell Shield"
@@ -16,7 +15,6 @@ When this spell is cast the wizard is protected from the next magical attack aga
 
 The spells that Spell Shield protects the wizard from are: Spell Thrust, Abjure Defense, Pierce Magic, Unraveling Gaze, Khelben's Warding Whip, Pierce Shield, and Spellstrike.
 "
-*/
 
 //CONJURE LESSER ELEMENTAL//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI599.spl" "override"
@@ -184,7 +182,7 @@ This spell conjures an acid shield around the caster. This shield protects the c
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI598.spl" "override"
 	SAY NAME1 "Mass Luck"
 	SAY UNIDENTIFIED_DESC 
-"Luck
+"Mass Luck
 Level: 5
 School: Divination
 Range: Personal
@@ -194,6 +192,26 @@ Area of Effect: 30' radius
 Saving Throw: None
 
 When this spell is cast, allies are lucky in everything that they do for the next 5 turns. The affected characters receive a 5% or +1 bonus to all of their actions. This includes saving throws, to hit chances, damage rolls, thieving skills, etc. Multiple castings of this spell are not cumulative.
+"
+
+
+
+
+//ORACLE//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI515.spl" "override"
+	SAY NAME1 "Oracle"
+	SAY UNIDENTIFIED_DESC 
+"Oracle
+Level: 5
+School: Divination
+Range: Personal
+Duration: Instant
+Casting Time: 5
+Area of Effect: 30' radius
+Saving Throw: None
+
+When this spell is cast, an area roughly 30 feet in radius around the caster will be affected. The following illusion spells in this area will be dispelled: Reflected Image, Invisibility, Blur, Mirror Image, Ghost Armor, Invisibility Sphere, Improved Invisibility, Shadow Door, Pixie Dust, Illusionary Monsters, Project Image, Mass Invisibility, Mislead, Simulacrum.
+This spell only affects one's enemies. and magic resistance does not affect this spell.
 "
 
 
@@ -210,7 +228,7 @@ Casting Time: 5
 Area of Effect: 1 creature
 Saving Throw: Spell negates
 
-The Domination spell enables the caster to control the actions of any one creature while the spell is in effect. This control is maintained through a telepathic link between the caster and the victim. The target gets a saving throw vs. spell at -2 (-3 at 12th, -4 at 14th) in order to avoid the effect.
+The Domination spell enables the caster to control the actions of any one creature while the spell is in effect. This control is maintained through a telepathic link between the caster and the victim. The target gets a saving throw vs. spell at -2 in order to avoid the effect.
 "
 
 
@@ -310,7 +328,8 @@ Casting Time: 5
 Area of Effect: 30' radius
 Saving Throw: None
 
-Surges of negative energy render all hostile living creatures in the spell's area fatigued, as if they haven't rested in a day. Additionally, their Strength is reduced by 1 and their movement rate is decreased by 25%. Multiple castings of this spell are cumulative."
+Surges of negative energy render all hostile living creatures in the spell's area fatigued, as if they haven't rested in a day. Additionally, their Strength is reduced by 1 and their movement rate is decreased by 25%. Multiple castings of this spell are cumulative.
+Undead suffer no effect from this spell."
 
 
 
@@ -346,7 +365,7 @@ Casting Time: 5
 Area of Effect: 1 creature
 Saving Throw: Polymorph negates
 
-Polymorph Other is a powerful magic that alters the form of the creature affected. The target's mental attributes are not affected and they do not receive the special abilities of the new form, but physical attributes are changed to adhere to the new form and the affected creature loses any special abilities it had in its original form. This particular version of the spell will transform the recipient into a squirrel unless a save vs. polymorph is made successfully. The save is made at -1 penalty at level 12th and -2 at level 14th.
+Polymorph Other is a powerful magic that alters the form of the creature affected. The target's mental attributes are not affected and they do not receive the special abilities of the new form, but physical attributes are changed to adhere to the new form and the affected creature loses any special abilities it had in its original form. This particular version of the spell will transform the recipient into a squirrel unless a save vs. polymorph is made successfully. The save is made at -2 penalty at level 12th and -4 at level 14th.
 
 Note that all clothes and equipment that the target was wearing will mold into the new form. However, they will return to their previous state once the target dies or the effects are dispelled."
 
@@ -368,5 +387,50 @@ Area of Effect: 1 creature
 Saving Throw: None
 
 When this spell is cast on a creature, it enchants any weapons they are currently wielding. For the duration of the spell, those weapons are treated as having a +3 enchantment for the purpose of determining what they can hit. The weapons also grant a +3 bonus to THAC0 and damage. This effect cannot be dispelled by Dispel Magic."
+
+
+
+
+
+//MATICK'S FORCE MISSILES//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI431.spl" "override"
+	SAY NAME1 "Matick's Force Missiles"
+	SAY UNIDENTIFIED_DESC 
+"Mordenkainen's Force Missiles
+Level: 5
+School: Invocation
+Range: Long
+Duration: Instant
+Casting Time: 5
+Area of Effect: 2-ft. radius
+Saving Throw: Special
+
+This spell createsfive brilliant globes of magical energy that streak forth from the caster's hand to unerringly strike its target, much like a Magic Missile spell. Each missile inflicts 2d4+2 points of damage to the target and then bursts in a 2-ft. radius concussive blast that inflicts 10 point of damage. Creatures taking damage can attempt a Save vs. Breath at -4 to halve the concussion damage, but the impact of the missile itself allows no Saving Throw."
+
+
+
+
+//DARTS OF BONE//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI627.spl" "override"
+	SAY NAME1 "Darts of Bone"
+	SAY UNIDENTIFIED_DESC 
+"Darts of Bone
+Level: 5
+School: Necromancy
+Range: Personal
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: The caster
+Saving Throw: None
+
+This spell creates twenty darts that can be used by the caster and cannot be unequipped so long as the spell is in effect. The darts are +3, do 1d4+3 missile damage plus 1d8 cold damage; a creature struck by a dart must save vs. Wand at -2 or have -1 penalty to Strength for 5 rounds. The caster's weapon proficiency with darts (or lack thereof) has no effect on the darts' chances to hit a target, but he has +4 THAC0 bonus nd can throw up to five darts per round. Undead and Golems are immune to the cold damage and to the strength drain."
+
+
+
+
+
+
+
+
 
 
