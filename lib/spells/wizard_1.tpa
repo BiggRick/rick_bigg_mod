@@ -94,6 +94,8 @@ At higher levels:
 - the damage increases by 1d8 every two levels, up to 5d8 at 9th level
 - the strength drain increases by one point every four level, up to three at 9th level
 - the saving throws are made at -1 penalty at 5th level and -2 penalty at 9th
+
+Undead suffer no effect from this spell.
 "
 
 
@@ -297,19 +299,3 @@ This spell transports the caster to any place within sight. When the spell is ca
 
 
 
-
-//FIND TRAPS//
-COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI297.spl" "override"
-	SAY NAME1 "Find Traps"
-	SAY UNIDENTIFIED_DESC 
-"Find Traps
-Level: 1
-School: Divination
-Range: Personal
-Duration: 5 turns
-Casting Time: 1
-Area of Effect: 30' radius
-Saving Throw: None
-
-When a wizard casts a find traps spell, all traps - concealed normally or magically - of magical or mechanical nature become apparent to him. Once per round, all traps within a 30 foot radius of the caster will be revealed. A trap is any device or magical ward that meets three criteria: it can inflict a sudden or unexpected result, the spellcaster would view the result as undesirable or harmful, and the creator specifically intended the harmful or undesirable result as such. Thus, traps include glyphs and similar spells or devices.
-"

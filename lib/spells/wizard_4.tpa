@@ -270,9 +270,9 @@ This spell is similar to the Invisibility spell, but the recipient is able to at
 
 
 
-//WRAITHFORM//
+//SHADOWFORM//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI315.spl" "override"
-	SAY NAME1 "Wraithform"
+	SAY NAME1 "Shadowform"
 	SAY UNIDENTIFIED_DESC 
 "Wraithform 
 Level: 4
@@ -283,7 +283,7 @@ Casting Time: 1
 Area of Effect: The caster
 Saving Throw: None 
 
-When this spell is cast, the wizard and all of <PRO_HISHER> gear become insubstantial. The caster is subject only to magical or special attacks, including those by weapons of +1 or better enchantment, or by creatures otherwise able to affect those struck only by magical weapons. The wizard also gains 50% physical resistance to damage, 25% resistance to cold damage and immunity to poison and disease. He also gains a 25% bonus to hide in shadows. While in wraithform, the caster cannot attack.
+When this spell is cast, the wizard and all of <PRO_HISHER> gear become insubstantial. The caster is subject only to magical or special attacks, including those by weapons of +1 or better enchantment, or by creatures otherwise able to affect those struck only by magical weapons. The wizard also gains +5 Armor Class, 25% resistance to cold and acid damage and immunity to poison and disease. He also gains a 40% bonus to hide in shadows. While in shadowform, the caster cannot attack.
 "
 
 
@@ -361,6 +361,7 @@ Area of Effect: Target, and enemies within 5'
 Saving Throw: Death negates
 
 This spell causes a major disease and weakness in a creature. Every 2 rounds the afflicted individual must make a saving throw vs. death at -4 or suffer additional -2 penalty to strength, dexterity, constitution, and charisma (up to -8 to all stats). The effects of this spell will persist until the creature receives a Cure Disease spell, or the spell duration expires. This spell ignores magic resistance.
+Undead suffer no effect from this spell.
 "
 
 
@@ -418,5 +419,66 @@ Saving Throw: None
 
 When a wizard casts this powerful spell upon himself, an outer skin of stone will emerge from the ground, completely covering and shielding him. This skin is, of course, magical and will hinder the wizard in no way. The effect of this is to protect the wizard from physical attacks such as melee weapons and projectiles. One skin is gained for every two levels of the caster. For example, a 10th level wizard would receive 5 skins while a 20th level wizard would receive 10. For each skin the wizard possesses, the spell will stop one attack, so a 10th level wizard would be protected from the first 5 attacks made against him, but the sixth would affect him normally. The skins will remain on the wizard until he is affected by a dispel magic, all of the skins are removed due to physical attacks, or the spell duration expires.
 "
+
+
+//WIZARD EYE//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI425.spl" "override"
+	SAY NAME1 "Wizard Eye"
+	SAY UNIDENTIFIED_DESC 
+"Wizard Eye
+Level: 4
+School: Divination
+Range: Short
+Duration: 8 hours
+Casting Time: 1 round
+Area of Effect: Special
+Saving Throw: None
+
+When this spell is employed, the wizard creates an invisible sensory organ that sends him visual information. The wizard eye can see with normal vision up to 60 feet away in brightly lit areas. Enemies within sight of the eye have minus 50% to hide in shadows and move silently. The wizard eye can travel in any direction as long as the spell lasts. It has substance and a form that can be detected (by a Detect Invisibility spell, for instance). Solid barriers prevent the passage of a wizard eye. The powers of the eye cannot be enhanced by other spells or items. The caster is subject to any gaze attack met by the eye. A successful dispel cast on the wizard or eye ends the spell.
+
+The eye can cast the following spells two times each Detect Weakness, Detect Invisibility and Detect Illusion.
+"
+
+
+
+
+//UNVEILING SIGHT//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI424.spl" "override"
+	SAY NAME1 "Unveiling Sight"
+	SAY UNIDENTIFIED_DESC 
+"Unveiling Sight
+Level: 4
+School: Divination
+Range: Personal
+Duration: 5 rounds
+Casting Time: 1
+Area of Effect: Special
+Saving Throw: None
+
+When this divination is cast, the wizard's vision pierces through shadows and magical concealment, immediately revealing all invisible or hidden enemies within sight. For the next 5 rounds, no foe can remain concealed from the caster's gaze, granting the entire party immunity to backstabs; additionally, the spell automatically disarms all traps within the caster's line of sight.
+"
+
+
+
+
+
+//LANCE OF DISRUPTION//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI327.spl" "override"
+	SAY NAME1 "Lance of Disruption"
+	SAY UNIDENTIFIED_DESC 
+"Lance of Disruption
+Level: 4
+School: Invocation
+Range: Long
+Duration: Instant
+Casting Time: 4
+Area of Effect: Special
+Saving Throw: Spell half
+
+This spell shoots a lance of force, which travels from the caster to a specified point 100 ft. in the distance. Any creatures in the lance's path take 8d8 points of magical damage. Victims can save vs. Spell at -4 for half damage. Undead are especially vulnerable and take and additional 4d8 damage from this spell.
+"
+
+
+
 
 

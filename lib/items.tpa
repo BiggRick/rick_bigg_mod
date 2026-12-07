@@ -131,114 +131,21 @@ Weight: 0"
 
 
 
-//JAHEIRA'S GIRDLE - 0//
-COPY "weidu_external/rick_bigg_mod/workspace/items/BDBELT02.itm" "override"
-	SAY NAME1 "Girdle"
-	SAY UNIDENTIFIED_DESC "Girdles are generally similar to belts. Unlike belts, girdles are not used to hold up pants and dungarees, but to carry pouches, scabbards, and the like. 
-
-STATISTICS:
-
-Weight: 2"
-
-
-	SAY NAME2 "Jaheira's Girdle"
-	SAY DESC "This is Jaheira's Girdle, a legacy from her druid masters. It will protect her in the quest for balance.
-
-STATISTICS:
-
-Equipped abilities:
-– Protects against critical hits
-- Armor Class: +1
-- Saving Throws: +1
-
-Weight: 2" 
-
-
-
-
-//MYR'CUTIO'S BARDIC CHAIN +1 - 0//
-COPY "weidu_external/rick_bigg_mod/workspace/items/X#GARCH.itm" "override"
-	SAY NAME1 "Chain Mail"
-	SAY UNIDENTIFIED_DESC "Chain mail is made of interlocking metal rings. It is always worn over a layer of padded fabric or soft leather to prevent chafing and lessen the impact of blows. 
-
-STATISTICS:
-
-Armor Class: 5 (3 vs. slashing, 7 vs. crushing)
-Requires:
- 8 Strength
-
-Weight: 40"
-
-
-	SAY NAME2 "Myr'Cutio's Bardic Chain +1"
-	SAY DESC "This bardic chainmail has an illustrious past, being the armor of the noted half-elven bard Myr'Cutio. He wandered the Realms seeking adventure, and so restless was his nature that on his death his spirit, and those of his companions, continued to roam...
-
-Until they were put to rest by the party of <CHARNAME>, that is. Adventurers tend not to have respect for noteworthy figures of the past. Still, the armor is yours: lightweight, shiny and stylish. What more could Garrick hope for?
-
-STATISTICS:
-
-Equipped abilities:
-- Armor Class: 4 (2 vs. slashing, 6 vs. crushing)
-- Does not interfere with arcane spellcasting
-
-Requires: 8 Strength
-
-Weight: 20" 
-
-
-
-
-
-//MYR'CUTIO'S BARDIC CHAIN +2 - 0//
-COPY "weidu_external/rick_bigg_mod/workspace/items/X#GARCH2.itm" "override"
-	SAY NAME1 "Chain Mail"
-	SAY UNIDENTIFIED_DESC "Chain mail is made of interlocking metal rings. It is always worn over a layer of padded fabric or soft leather to prevent chafing and lessen the impact of blows. 
-
-STATISTICS:
-
-Armor Class: 5 (3 vs. slashing, 7 vs. crushing)
-Requires:
- 8 Strength
-
-Weight: 40"
-
-
-	SAY NAME2 "Myr'Cutio's Bardic Chain +2"
-	SAY DESC "This bardic chainmail has an illustrious past, being the armor of the noted half-elven bard Myr'Cutio. He wandered the Realms seeking adventure, and so restless was his nature that on his death his spirit, and those of his companions, continued to roam...
-
-Until they were put to rest by the party of <CHARNAME>, that is. Adventurers tend not to have respect for noteworthy figures of the past. Still, the armor is yours: lightweight, shiny and stylish. What more could Garrick hope for?
-
-This armor was further improved by Halbazzer Drin of the Sorcerous Sundries store in Baldur's Gate. Combination with a pair of golden pantaloons has afforded an increased measure of protection, while keeping the suit as fashionable as ever.
-
-STATISTICS:
-
-Equipped abilities:
-- Armor Class: 3 (1 vs. slashing, 5 vs. crushing)
-- Does not interfere with arcane spellcasting
-
-Requires: 7 Strength
-
-Weight: 15" 
-
-
-
-
-
 
 //ILVASTARR FAMILY SHIELD +1 - 0//
 COPY "weidu_external/rick_bigg_mod/workspace/items/x#ajshld.itm" "override"
 	SAY NAME1 "Medium Shield"
-	SAY UNIDENTIFIED_DESC "A medium shield is carried in the same manner as a small shield.  Its weight prevents the character from using his shield hand for anything other than carrying the medium shield.  Medium shields are usually made of metal, range from 3'-4' in diameter, and can be of any shape, from round to square to a spread dragon's wings.  A typical medieval shield resembles a triangle with one point facing downward.
+	SAY UNIDENTIFIED_DESC "A large shield inlaid with a golden griffin. This shield, also known as the kite or tower shield, is a massive metal shield reaching nearly from the chin to the toe of the user. It must be firmly fastened to the forearm and the shield hand must firmly grip it at all times. Naturally, this precludes use of the shield hand for anything but holding the body shield in place. Strangely enough, this shield feels unusually light for its size.
 
 STATISTICS:
 
 Equipped abilities:
-– Armor Class: +1
+– Armor Class: +1, an extra +1 vs. missile attacks
 
 Requires:
- 12 Strength
+ 15 Strength
 
-Weight: 7"
+Weight: 15"
 
 
 	SAY NAME2 "Ilvastarr Family Shield +1"
@@ -247,12 +154,12 @@ Weight: 7"
 STATISTICS:
 
 Equipped Abilties:
-- Armor Class: +2, an extra +2 vs. missile attacks
+- Armor Class: +2, an extra +3 vs. missile attacks
 
 Requires:
- 12 Strength
+ 15 Strength
 
-Weight: 7"
+Weight: 12"
 
 
 

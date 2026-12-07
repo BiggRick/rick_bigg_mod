@@ -168,7 +168,7 @@ Weight: 10
 
 
 
-//ASHEN CHAIN +3 - 7000mo//
+//WYVERN SCALE - 6500mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/CHAN17.itm" "override"
 	SAY NAME1 "Chain Mail"
 	SAY UNIDENTIFIED_DESC "Chain mail is made of interlocking metal rings. It is always worn over a layer of padded fabric or soft leather to prevent chafing and lessen the impact of blows. 
@@ -182,15 +182,15 @@ Requires:
 
 Weight: 40"
 
-	SAY NAME2 "Ashen Chain +3"
-	SAY DESC "Instead of metal strips, this armor uses wyvern scales bound to a chain backing by means of a magical fire. The resulting armor is ash-gray in color and more flexible than standard chain mail. A ranger, Usher Skacan, made this armor after slaying several wyverns that were killing all the deer and elk in his forest.
+	SAY NAME2 "Wyvern Scale"
+	SAY DESC "Forged from the tough, overlapping scales of a wyvern, this armor offers superior protection compared to traditional plate mail, resists rust, and grants the wearer protection against poison. Expertly crafted by Taerom Fuiruim of Beregost, its remarkably light weight and low encumbrance make it a prized possession for any seasoned adventurer.
 
 STATISTICS:
 
 Equipped abilities:
 – Poison damage resistance: +50%
 
-Armor Class: 2 (0 vs. slashing, 1 vs. piercing and missile)
+Armor Class: 3 (1 vs. slashing, 2 vs. piercing and missile)
 Speed Factor: -1
 Requires:
  9 Strength

@@ -17,6 +17,24 @@ This spell grants an unnatural perception of things to come. Once Clairvoyance i
 
 
 
+//DETECT ILLUSIONS//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI322.spl" "override"
+	SAY NAME1 "Detect Illusions"
+	SAY UNIDENTIFIED_DESC 
+"Detect Illusions
+Level: 3
+School: Divination
+Range: Long
+Duration: Instant
+Casting Time: 3
+Area of Effect: 30' radius
+Saving Throw: None
+
+When this spell is cast at a point designated by the wizard, an area roughly 30 feet in radius will be affected. The following illusion spells will be removed: Reflected Image, Blur, Invisibility, Mirror Image, Ghost Armor, Invisibility Sphere, Improved Invisibility, Pixie Dust, Shadow Door, Mass Invisibility. This spell only affects one's enemies. and magic resistance does not affect this spell.
+"
+
+
+
 
 //CONFUSION//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI401.spl" "override"
@@ -73,6 +91,7 @@ Saving Throw: None
 
 This spell confers invisibility upon all friendly creatures within 10 feet of the caster. Creatures leaving the area are still subject to the spell's effect; those entering the area after the casting is completed are not. If an affected creature makes an attack, they will negate the invisibility only for themselves. The spell otherwise lasts for 5 turn.
 "
+
 
 
 
@@ -156,6 +175,8 @@ Saving Throw: Spell partial
 When this spell is cast, the target loses 3 hit points for every caster level, to a maximum drain of 30 for a 10th level caster. These hit points are added to the caster's current hit points, with any hit points over the caster's normal maximum treated as temporary additional hit points. The temporary hit points last for 1 turn.
 
 Note that this spell may not be cast multiple times to radically increase the caster's hit points. The caster must wait for the first Vampiric Bite spell to run its course before casting another.
+
+Undead suffer no effect from this spell.
 "
 
 
