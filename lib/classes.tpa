@@ -209,11 +209,11 @@ Requires at least 13 Wisdom." )
     SET $class_new_description( "TRANSMUTER" ) = RESOLVE_STR_REF ( "TRANSMUTER: A Mage who specializes in magic that alters physical reality.
 
 Advantages:
-– Receives a +15% bonus when scribing scrolls from the Alteration school.
-– Receives a +2 bonus when making Saving Throws against spells from the Alteration school.
-– Targets suffer a -2 penalty when making Saving Throws against spells from the Alteration school.
+– Receives a +15% bonus when scribing scrolls from the Transmutation school.
+– Receives a +2 bonus when making Saving Throws against spells from the Transmutation school.
+– Targets suffer a -2 penalty when making Saving Throws against spells from the Transmutation school.
 - +1 to hit and damage rolls with any weapon. This increases to +2 at 12th level.
-- Learns the following Alteration spells upon learning a new spell level:
+- Learns the following Transmutation spells upon learning a new spell level:
   - 3rd Level - Blindness
   - 5th Level - Haste
   - 7th Level - Teleport Field
@@ -225,7 +225,7 @@ Advantages:
 
 Disadvantages:
 – Receives a -15% penalty when scribing scrolls from other schools.
-- Must memorize at least one Alteration spell per level.
+- Must memorize at least one Transmutation spell per level.
 
 Requires at least 13 Dexterity." )
 

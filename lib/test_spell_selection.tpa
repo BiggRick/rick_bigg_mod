@@ -1,0 +1,262 @@
+LOAD_TRA ~stratagems/lang/english/mage.tra~
+LOAD_TRA ~stratagems/lang/english/shared.tra~
+
+OUTER_SET SFO_batch_mode_component_number=100
+INCLUDE ~stratagems/sfo2e/batch_mode.tpc~
+
+OUTER_SPRINT rbm_test_original_mod_folder "%MOD_FOLDER%"
+OUTER_SPRINT MOD_FOLDER stratagems
+INCLUDE ~stratagems/lib/always.tph~
+OUTER_SPRINT component_loc mage
+COPY_EXISTING ~SPWI711.SPL~ ~override~
+	WRITE_LONG 0x34 6
+BUT_ONLY
+
+LAF run STR_VAR file=mage location=mage version=1 END
+OUTER_SPRINT component_loc priest
+LOAD_TRA ~stratagems/lang/english/priest.tra~
+LOAD_TRA ~stratagems/lang/english/shapeshift.tra~
+LAF run STR_VAR file=priest location=priest version=1 tra=priest END
+
+OUTER_SPRINT MOD_FOLDER "%rbm_test_original_mod_folder%"
+LAF include STR_VAR file=mage_shared.tph locbase=~lib/borrowed_from_stratagems~ END
+LAF include STR_VAR file=priest_shared.tph locbase=~lib/borrowed_from_stratagems~ END
+OUTER_SPRINT MOD_FOLDER stratagems
+
+DEFINE_ACTION_MACRO rbm_read_in_spell_choices BEGIN
+	ACTION_IF !VARIABLE_IS_SET ~rbm_spell_choices_read_%type%~ BEGIN
+		OUTER_SPRINT rbm_choice_root ~rick_bigg_mod/2da/borrowed_from_stratagems/%type%_spellchoices~
+		OUTER_SET rbm_choice_file_count=0
+		OUTER_SET ~macro_read_in_%type%_spell_choices~=1
+
+		ACTION_CLEAR_ARRAY spell_choices_array
+		ACTION_BASH_FOR ~%rbm_choice_root%~ ~.*\.2da~ BEGIN
+			ACTION_TO_LOWER BASH_FOR_RES
+			OUTER_SPRINT $spell_choices_array("%BASH_FOR_RES%") "%rbm_choice_root%"
+		END
+		ACTION_PHP_EACH spell_choices_array AS rbm_resref=>rbm_folder BEGIN
+			OUTER_SPRINT rbm_choice_file ~%rbm_folder%/%rbm_resref%.2da~
+			OUTER_SET rbm_choice_file_count+=1
+			ACTION_IF debug_variable=2 BEGIN
+				PRINT ~Rick & Bigg loading %type% spell choices from %rbm_choice_file%~
+			END
+			COPY - ~%rbm_choice_file%~ nowhere
+				SPRINT kit ~%rbm_resref%~
+				TO_LOWER kit
+				LPF read_variable_array RET_ARRAY array_data END
+				PHP_EACH array_data AS rbm_spell_level=>data BEGIN
+					PATCH_IF IS_AN_INT rbm_spell_level BEGIN
+						LPF spell_read_in_substitutions STR_VAR data RET data END
+						SPRINT $spell_choices(~%type%~ ~%kit%~ ~%rbm_spell_level%~) ~%data%~
+						PATCH_IF "%type%" STRING_EQUAL_CASE mage BEGIN
+							SPRINT $spell_choices_mage(~%kit%~ ~%rbm_spell_level%~) ~%data%~
+						END
+					END
+				END
+			BUT_ONLY
+		END
+		ACTION_IF rbm_choice_file_count=0 BEGIN
+			FAIL ~No local %type% spell-choice tables were found in %rbm_choice_root%.~
+		END
+		OUTER_SET ~rbm_spell_choices_read_%type%~=1
+	END
+END
+
+DEFINE_ACTION_MACRO rbm_read_in_individual_spell_choices BEGIN
+	ACTION_IF !VARIABLE_IS_SET ~rbm_individual_spell_choices_read_%type%~ BEGIN
+		ACTION_CLEAR_ARRAY individual_choices_read_in
+		OUTER_SPRINT rbm_saved_mod_folder "%MOD_FOLDER%"
+		OUTER_SPRINT MOD_FOLDER "%rbm_test_original_mod_folder%"
+		OUTER_SET $individual_choices_read_in(~%type%~)=1
+		OUTER_SPRINT macro_tutuvar ""
+		ACTION_FOR_EACH macro_type IN spellchoice kit level alignment boolean variable BEGIN
+			COPY ~%MOD_FOLDER%/%type%/override/%macro_type%.2da~ ~%workspace%~
+				SPRINT slash "/"
+				REPLACE_TEXTUALLY "%slash%%slash%.*" ""
+				COUNT_2DA_COLS colcount
+				FOR (i=2;i<=colcount;i+=1) BEGIN
+					COUNT_2DA_ROWS i rowcount
+					FOR (j=0;j<rowcount;j+=1) BEGIN
+						READ_2DA_ENTRY j 0 i macro_name
+						READ_2DA_ENTRY j 1 i macro_data
+						FOR (k=2;k<i;k+=1) BEGIN
+							READ_2DA_ENTRY j k i temp
+							SPRINT macro_data ~%macro_data% %temp%~
+						END
+						INNER_PATCH_SAVE macro_data "%macro_data%" BEGIN
+							REPLACE_TEXTUALLY "|" " "
+						END
+						TO_UPPER macro_name
+						SPRINT $override(~%macro_type%~ ~%type%~ ~%macro_name%~) ~%macro_data%~
+					END
+				END
+			BUT_ONLY
+		END
+		OUTER_SPRINT MOD_FOLDER "%rbm_saved_mod_folder%"
+		OUTER_SET ~rbm_individual_spell_choices_read_%type%~=1
+	END
+END
+
+DEFINE_ACTION_FUNCTION rbm_include_defensive_spellchoices
+	STR_VAR caster_type="" spell_list=""
+BEGIN
+	OUTER_SPRINT rbm_saved_mod_folder "%MOD_FOLDER%"
+	OUTER_SPRINT MOD_FOLDER "%rbm_test_original_mod_folder%"
+	OUTER_SPRINT rbm_defensive_root ~lib/borrowed_from_stratagems/%caster_type%_spellchoices_defensive~
+	LAF include STR_VAR locbase="%rbm_defensive_root%" file="%spell_list%.tph" END
+	OUTER_SPRINT MOD_FOLDER "%rbm_saved_mod_folder%"
+END
+
+DEFINE_PATCH_FUNCTION rbm_assert_test_script
+	STR_VAR expected_class=""
+	RET script
+BEGIN
+	READ_ASCII 0x268 script
+	PATCH_IF !("%script%" STRING_MATCHES_REGEXP ~^tb#~ = 0) BEGIN
+		PATCH_FAIL ~Expected a Rick & Bigg test script beginning with tb#, but found %script%.~
+	END
+	PATCH_IF STRING_LENGTH "%script%" > 8 BEGIN
+		PATCH_FAIL ~The generated test script %script% exceeds the eight-character CRE script limit.~
+	END
+	READ_LONG 0x2b4 memorized_spell_count
+	PATCH_IF memorized_spell_count <= 0 BEGIN
+		PATCH_FAIL ~The test CRE assigned script %script% but has no memorized spells.~
+	END
+	LPF CRE_read_class RET actual_class=value END
+	PATCH_IF !("%actual_class%" STRING_EQUAL_CASE "%expected_class%") BEGIN
+		PATCH_FAIL ~Expected a %expected_class% test CRE, but found class %actual_class%.~
+	END
+END
+
+// SCS caches spell levels from spell.ids before this test patches SPWI711.SPL.
+OUTER_SET WIZARD_CHAOS_LEVEL=6
+
+COPY_EXISTING ~TRANZI.CRE~ ~override/RBMTRNZG.CRE~
+	LPF CRE_kit STR_VAR arguments=MAGESCHOOL_DIVINER END
+	LPF CRE_level_by_class STR_VAR arguments=~mage=>12~ END
+	LPF rbm_enforce_mage
+		STR_VAR filename="%SOURCE_RES%" arguments="accept_level"
+		RET spells level kit spell_list script
+	END
+	PATCH_IF level != 12 BEGIN
+		PATCH_FAIL ~The Diviner spell-selection test creature was not set to level 12.~
+	END
+	LPF count_spell_levels
+		STR_VAR spells prefix=~WIZARD_~
+		RET ct_0 ct_1 ct_2 ct_3 ct_4 ct_5 ct_6 ct_7 ct_8
+	END
+	PATCH_IF ct_4 <= 0 BEGIN
+		PATCH_FAIL ~The level-12 mage selection has no level-5 spells (counts by spell level: %ct_0% %ct_1% %ct_2% %ct_3% %ct_4% %ct_5% %ct_6% %ct_7% %ct_8%; spells: %spells%).~
+	END
+	PATCH_IF ct_5 <= 0 BEGIN
+		PATCH_FAIL ~The level-12 mage selection has no level-6 spells (counts by spell level: %ct_0% %ct_1% %ct_2% %ct_3% %ct_4% %ct_5% %ct_6% %ct_7% %ct_8%; spells: %spells%).~
+	END
+	LPF count_spell_levels
+		STR_VAR spells=~WIZARD_CHAOS~
+		RET ct_0 ct_1 ct_2 ct_3 ct_4 ct_5 ct_6 ct_7 ct_8
+	END
+	PATCH_IF ct_5 <= 0 || ct_6 > 0 BEGIN
+		PATCH_FAIL ~WIZARD_CHAOS was not allocated as a level-6 spell (level counts: %ct_0% %ct_1% %ct_2% %ct_3% %ct_4% %ct_5% %ct_6% %ct_7% %ct_8%).~
+	END
+	PATCH_IF INDEX("WIZARD_SHIELD" "%spells%") < 0 BEGIN
+		PATCH_FAIL ~The mage selection did not include the expected defensive Shield spell (spells: %spells%).~
+	END
+	PATCH_IF INDEX("WIZARD_CHAOS" "%spells%") < 0 BEGIN
+		PATCH_FAIL ~The Diviner spell-selection test did not select WIZARD_CHAOS (kit %kit%, list %spell_list%, spells: %spells%).~
+	END
+	PATCH_IF "%script%" STRING_EQUAL_CASE ~~ BEGIN
+		PATCH_FAIL ~The mage spell-selection test did not generate a script name.~
+	END
+	READ_ASCII 0x268 rbm_assigned_script
+	PATCH_IF !("%rbm_assigned_script%" STRING_EQUAL_CASE "%script%") BEGIN
+		PATCH_FAIL ~The generated mage script %script% was not assigned to the test CRE (found %rbm_assigned_script%).~
+	END
+	READ_LONG 0x2a0 rbm_known_spell_offset
+	READ_LONG 0x2a4 rbm_known_spell_count
+	READ_LONG 0x2b0 rbm_memorized_spell_offset
+	READ_LONG 0x2b4 rbm_memorized_spell_count
+	SET rbm_memorized_level5=0
+	SET rbm_memorized_level6=0
+	SET rbm_memorized_chaos_level6=0
+	SET rbm_memorized_shield=0
+	SPRINT rbm_memorized_resrefs ""
+	FOR (i=0;i<rbm_memorized_spell_count;i+=1) BEGIN
+		SET rbm_memorized_offset=rbm_memorized_spell_offset+(i*12)
+		READ_ASCII rbm_memorized_offset rbm_memorized_resref
+		SPRINT rbm_memorized_resrefs "%rbm_memorized_resrefs% %rbm_memorized_resref%"
+		PATCH_IF "%rbm_memorized_resref%" STRING_EQUAL_CASE ~SPWI114~ BEGIN
+			SET rbm_memorized_shield=1
+		END
+		FOR (j=0;j<rbm_known_spell_count;j+=1) BEGIN
+			SET rbm_known_offset=rbm_known_spell_offset+(j*12)
+			READ_ASCII rbm_known_offset rbm_known_resref
+			PATCH_IF "%rbm_known_resref%" STRING_EQUAL_CASE "%rbm_memorized_resref%" BEGIN
+				READ_SHORT rbm_known_offset+8 rbm_memorized_level
+				PATCH_IF rbm_memorized_level=4 BEGIN
+					SET rbm_memorized_level5+=1
+				END
+				PATCH_IF rbm_memorized_level=5 BEGIN
+					SET rbm_memorized_level6+=1
+					PATCH_IF "%rbm_memorized_resref%" STRING_EQUAL_CASE ~SPWI711~ BEGIN
+						SET rbm_memorized_chaos_level6=1
+					END
+				END
+			END
+		END
+	END
+	PATCH_IF rbm_memorized_level5=0 || rbm_memorized_level6=0 || !rbm_memorized_chaos_level6 || !rbm_memorized_shield BEGIN
+		PATCH_FAIL ~The serialized CRE memorized-spell table is missing a level-5 spell, level-6 spell, level-6 WIZARD_CHAOS, or Shield (counts: level5=%rbm_memorized_level5%, level6=%rbm_memorized_level6%, Chaos=%rbm_memorized_chaos_level6%, Shield=%rbm_memorized_shield%; resrefs:%rbm_memorized_resrefs%).~
+	END
+	LPF rbm_assert_test_script STR_VAR expected_class=MAGE RET script END
+	INNER_ACTION BEGIN
+		OUTER_SPRINT rbm_mage_script "%script%"
+	END
+BUT_ONLY
+
+COPY_EXISTING ~VICONI6.CRE~ ~override/RBMCLRC.CRE~
+	LPF rbm_enforce_priest STR_VAR arguments="accept_level" RET spells END
+	SPRINT rbm_cleric_spells "%spells%"
+	PATCH_IF INDEX("CLERIC_HOLD_PERSON" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_UNHOLY_BLIGHT" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_CURE_MODERATE_WOUNDS" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_CAUSE_MODERATE_WOUNDS" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_POISON" "%rbm_cleric_spells%") < 0 BEGIN
+		PATCH_FAIL ~The Cleric selection did not retain any non-defensive base-table spell (spells: %rbm_cleric_spells%).~
+	END
+	LPF rbm_assert_test_script STR_VAR expected_class=CLERIC RET script END
+	INNER_ACTION BEGIN
+		OUTER_SPRINT rbm_cleric_script "%script%"
+	END
+BUT_ONLY
+
+COPY_EXISTING ~CERND10.CRE~ ~override/RBMDRUD.CRE~
+	LPF rbm_enforce_priest STR_VAR arguments="accept_level" RET spells END
+	SPRINT rbm_druid_spells "%spells%"
+	PATCH_IF INDEX("DOOM" "%rbm_druid_spells%") < 0 && INDEX("CURE_LIGHT_WOUNDS" "%rbm_druid_spells%") < 0 && INDEX("CHARM_PERSON" "%rbm_druid_spells%") < 0 BEGIN
+		PATCH_FAIL ~The Druid selection did not retain any non-defensive base-table spell (spells: %rbm_druid_spells%).~
+	END
+	LPF rbm_assert_test_script STR_VAR expected_class=DRUID RET script END
+	INNER_ACTION BEGIN
+		OUTER_SPRINT rbm_druid_script "%script%"
+	END
+BUT_ONLY
+
+COPY_EXISTING ~GARRICK.CRE~ ~override/RBMBARD.CRE~
+	LPF rbm_enforce_mage STR_VAR filename="%SOURCE_RES%" arguments="accept_level" RET script END
+	LPF rbm_assert_test_script STR_VAR expected_class=BARD RET script END
+	INNER_ACTION BEGIN
+		OUTER_SPRINT rbm_bard_script "%script%"
+	END
+BUT_ONLY
+
+ACTION_IF !FILE_EXISTS_IN_GAME ~%rbm_mage_script%.bcs~ BEGIN
+	FAIL ~The generated mage script %rbm_mage_script%.bcs was not found in the game.~
+END
+ACTION_IF !FILE_EXISTS_IN_GAME ~%rbm_cleric_script%.bcs~ BEGIN
+	FAIL ~The generated Cleric script %rbm_cleric_script%.bcs was not found in the game.~
+END
+ACTION_IF !FILE_EXISTS_IN_GAME ~%rbm_druid_script%.bcs~ BEGIN
+	FAIL ~The generated Druid script %rbm_druid_script%.bcs was not found in the game.~
+END
+ACTION_IF !FILE_EXISTS_IN_GAME ~%rbm_bard_script%.bcs~ BEGIN
+	FAIL ~The generated Bard script %rbm_bard_script%.bcs was not found in the game.~
+END
+
+OUTER_SPRINT MOD_FOLDER "%rbm_test_original_mod_folder%"
+APPEND ~L_%EE_LANGUAGE%.lua~ ~rbmSpecSpellLists.divination["SPWI711"] = 6~
