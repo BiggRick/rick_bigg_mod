@@ -1,0 +1,15 @@
+//ABSOLUTE IMMUNITY//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI802.spl" "override"
+	SAY NAME1 "Mind Blank"
+	SAY UNIDENTIFIED_DESC 
+"Mind Blank
+Level: 8
+School: Abjuration
+Range: Personal
+Duration: 5 turns
+Casting Time: 8
+Area of Effect: 30' radius
+Saving Throw: None
+
+With a sharp gesture and an arcane word of power, the wizard weaves an impenetrable ward of psychic silence around the party, anchoring their sanity against the darkest intrusions of the mind. Mind Blank shields the caster's allies' minds from almost any mental effect—charm, feeblemind, confusion, fear, berserk, stun, paralyze, sleep, psionic blasts.
+"

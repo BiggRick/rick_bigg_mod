@@ -223,7 +223,7 @@ COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI506.spl" "override"
 Level: 5
 School: Enchantment
 Range: Short
-Duration: 1 turn
+Duration: 5 turns
 Casting Time: 5
 Area of Effect: 1 creature
 Saving Throw: Spell negates
