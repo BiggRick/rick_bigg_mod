@@ -299,3 +299,40 @@ This spell transports the caster to any place within sight. When the spell is ca
 
 
 
+
+
+//SLEEP//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI116.spl" "override"
+	SAY NAME1 "Dimension Door"
+	SAY UNIDENTIFIED_DESC 
+"Sleep
+Level: 1
+School: Enchantment
+Range: Long
+Duration: 5 rounds
+Casting Time: 1
+Area of Effect: 30' radius
+Saving Throw: Spell negates
+
+When a wizard casts a Sleep spell, he causes a comatose slumber to come upon one or more creatures. Creatures in the area of effect must make a saving throw vs. spell or fall asleep. Any further attempts to harm the targets will waken them. Opponents with more Hit Dice/levels than the caster, or more than 20, are unaffected by this spell. Elves and half-elves are particularly resistant to sleep effects, while the undead and certain other creatures such as dragons and elementals are completely immune to magically induced sleep.
+"
+
+
+
+
+
+//LARLOCH'S MINOR DRAIN//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI119.spl" "override"
+	SAY NAME1 "Larloch's Minor Drain"
+	SAY UNIDENTIFIED_DESC 
+"Larloch's Minor Drain
+Level: 1
+School: Necromancy
+Range: Long
+Duration: Special
+Casting Time: 1
+Area of Effect: 1 creature
+Saving Throw: None
+
+With this spell, the wizard drains the life force from a target and adds it to his own. The target creature suffers 2 points of damage, while the mage heals by the amount of damage inflicted. For every two extra levels of the caster, the draining is augmented by 2 points (up to a maximum of 10 points at 9th level). If the mage goes over his maximum hit point total with this spell, he loses it after 1 turn. This spell does not stack with itself.
+"

@@ -43,7 +43,7 @@ COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI419.spl" "override"
 	SAY UNIDENTIFIED_DESC 
 "Abjure Defense
 Level: 4
-School: Enchantment
+School: Anjuration
 Range: Long
 Duration: Instant
 Casting Time: 1

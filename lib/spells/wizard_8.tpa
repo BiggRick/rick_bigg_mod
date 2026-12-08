@@ -1,0 +1,286 @@
+//MIND BLANK//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI802.spl" "override"
+	SAY NAME1 "Mind Blank"
+	SAY UNIDENTIFIED_DESC 
+"Mind Blank
+Level: 8
+School: Abjuration
+Range: Personal
+Duration: 5 turns
+Casting Time: 8
+Area of Effect: 30' radius
+Saving Throw: None
+
+With a sharp gesture and an arcane word of power, the wizard weaves an impenetrable ward of psychic silence around the party, anchoring their sanity against the darkest intrusions of the mind. Mind Blank shields the caster's allies' minds from almost any mental effect—charm, feeblemind, confusion, fear, berserk, stun, paralyze, sleep, psionic blasts.
+"
+
+
+
+//MOMENT OF PRESCIENCE//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI808.spl" "override"
+	SAY NAME1 "Moment of Prescience"
+	SAY UNIDENTIFIED_DESC 
+"Moment of Prescience
+Level: 8
+School: Divination
+Range: Personal
+Duration: 5 rounds
+Casting Time: 1
+Area of Effect: Caster
+Saving Throw: None
+
+This spell grants an almost omniscient perception of things to come. For the duration of the spell the mage's armor class is set to -20 and additionally improved by 20 points; any save is made by the caster with a +20 bonus. Due to this spell's short casting time and duration, it is mainly used to buy the wizard a few rounds in the thick of intense combat.
+"
+
+
+
+
+//VISION OF ABSOLUTE CLARITY//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI896.spl" "override"
+	SAY NAME1 "Vision of Absolute Clarity"
+	SAY UNIDENTIFIED_DESC 
+"Vision of Absolute Clarity
+Level: 8
+School: Divination
+Range: Personal
+Duration: Instant
+Casting Time: 8
+Area of Effect: 30' radius
+Saving Throw: None
+
+Channeling the pure light of the Weave, the caster releases a pulse of absolute truth within a 30-foot radius, bypassing Magic Resistance to shatter deceit and free allies.
+Hostile illusions in the area are instantly dispelled, including Reflected Image, Invisibility, Blur, Mirror Image, Ghost Armor, Invisibility Sphere, Improved Invisibility, Shadow Door, Pixie Dust, Illusionary Monsters, Project Image, Mass Invisibility, Mislead, Simulacrum, and Illusionary Dragon.
+Simultaneously, allies in range are freed from movement and mind-affecting bindings (charm, confusion, domination, feeblemindedness, hold, paralysis, sleep, slow, stun). The pulse also ends Maze and breaks Imprisonment seals in the area, returning trapped creatures to their exact vanishing point."
+
+
+
+
+//MASS DOMINATION//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI895.spl" "override"
+	SAY NAME1 "Mass Domination"
+	SAY UNIDENTIFIED_DESC 
+"Mass Domination
+Level: 8
+School: Enchantment
+Range: Short
+Duration: 5 turns
+Casting Time: 8
+Area of Effect: 30' radius
+Saving Throw: Spell negates
+
+A masterwork of enchantment magic, this spell allows the caster to project an aura of overwhelming mental authority across a 30-foot radius, asserting command over surrounding minds.
+All hostile creatures within the area must make a Saving Throw vs. Spell at -2 or yield their free will, becoming linked to the caster through a powerful telepathic bond. For the duration of the spell, affected creatures act as completely obedient allies, following the caster's every command without hesitation.
+"
+
+
+
+
+//MAZE//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI813.spl" "override"
+	SAY NAME1 "Maze"
+	SAY UNIDENTIFIED_DESC 
+"Maze
+Level: 8
+School: Illusion
+Range: Medium
+Duration: Special
+Casting Time: 8
+Area of Effect: 1 creature
+Saving Throw: None
+
+An extradimensional space is brought into being upon utterance of a Maze spell. The subject vanishes into the shifting labyrinth of force planes for a period of time that is dependent upon its intelligence.
+
+Intelligence -- Time trapped in maze
+ under 3  --  eternity
+ 3 to 5 -- 10d4 rounds
+ 6 to 8 -- 5d4 rounds
+ 9 to 11 -- 4d4 rounds
+ 12 to 14  --  3d4 rounds
+ 15 to 17  --  2d4 rounds
+ 18 and up --  1d4 rounds
+
+If the 8th level spell Vision of Absolute Clarity is cast in the area where a creature is mazed, it will effectively bring him back to this plane, ending the spell prematurely. Otherwise, the effect lasts for the duration of the spell. A mazed creature cannot be freed through a dispel magic. Magic Resistance doesn't protect from this spell.
+"
+
+
+
+
+
+
+//SIMULACRUM//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI804.spl" "override"
+	SAY NAME1 "Simulacrum"
+	SAY UNIDENTIFIED_DESC 
+"Simulacrum
+Level: 8
+School: Illusion
+Range: Personal
+Duration: 1 turn
+Casting Time: 8
+Area of Effect: Caster
+Saving Throw: None
+
+When this spell is cast, the caster taps energy from the Plane of Shadow to create a quasi-real, illusory version of himself. The duplicate is a near-perfect copy of the caster, making it a very powerful ally. The simulacrum is created at 60% of the level of the caster and has all the spells and abilities that the caster would have at that level. It also has 60% of the hit points of the caster. The simulacrum is fully under the control of the caster. The caster may have only one simulacrum at a time.
+"
+
+
+
+
+//BIGBY'S CLENCHED FIST//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI818.spl" "override"
+	SAY NAME1 "Bigby’s Clenched Fist"
+	SAY UNIDENTIFIED_DESC 
+"Bigby's Clenched Fist
+Level: 8
+School: Invocation
+Range: Long
+Duration: 3 rounds
+Casting Time: 8
+Area of Effect: 1 creature
+Saving Throw: Special
+
+This spell causes a giant disembodied hand to squeeze and constrict the target once per round for up to 3 rounds. It initially smashes the target for 10d6 magical damage with no save, and the target is held unless they save vs. Paralysis at -4. In the second round, the target will suffer 8d6 damage and can save vs. Paralysis at -2 to escape. The last round, the target suffers 6d6 damage can save vs. Paralysis to escape. Magic Resistance will not stop the spell.
+"
+
+
+
+
+//MALAVON'S RAGE//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI726.spl" "override"
+	SAY NAME1 "Malavon's Rage"
+	SAY UNIDENTIFIED_DESC 
+"Malavon's Rage
+Level: 8
+School: Invocation
+Range: Personal
+Duration: Instant
+Casting Time: 1
+Area of Effect: 7-ft. radius
+Saving Throw: Breath half
+
+Malavon's Rage was created by the dark elf sorcerer Malavon. It shoots darts of pure energy out from the caster's body in all directions, harming friend and foe alike. The small wedges of magic do 1d10 points of piercing damage per level (save vs. Breath at -4 for half), to a maximum of 20d10 at 20th, to everything caught in their path. This spell is especially useful when a wizard is surrounded by enemies.
+"
+
+
+
+
+//LARLOCH'S ENERGY DRAIN//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI914.spl" "override"
+	SAY NAME1 "Larloch's Energy Drain"
+	SAY UNIDENTIFIED_DESC 
+"Larloch's Energy Drain
+Level: 8
+School: Necromancy
+Range: Short
+Duration: Special
+Casting Time: 8
+Area of Effect: Special
+Saving Throw: None
+
+The casting of this spell opens a channel between the caster's plane and the Negative Energy Plane. The caster of the spell acts as a conduit between the two planes, sucking life from a living creature and transferring it to the Negative Energy Plane, draining him of 4 levels of experience. The target of this spell loses levels, Hit Dice, hit points, and abilities permanently. These levels can only be restored by a priest's Restoration spell. As the life force passes through the caster, it temporarily invigorates him, granting a +4 bonus to Strength, Dexterity and Constitution, and the caster's regenerate 1 hit point per second. These effects last for 3 turns. The target's magic resistance, if any, does not affect this spell.
+"
+
+
+
+//MUTAGENIC SYMBOLS//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI894.spl" "override"
+	SAY NAME1 "Mutagenic Symbols"
+	SAY UNIDENTIFIED_DESC 
+"Mutagenic Symbols
+Level: 8
+School: Transmutation
+Range: Long
+Duration: Special
+Casting Time: 8
+Area of Effect: Special
+Saving Throw: Special
+
+Mutagenic Symbols is a powerful spell that allows the caster to inscribe a symbol on the ground or any other surface. The symbol will remain there until a hostile creature comes within 15 feet of the glyph, at which point it is triggered and explodes, causing an effect of the caster's choice to affect every enemy within 20 feet:
+
+- Symbol of Sluggishness: slow for 1 turn (no save)
+- Symbol of Blindness: blinded for 1 turn (save vs. Polymorph at -4)
+- Symbol of Stunning: stunned for 5 rounds (save vs. Spell at -4)
+- Symbol of Polymorph: polymorph into a squirrel for 5 rounds (save vs. Polymorph at -4)
+"
+
+
+
+
+//SYMBOL OF STUNNING//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI816.spl" "override"
+	SAY NAME1 "Symbol of Stunning"
+	SAY UNIDENTIFIED_DESC 
+"Symbol of Stunning
+Level: 8
+School: Transmutation
+Range: Long
+Duration: 5 rounds
+Casting Time: 8
+Area of Effect: 20' radius
+Saving Throw: Spell negates
+
+Symbol of Stunning is a powerful spell that allows the caster to inscribe a symbol on the ground or any other surface. The symbol will remain there until a hostile creature comes within 15 feet of the glyph, at which point it is triggered and explodes, causing all enemies within a 20 foot radius to make a saving throw vs. spell at -4 or be stunned for 5 rounds.
+"
+
+
+
+
+//SYMBOL OF SLUGGISHNESS//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI811.spl" "override"
+	SAY NAME1 "Symbol of Sluggishness"
+	SAY UNIDENTIFIED_DESC 
+"Symbol of Sluggishness
+Level: 8
+School: Transmutation
+Range: Long
+Duration: 1 turn
+Casting Time: 8
+Area of Effect: 20' radius
+Saving Throw: None
+
+Symbol of Sluggishness is a powerful spell that allows the caster to inscribe a symbol on the ground or any other surface. The symbol will remain there until a hostile creature comes within 15 feet of the glyph, at which point it is triggered and explodes, causing all enemies within a 20 foot radius to be slowed for 1 turn.
+"
+
+
+
+
+//SYMBOL OF POLYMORPH//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI817.spl" "override"
+	SAY NAME1 "Symbol of Polymorph"
+	SAY UNIDENTIFIED_DESC 
+"Symbol of Polymorph
+Level: 8
+School: Transmutation
+Range: Long
+Duration: 5 rounds
+Casting Time: 8
+Area of Effect: 20' radius
+Saving Throw: Polymorph negates
+
+Symbol of Polymorph is a powerful spell that allows the caster to inscribe a symbol on the ground or any other surface. The symbol will remain there until a hostile creature comes within 15 feet of the glyph, at which point it is triggered and explodes, causing all enemies within a 20 foot radius to be polymorphed into a squirrel for 5 rounds unless they save vs. Polymorph at -4.
+"
+
+
+
+
+
+//SYMBOL OF BLINDNESS//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI893.spl" "override"
+	SAY NAME1 "Symbol of Blindness"
+	SAY UNIDENTIFIED_DESC 
+"Symbol of Blindness
+Level: 8
+School: Transmutation
+Range: Long
+Duration: 1 turn
+Casting Time: 8
+Area of Effect: 20' radius
+Saving Throw: Polymorph negates
+
+Symbol of Blindness is a powerful spell that allows the caster to inscribe a symbol on the ground or any other surface. The symbol will remain there until a hostile creature comes within 15 feet of the glyph, at which point it is triggered and explodes, causing all enemies within a 20 foot radius to be blinded for 1 turn unless they save vs. Polymorph at -4.
+"
+
+
+
+
+

@@ -85,6 +85,12 @@ COPY_EXISTING
 //Lonely Peaks//
 "hulrik.CRE" "override"
 
+//Fishermen's Village//
+"farmbr.CRE" "override"
+"jebado.CRE" "override"
+"sonner.CRE" "override"
+"telmen.CRE" "override"
+
 //Noble//
 "nobl6.cre" "override"
 "nobl5.cre" "override"

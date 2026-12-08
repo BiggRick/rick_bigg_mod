@@ -14,3 +14,152 @@ Saving Throw: None
 By casting this spell, the wizard opens their mind to the immediate currents of fate and shares this precognitive vision with all nearby allies, granting them an uncanny foresight of enemy maneuvers that bestows a +10 bonus to THAC0 and increases their critical hit chance by 10% for the duration of the spell.
 "
 SAY 0xfe "Preemptive Sight"
+
+
+
+//MISLEAD//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI607.spl" "override"
+	SAY NAME1 "Mislead"
+	SAY UNIDENTIFIED_DESC 
+"Mislead
+Level: 7
+School: Illusion
+Range: Personal
+Duration: 5 rounds
+Casting Time: 1
+Area of Effect: Caster
+Saving Throw: None
+
+When this spell is cast the wizard is affected with an Improved Invisibility spell and is teleported a few feet away from his original position. Meanwhile an exact image of the caster is created where he used to be with exactly the same hit points as the caster. The illusory double cannot perform any actions at all, like attacking or casting spells. It can, however, move around and act as a decoy for the invisible mage. As long as the image isn't destroyed, the caster can attack and cast spells while remaining completely hidden. The image will remain under the control of the caster until it is reduced to 0 hit points, or until it is affected by a dispel magic or a spell that destroys the illusion.
+"
+
+
+
+//MORDENKAINEN'S SWORD//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI716.spl" "override"
+	SAY NAME1 "Mordenkainen's Sword"
+	SAY UNIDENTIFIED_DESC 
+"Mordenkainen's Sword
+Level: 7
+School: Evocation
+Range: Personal
+Duration: 1 turn
+Casting Time: 7
+Area of Effect: Special
+Saving Throw: None
+
+Upon casting this spell, the wizard brings into being a shimmering, swordlike plane of force. Once the spell is cast, the sword will float in the air completely under the control of the caster, until the spell duration expires or the sword is dispelled. The sword acts as a +4 weapon in all respects and attacks on its own once each round, inflicting 5d4 damage when it hits a target. It has 100% resistance to almost all forms of dmage (acid, cold, fire, electricity, poison, etc.), and 95% resistance to physical damage, but it's vulnerable to pure magic damage. The sword is immune to mind affecting spells, has 36 hit points, AC 5, and THAC0 2. Note that this spell does not prevent the caster from performing any other actions while the spell is in effect.
+"
+
+
+
+//KHELBEN'S WARDING WHIP//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI705.spl" "override"
+	SAY NAME1 "Khelben's Warding Whip"
+	SAY UNIDENTIFIED_DESC 
+"Khelben's Warding Whip
+Level: 7
+School: Abjuration
+Range: Medium
+Duration: 3 rounds
+Casting Time: 7
+Area of Effect: 1 creature
+Saving Throw: None
+
+When this spell is cast on the target creature, it will dispel one spell protection of up to 8th level or lower. Every round thereafter, until the duration of the spell expires, another spell protection will be removed from the target. This will always dispel the highest level of spell protection on the target first. If the target has two or more protections tied for the highest level, the choice will be random. The target's Magic Resistance, if any, does not affect this spell.
+
+The spell protection spells dispelled by Khelben's Warding Whip are: Dispelling Screen, Globe of Invulnerability, Greater Spell Deflection, Minor Globe of Invulnerability, Minor Spell Deflection, Non-Detection, Selûne's Blessing, Shield of the Archons, and Spell Deflection.
+
+Note: This spell may be used to remove magical protections even from creatures which could not normally be targetted by spells because they are invisible. 
+"
+
+
+
+
+//CONTROL UNDEAD//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI720.spl" "override"
+	SAY NAME1 "Control Undead"
+	SAY UNIDENTIFIED_DESC 
+"Control Undead
+Level: 7
+School: Necromancy
+Range: Medium
+Duration: 8 hours
+Casting Time: 7
+Area of Effect: Target, and enemies within 5'
+Saving Throw: Special
+
+The Control Undead spell allows the caster to take control of undead creatures within the area of effect. This creates a telepathic link between the caster and the undead, allowing complete control. If the undead have 7 or less Hit Dice/levels then there is no saving throw allowed, else a save vs. spell at -4 is allowed to negate the effect. The undead remain under control of the caster for the duration of the spell or until they are affected by a dispel magic.
+"
+
+
+
+
+//FINGER OF DEATH//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI713.spl" "override"
+	SAY NAME1 "Finger of Death"
+	SAY UNIDENTIFIED_DESC 
+"Finger of Death
+Level: 7
+School: Necromancy
+Range: Long
+Duration: Instant
+Casting Time: 7
+Area of Effect: 1 creature
+Saving Throw: Death partial
+
+The Finger of Death spell snuffs out the victim's life force. The caster points his finger at the victim after the incantation is complete and death occurs, unless a save vs. death at -2 is made. A creature successfully saving still receives 6d8+6 magical damage.
+"
+
+
+
+
+//PRISMATIC SPRAY//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI714.spl" "override"
+	SAY NAME1 "Prismatic Spray"
+	SAY UNIDENTIFIED_DESC 
+"Prismatic Spray
+Level: 7
+School: Transmutation
+Range: Special
+Duration: 1 turn
+Casting Time: 7
+Area of Effect: Cone
+Saving Throw: Special
+
+When this spell is cast, the wizard causes five shimmering, multicolored rays of light to flash from his hand. Each ray has a different power and purpose. Any creature that is caught within the area of effect will suffer 6d6 magical damage (no save) and be touched by one ray.
+
+Red - Weakness: suffer -6 to Strength, Dexterity and Constitution (save vs. wand at -4 negates)
+Yellow - Unconscious (save vs. breath at -4 negates)
+Green - Poison: suffer 2 damage per second (save vs. poison at -4 negates)
+Blue - Polymorph into a squirrel (save vs. polymorph at -4 negates)
+Violet - Stun (save vs. spell at -4 negates)
+"
+
+
+
+
+//PRISMATIC MANTLE//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI708.spl" "override"
+	SAY NAME1 "Prismatic Mantle"
+	SAY UNIDENTIFIED_DESC 
+"Prismatic Mantle
+Level: 7
+School: Transmutation
+Range: Personal
+Duration: 5 rounds
+Casting Time: 1
+Area of Effect: Caster
+Saving Throw: Special
+
+When this spell is cast, an opaque globe of shimmering, multicolored light temporarily surrounds the caster. Furthermore, opponents within a 3' radius that hit the caster with a weapon or spell are subject to a random prismatic effect. The possible effects of the prismatic mantle are listed below; the effects last for 5 rounds. The enemies will also suffer 3d6 magical damage (no save).
+
+Red - Weakness: suffer -6 to Strength, Dexterity and Constitution (save vs. wand at -4 negates)
+Yellow - Unconscious (save vs. breath at -4 negates)
+Green - Poison: suffer 2 damage per second (save vs. poison at -4 negates)
+Blue - Polymorph into a squirrel (save vs. polymorph at -4 negates)
+Violet - Stun (save vs. spell at -4 negates)
+"
+
+
+
