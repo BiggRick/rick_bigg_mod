@@ -5,6 +5,8 @@
 DEFINE_PATCH_FUNCTION rbm_enforce_priest
      STR_VAR arguments=""
              script="" // if set to a non-null value, this is the name of the script (and the script isn't installed on the CRE file) - used for IWD
+             spell_selection=""
+             spell_selection_defensive=""
      RET spells level kit spell_list script
 BEGIN
    INNER_ACTION BEGIN
@@ -31,8 +33,14 @@ BEGIN
    LPF determine_stat STR_VAR stat=wis RET wisdom=value END
    LPF initialise_enforce_caster STR_VAR filename type arguments RET class race alignment game spells_are_bg1 modify_level kitdata script_required=script god END  
    LPF find_priest_type STR_VAR class alignment kitdata filename god RET class kit castertype fighter spell_list spell_list_defensive END
+   PATCH_IF "%spell_selection%" STRING_EQUAL_CASE "" BEGIN
+      SPRINT spell_selection "%spell_list%"
+   END
+   PATCH_IF "%spell_selection_defensive%" STRING_EQUAL_CASE "" BEGIN
+      SPRINT spell_selection_defensive "%spell_list_defensive%"
+   END
    LPF get_caster_level INT_VAR modify_level STR_VAR type=priest castertype filename RET level END
-   LPF rbm_allocate_priest_spells INT_VAR level spells_are_bg1 fighter refinements wisdom STR_VAR class kit god race filename spell_list spell_list_defensive RET spells level_seven_max spell_turn_list END
+   LPF rbm_allocate_priest_spells INT_VAR level spells_are_bg1 fighter refinements wisdom STR_VAR class kit god race filename spell_list spell_list_defensive spell_selection spell_selection_defensive RET spells level_seven_max spell_turn_list END
    // swift shapeshift is OFF if ToF shapeshift is installed
    // swift shapeshift is ON if SCS shapeshift is installed. (Both can't be installed.)
    // otherwise swift shapeshift follows the ini
@@ -309,6 +317,8 @@ DEFINE_PATCH_FUNCTION rbm_allocate_priest_spells
 			  god=""
               spell_list=""
               spell_list_defensive=""
+              spell_selection=""
+              spell_selection_defensive=""
       RET     spells
               level_seven_max
               spell_turn_list
@@ -329,6 +339,14 @@ BEGIN
          OUTER_SPRINT spelltype priest
          LAUNCH_ACTION_MACRO rbm_read_in_spell_choices
       END
+      PATCH_IF "%spell_selection%" STRING_EQUAL_CASE "" BEGIN
+         SPRINT spell_selection "%spell_list%"
+      END
+      PATCH_IF "%spell_selection_defensive%" STRING_EQUAL_CASE "" BEGIN
+         SPRINT spell_selection_defensive "%spell_list_defensive%"
+      END
+      TO_LOWER spell_selection
+      TO_LOWER spell_selection_defensive
       TO_LOWER kit
       TO_LOWER race
       /// wipe existing spells
@@ -346,14 +364,14 @@ BEGIN
 	  
 	  // basic defensive choices
 
-      PATCH_IF !VARIABLE_IS_SET "rbm_defensive_file_loaded_%spell_list_defensive%" BEGIN
+      PATCH_IF !VARIABLE_IS_SET "rbm_defensive_file_loaded_%spell_selection_defensive%" BEGIN
           INNER_ACTION BEGIN
-             LAF rbm_include_defensive_spellchoices STR_VAR caster_type=priest spell_list="%spell_list_defensive%" END
-             OUTER_SET "rbm_defensive_file_loaded_%spell_list_defensive%"=1
-             OUTER_SET "defensive_file_loaded_%spell_list_defensive%"=1
+             LAF rbm_include_defensive_spellchoices STR_VAR caster_type=priest spell_list="%spell_selection_defensive%" END
+             OUTER_SET "rbm_defensive_file_loaded_%spell_selection_defensive%"=1
+             OUTER_SET "defensive_file_loaded_%spell_selection_defensive%"=1
           END
       END
-      LPF "defensive_spells_%spell_list_defensive%" INT_VAR level fighter STR_VAR god RET spells END
+      LPF "defensive_spells_%spell_selection_defensive%" INT_VAR level fighter STR_VAR god RET spells END
 
       // fine-tune spells
 
@@ -409,7 +427,7 @@ BEGIN
             FOR (j=0;j<spell_num;j+=1) BEGIN
                PUSH spells_here PLACEHOLDER
             END
-            SPRINT swap_in $spell_choices_priest(~%spell_list%~ ~%spell_level%~)
+            SPRINT swap_in $spell_choices_priest(~%spell_selection%~ ~%spell_level%~)
 			PATCH_IF INDEX ("[A-Z]" "%swap_in%")<0 BEGIN
 				LPF warning STR_VAR warning="SFO warning: no spells defined for spell list %spell_list% at level %spell_level%" END
 				SPRINT swap_in CURE_LIGHT_WOUNDS
