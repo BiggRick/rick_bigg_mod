@@ -882,7 +882,7 @@ LAUNCH_PATCH_FUNCTION remove_bg2_cre_proficency
 	ADD_CRE_ITEM "leat04" #1 #0 #0 ~IDENTIFIED~ ~ARMOR~
 	
 //DONNA//	
-COPY_EXISTING "x#kaband.cre.cre" "override"
+COPY_EXISTING "x#kaband.cre" "override"
 
 SAY NAME1 "Donna"
 SAY NAME2 "Donna"
@@ -8833,8 +8833,8 @@ LAUNCH_PATCH_FUNCTION remove_bg2_cre_proficency
 	ADD_CRE_ITEM "chan01" #1 #0 #0 ~IDENTIFIED~ ~ARMOR~
 	
 	
-//GELTIC//	
-COPY_EXISTING "geltic.cre" "override"
+//GELTIK//	
+COPY_EXISTING "geltik.cre" "override"
 
 LAUNCH_PATCH_FUNCTION remove_bg2_cre_proficency
 	END
