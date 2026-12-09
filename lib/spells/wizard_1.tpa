@@ -303,7 +303,7 @@ This spell transports the caster to any place within sight. When the spell is ca
 
 //SLEEP//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI116.spl" "override"
-	SAY NAME1 "Dimension Door"
+	SAY NAME1 "Sleep"
 	SAY UNIDENTIFIED_DESC 
 "Sleep
 Level: 1
