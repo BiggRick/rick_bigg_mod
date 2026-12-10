@@ -928,7 +928,7 @@ Weight: 1"
 
 
 
-POTION OF HEALING - 75mo//
+//POTION OF HEALING - 75mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/POTN08.itm" "override"
 	SAY NAME1 "Potion"
 	SAY UNIDENTIFIED_DESC "Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion.
@@ -950,7 +950,7 @@ Weight: 1"
 
 
 
-POTION OF EXTRA HEALING - 300mo//
+//POTION OF EXTRA HEALING - 300mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/POTN52.itm" "override"
 	SAY NAME1 "Potion"
 	SAY UNIDENTIFIED_DESC "Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion.
@@ -972,7 +972,7 @@ Weight: 1"
 
 
 
-POTION OF SUPERIOR HEALING - 500mo//
+//POTION OF SUPERIOR HEALING - 500mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/POTN55.itm" "override"
 	SAY NAME1 "Potion"
 	SAY UNIDENTIFIED_DESC "Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion.

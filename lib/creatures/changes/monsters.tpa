@@ -830,7 +830,7 @@ COPY_EXISTING "cdmhkobo.cre" "override"
 "swsfoll4.cre" "override"
 "swsfoll5.cre" "override"
 "ttkob.cre" "override"
-"dwmulka.cre" "override"
+"dw#mulka.cre" "override"
 
 LAUNCH_PATCH_FUNCTION remove_bg2_cre_proficency
 	END
@@ -895,7 +895,7 @@ COPY_EXISTING "elekob01.cre" "override"
 "swsfoll1.cre" "override"
 "swsfoll6.cre" "override"
 "chevil01.cre" "override"
-"dwmulkc.cre" "override"
+"dw#mulkc.cre" "override"
 
 LAUNCH_PATCH_FUNCTION remove_bg2_cre_proficency
 	END
@@ -3181,7 +3181,7 @@ COPY_EXISTING "amcow.cre" "override"
 "cow.cre" "override"
 "cowh.cre" "override"
 "ncow.cre" "override"
-"horse.cre "override"
+"horse.cre" "override"
 "nhorse.cre" "override"
 "moose.cre" "override"
 "moose01.cre" "override"

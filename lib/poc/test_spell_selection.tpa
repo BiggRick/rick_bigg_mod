@@ -1,7 +1,7 @@
 LOAD_TRA ~stratagems/lang/english/mage.tra~
 LOAD_TRA ~stratagems/lang/english/shared.tra~
 
-OUTER_SET SFO_batch_mode_component_number=100
+OUTER_SET SFO_batch_mode_component_number=9999999
 INCLUDE ~stratagems/sfo2e/batch_mode.tpc~
 
 OUTER_SPRINT rbm_test_original_mod_folder "%MOD_FOLDER%"
@@ -135,7 +135,7 @@ COPY_EXISTING ~TRANZI.CRE~ ~override/RBMTRNZG.CRE~
 	LPF CRE_kit STR_VAR arguments=MAGESCHOOL_DIVINER END
 	LPF CRE_level_by_class STR_VAR arguments=~mage=>12~ END
 	LPF rbm_enforce_mage
-		STR_VAR filename="%SOURCE_RES%" arguments="accept_level"
+		STR_VAR filename="%SOURCE_RES%" arguments="accept_level" spell_selection=diviner spell_selection_defensive=mage_thief
 		RET spells level kit spell_list script
 	END
 	PATCH_IF level != 12 BEGIN
@@ -160,6 +160,9 @@ COPY_EXISTING ~TRANZI.CRE~ ~override/RBMTRNZG.CRE~
 	END
 	PATCH_IF INDEX("WIZARD_SHIELD" "%spells%") < 0 BEGIN
 		PATCH_FAIL ~The mage selection did not include the expected defensive Shield spell (spells: %spells%).~
+	END
+	PATCH_IF INDEX("WIZARD_INVISIBILITY" "%spells%") < 0 BEGIN
+		PATCH_FAIL ~The explicit mage_thief defensive selection did not add Invisibility (spells: %spells%).~
 	END
 	PATCH_IF INDEX("WIZARD_CHAOS" "%spells%") < 0 BEGIN
 		PATCH_FAIL ~The Diviner spell-selection test did not select WIZARD_CHAOS (kit %kit%, list %spell_list%, spells: %spells%).~
@@ -214,9 +217,9 @@ COPY_EXISTING ~TRANZI.CRE~ ~override/RBMTRNZG.CRE~
 BUT_ONLY
 
 COPY_EXISTING ~VICONI6.CRE~ ~override/RBMCLRC.CRE~
-	LPF rbm_enforce_priest STR_VAR arguments="accept_level" RET spells END
+	LPF rbm_enforce_priest STR_VAR arguments="accept_level" spell_selection=cleric_evil spell_selection_defensive=cleric RET spells END
 	SPRINT rbm_cleric_spells "%spells%"
-	PATCH_IF INDEX("CLERIC_HOLD_PERSON" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_UNHOLY_BLIGHT" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_CURE_MODERATE_WOUNDS" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_CAUSE_MODERATE_WOUNDS" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_POISON" "%rbm_cleric_spells%") < 0 BEGIN
+	PATCH_IF INDEX("CLERIC_HOLD_PERSON" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_UNHOLY_BLIGHT" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_CURE_MODERATE_WOUNDS" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_CAUSE_MODERATE_WOUNDS" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_POISON" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_SILENCE_15_FOOT" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_ANIMATE_DEAD" "%rbm_cleric_spells%") < 0 && INDEX("CLERIC_MENTAL_DOMINATION" "%rbm_cleric_spells%") < 0 BEGIN
 		PATCH_FAIL ~The Cleric selection did not retain any non-defensive base-table spell (spells: %rbm_cleric_spells%).~
 	END
 	LPF rbm_assert_test_script STR_VAR expected_class=CLERIC RET script END
@@ -238,7 +241,7 @@ COPY_EXISTING ~CERND10.CRE~ ~override/RBMDRUD.CRE~
 BUT_ONLY
 
 COPY_EXISTING ~GARRICK.CRE~ ~override/RBMBARD.CRE~
-	LPF rbm_enforce_mage STR_VAR filename="%SOURCE_RES%" arguments="accept_level" RET script END
+	LPF rbm_enforce_mage STR_VAR filename="%SOURCE_RES%" arguments="accept_level" spell_selection=bard spell_selection_defensive=bard RET script END
 	LPF rbm_assert_test_script STR_VAR expected_class=BARD RET script END
 	INNER_ACTION BEGIN
 		OUTER_SPRINT rbm_bard_script "%script%"

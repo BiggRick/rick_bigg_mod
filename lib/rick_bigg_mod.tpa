@@ -45,6 +45,4 @@ END
 
 
 INCLUDE ~rick_bigg_mod/lib/item_rules.tpa~
-/*
 INCLUDE ~rick_bigg_mod/lib/weaponproficiencies.tpa~
-*/

@@ -16,7 +16,22 @@ The principal entry points are `enforce_mage` in `stratagems/mage/mage_shared.tp
 
 `always.tph` selects the base choice folder. IWDEE uses `iwd`; otherwise Spell Revisions is detected from `dvimhere.mrk` and normally selects `demivrgvs`. IWDification arcane component 30 (or Stratagems' `dw_iwdspells_arcane_installed` label) enables the IWD arcane set; its divine component 40 and `dw_iwdspells_divine_installed` label do the same for divine spells. When Spell Revisions and IWD arcane spells coexist, the `iwd_overrides_sr` setting can make IWD choices take precedence. To add another mod/component, extend this detection and select a matching table set. To support a kit, map it to a choice-list name and add its choice and, if needed, defensive table.
 
-The common `initialise_enforce_caster` flags include `accept_level`, `assign_hla`, `game_is_bg1`, `spells_are_bg1`, `spells_are_not_bg1`, `prebuff=N`, `no_script`, `druid_mage`, `detect_invisible`, and `skip_defensive_spells`. `allocate_mage_spells` takes integer inputs `level`, `spells_are_bg1`, `refinements`, and `skip_defensive_spells`, and string inputs `class`, `kit`, `race`, `filename`, `spell_list`, and `spell_list_defensive`. The priest allocator additionally takes `fighter`, `wisdom`, and `god`. The high-level `enforce_mage` and `enforce_priest` functions take `arguments` and optional `script`.
+The common `initialise_enforce_caster` flags include `accept_level`, `assign_hla`, `game_is_bg1`, `spells_are_bg1`, `spells_are_not_bg1`, `prebuff=N`, `no_script`, `druid_mage`, `detect_invisible`, and `skip_defensive_spells`. `allocate_mage_spells` takes integer inputs `level`, `spells_are_bg1`, `refinements`, and `skip_defensive_spells`, and string inputs `class`, `kit`, `race`, `filename`, `spell_list`, and `spell_list_defensive`. The priest allocator additionally takes `fighter`, `wisdom`, and `god`. The local `rbm_enforce_mage` and `rbm_enforce_priest` functions also accept optional `spell_selection` and `spell_selection_defensive` strings. When omitted or empty, they use the selections inferred by the existing caster/kit logic. The high-level functions continue to take `arguments` and optional `script`.
+
+### Explicit spell-choice selectors
+
+Use `spell_selection` to choose the local base-choice table (`mage_spellchoices/<name>.2da` or `priest_spellchoices/<name>.2da`) and `spell_selection_defensive` to choose the matching defensive function/file (`mage_spellchoices_defensive/<name>.tph` or `priest_spellchoices_defensive/<name>.tph`). These override only the two choice sources; `kit`, `class`, `race`, `filename`, deity, script, and other per-creature settings continue to be inferred or read from the corresponding `mage/override/*.2da` or `priest/override/*.2da` inputs.
+
+For example, to give a mage the Diviner base table and Conjurer defensive choices regardless of the kit inferred from the CRE:
+
+```weidu
+LPF rbm_enforce_mage
+  STR_VAR filename="%SOURCE_RES%" arguments=~accept_level~
+          spell_selection=diviner spell_selection_defensive=conjurer
+END
+```
+
+Priests use the same parameters, e.g. `spell_selection=cleric_good spell_selection_defensive=cleric`. Leave either selector empty to retain its inferred default independently of the other selector.
 
 ## Rick & Bigg Mod component 300
 
@@ -82,11 +97,11 @@ Component 300 copies `TRANZI.CRE`, `VICONI6.CRE`, `CERND10.CRE`, and `GARRICK.CR
 
 ## Local spell-choice assets
 
-The local allocator now reads all Stratagems mage and priest choice data from Rick & Bigg Mod instead of its `mage/spellchoices` and `priest/spellchoices` directories. This includes the 42 mage and 39 priest base-choice 2DAs, plus the 22 defensive TPH files. Base-folder selection still comes from Stratagems' `always.tph` settings (`vanilla`, `demivrgvs`, or `iwd`); the loader also supports any selected local folder such as `iwdtrue`. A missing table or defensive file in the selected folder falls back to `vanilla`. The two existing local Diviner tables are retained because the Stratagems mage allocator has no Diviner base table.
+The local allocator now reads flattened mage and priest choice data from Rick & Bigg Mod instead of Stratagems' variant folders. The mage root contains 14 base-choice 2DAs and 9 defensive TPH files; the priest root contains 5 base-choice 2DAs and 2 defensive TPH files. For this EET+Spell Revisions install, the base choices use `demivrgvs` data; defensive data uses `demivrgvs` where available and otherwise the vanilla file. At runtime, `spell_selection` and `spell_selection_defensive` select filenames directly from these flat roots. When omitted, the inferred kit/list name is used. The Diviner table remains local because Stratagems has no Diviner base table.
 
-The installed game is EET on the BG2 engine, and the active spell-revision setup uses Stratagems' BG2 individual-override inputs. The local copies were therefore selected from the former `bg2` folders; the obsolete `bg1`, `bg2`, and `iwd` directories are removed. `mage/override/` and `priest/override/` now contain only the six flat 2DAs read by the local loader: `spellchoice`, `kit`, `level`, `alignment`, `boolean`, and `variable`. The loader no longer scans other game variants or calls the upstream variant loop.
+The installed game is EET on the BG2 engine. Stratagems reads both BG1 and BG2 individual-override sources for EET, but not IWD; the local `mage/override/` and `priest/override/` tables therefore merge the EET-relevant BG1 and BG2 rows. Each root contains the six flat 2DAs read by the local loader: `spellchoice`, `kit`, `level`, `alignment`, `boolean`, and `variable`. The mage merged tables contain 21 spellchoice, 59 kit, 93 level, 27 alignment, 15 boolean, and 13 variable rows. Priest tables contain 2 spellchoice, 146 kit, 20 level, 0 alignment, 3 boolean, and 4 variable rows. There were no conflicting keys between the BG1 and BG2 sources. The loader reads these merged files directly and does not scan game-variant subdirectories.
 
-These are per-creature overrides: `spellchoice` supplies explicit spell resrefs, `kit` sets a spellcaster kit or deity, `level` sets the caster level, `alignment` overrides alignment, `boolean` supplies script behavior flags, and `variable` supplies script variables. Blank tables are kept as empty inputs for the reader. The exact active entries are recorded below.
+These are per-creature overrides: `spellchoice` supplies explicit spell resrefs, `kit` sets a spellcaster kit or deity, `level` sets the caster level, `alignment` overrides alignment, `boolean` supplies script behavior flags, and `variable` supplies script variables. Blank tables are kept as empty inputs for the reader. The detailed entries below document the BG2-derived rows; the merged local files also include EET's BG1-only rows.
 
 The local defensive files live under `rick_bigg_mod/lib/borrowed_from_stratagems/{mage,priest}_spellchoices_defensive` and define `rbm_defensive_spells_*` functions. For priests, each local file also supplies the matching Stratagems function name as a thin adapter; the local priest allocator loads that adapter before applying the defensive choices. The local mage allocator calls its namespaced defensive functions directly. The latest forced component-300 installation succeeded with local mage, priest, override, and defensive choices. The separate `stratagems/leveller` recruited-NPC autolevelling tables and loader were intentionally left under Stratagems.
 
