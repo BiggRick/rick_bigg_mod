@@ -1,0 +1,12 @@
+APPEND ~spell.ids~ ~2799 WIZARD_PREEMPTIVE_SIGHT~
+
+APPEND_OUTER ~stratagems/mage/ssl/combatblocks/haste.ssl~
+~
+IF TRIGGER
+	See(NearestEnemyOf(Myself))
+	!GlobalTimerNotExpired("tb#PreemptiveSight", "LOCALS")
+THEN DO
+	Action(SpellMyself,WIZARD_PREEMPTIVE_SIGHT|100|100)
+	SetGlobalTimer("tb#PreemptiveSight", "LOCALS", 30)
+END
+~
