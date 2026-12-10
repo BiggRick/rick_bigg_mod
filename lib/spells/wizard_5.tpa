@@ -290,7 +290,7 @@ Casting Time: 5
 Area of Effect: Special
 Saving Throw: None
 
-This spell creates a translucent, weightless, shadowlike sword made of material from the Plane of Shadow that extends 6 feet from the caster's hand. The sword deals 1d12+4 points of magic damage to its victims. Due to its ethereal nature, strength bonuses do not apply, but attacks with the phantom blade are considered melee touch attacks, and thus gain a +4 bonus to hit and attacks 3 times per round. Furthermore, a successful strike temporarily scrambles magic, target suffers a 10% miscast magic chance for 5 rounds (cumulative). The blade is considered to be of +4 enchantment when determining what it can hit. The phantom blade can only be used by the caster, and remains in his hand for the duration of the spell or until dispelled."
+This spell creates a translucent, weightless, shadowlike sword made of material from the Plane of Shadow that extends 6 feet from the caster's hand. The sword deals 1d12+3 points of magic damage to its victims. Due to its ethereal nature, strength bonuses do not apply but the weapon reaches a 10' distance; attacks are made 3 times per round at a +4 bonus to hit. Furthermore, a successful strike temporarily scrambles magic, target suffers a 10% miscast magic chance for 5 rounds (cumulative). The blade is considered to be of +3 enchantment when determining what it can hit. The phantom blade can only be used by the caster, and remains in his hand for the duration of the spell or until dispelled."
 
 
 
@@ -382,30 +382,12 @@ Level: 5
 School: Generalist
 Range: 0
 Duration: 5 turns
-Casting Time: 1 round
+Casting Time: 9
 Area of Effect: 1 creature
 Saving Throw: None
 
 When this spell is cast on a creature, it enchants any weapons they are currently wielding. For the duration of the spell, those weapons are treated as having a +3 enchantment for the purpose of determining what they can hit. The weapons also grant a +3 bonus to THAC0 and damage. This effect cannot be dispelled by Dispel Magic."
 
-
-
-
-
-//MATICK'S FORCE MISSILES//
-COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI431.spl" "override"
-	SAY NAME1 "Matick's Force Missiles"
-	SAY UNIDENTIFIED_DESC 
-"Mordenkainen's Force Missiles
-Level: 5
-School: Invocation
-Range: Long
-Duration: Instant
-Casting Time: 5
-Area of Effect: 2-ft. radius
-Saving Throw: Special
-
-This spell createsfive brilliant globes of magical energy that streak forth from the caster's hand to unerringly strike its target, much like a Magic Missile spell. Each missile inflicts 2d4+2 points of damage to the target and then bursts in a 2-ft. radius concussive blast that inflicts 10 point of damage. Creatures taking damage can attempt a Save vs. Breath at -4 to halve the concussion damage, but the impact of the missile itself allows no Saving Throw."
 
 
 
@@ -429,6 +411,21 @@ This spell creates twenty darts that can be used by the caster and cannot be une
 
 
 
+//BIGBY'S CLENCHED FIST//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI818.spl" "override"
+	SAY NAME1 "Bigby’s Clenched Fist"
+	SAY UNIDENTIFIED_DESC 
+"Bigby's Clenched Fist
+Level: 5
+School: Invocation
+Range: Long
+Duration: 3 rounds
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: Special
+
+This spell causes a giant disembodied hand to squeeze and constrict the target once per round for up to 3 rounds. It initially smashes the target for 6d6 crushing damage, and the target is held. In the second round, the target will suffer 5d6 damage and be held. The last round, the target suffers 4d6 damage and be held. Magic Resistance will not stop the spell, however targets can save vs. Paralysis at -2 to avoid the paralysis and halve the damage.
+"
 
 
 

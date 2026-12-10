@@ -134,7 +134,7 @@ Weight: 0"
 
 //ILVASTARR FAMILY SHIELD +1 - 0//
 COPY "weidu_external/rick_bigg_mod/workspace/items/x#ajshld.itm" "override"
-	SAY NAME1 "Medium Shield"
+	SAY NAME1 "Large Shield"
 	SAY UNIDENTIFIED_DESC "A large shield inlaid with a golden griffin. This shield, also known as the kite or tower shield, is a massive metal shield reaching nearly from the chin to the toe of the user. It must be firmly fastened to the forearm and the shield hand must firmly grip it at all times. Naturally, this precludes use of the shield hand for anything but holding the body shield in place. Strangely enough, this shield feels unusually light for its size.
 
 STATISTICS:
