@@ -58,13 +58,10 @@ INCLUDE ~rick_bigg_mod/lib/rick_bigg_mod.tpa~
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-BEGIN ~Test Diviner Spell Selection~
+BEGIN ~Test scrolls~
 DESIGNATED 300
-FORBID_COMPONENT ~rick_bigg_mod/rick_bigg_mod.tp2~ 100 ~duplicate~
-REQUIRE_COMPONENT ~stratagems/setup-stratagems.tp2~ 5900 ~This test requires Stratagems component 5900.~
-REQUIRE_COMPONENT ~stratagems/setup-stratagems.tp2~ 6030 ~This test requires the Stratagems Smarter Mages component.~
 
-INCLUDE ~rick_bigg_mod/lib/test_spell_selection.tpa~
+INCLUDE ~rick_bigg_mod/lib/poc/test_scrolls.tpa~
 
 
 
