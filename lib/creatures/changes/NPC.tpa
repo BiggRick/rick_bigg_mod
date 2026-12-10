@@ -2931,7 +2931,10 @@ LAUNCH_PATCH_FUNCTION remove_bg2_cre_proficency
 	WRITE_LONG 0x1c 474 //GOLD//	
 	WRITE_LONG 0x244 0x00800000 //KIT//
 	
-	//COMANDO MAGIA//
+	
+	LPF rbm_enforce_mage
+		STR_VAR filename="%SOURCE_RES%" arguments="accept_level" spell_selection=conjurer spell_selection_defensive=conjurer
+	END
 
 	REMOVE_CRE_ITEM "staf01"
 	ADD_CRE_ITEM "staf18" #1 #0 #0 ~NONE~ ~WEAPON~ EQUIP TWOHANDED
