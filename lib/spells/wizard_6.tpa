@@ -243,7 +243,7 @@ The clone will be a weaker copy of the real mage:
 
 //MASS INVISIBILITY//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI721.spl" "override"
-	SAY NAME1 "Improved Invisibility"
+	SAY NAME1 "Mass Invisibility"
 	SAY UNIDENTIFIED_DESC 
 "Mass Invisibility
 Level: 6
