@@ -36,6 +36,10 @@ COPY_EXISTING_REGEXP ~^.*\.spl$~ ~override~
 				REPLACE_TEXTUALLY ~^School: Universal$~ ~School: Generalist~
 				changed = 1
 			END
+			PATCH_IF INDEX_BUFFER( ~^Casting Time: 1 round$~ ) > 0 BEGIN
+				REPLACE_TEXTUALLY ~^Casting Time: 1 round$~ ~Casting Time: 9~
+				changed = 1
+			END
 		END
 		PATCH_IF changed BEGIN
 			SAY_EVALUATED UNIDENTIFIED_DESC ~%desc%~

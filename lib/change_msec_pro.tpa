@@ -1,5 +1,55 @@
 
 
+COPY_EXISTING ~gender.ids~ ~override~
+  READ_2DA_ENTRIES_NOW gender_ids_existing 2
+  SET gender_has_image = 0
+  SET gender_has_dragon = 0
+
+  FOR (row = 0; row < gender_ids_existing; row += 1) BEGIN
+    READ_2DA_ENTRY_FORMER gender_ids_existing row 0 value
+    READ_2DA_ENTRY_FORMER gender_ids_existing row 1 code
+    value += 0
+    PATCH_IF value > 0 BEGIN
+      SET $gender_ids_used(~%value%~) = 1
+    END
+    PATCH_IF "%code%" STRING_EQUAL_CASE ~ILLUSIONARY_SUMMON_OR_IMAGE~ BEGIN
+      SET gender_has_image = 1
+    END
+    PATCH_IF "%code%" STRING_EQUAL_CASE ~ILLUSIONARY_DRAGON~ BEGIN
+      SET gender_has_dragon = 1
+    END
+  END
+
+  SET gender_image_id = 0
+  PATCH_IF !gender_has_image BEGIN
+    FOR (candidate = 1; candidate < 65535; candidate += 1) BEGIN
+      PATCH_IF !VARIABLE_IS_SET $gender_ids_used(~%candidate%~) BEGIN
+        SET gender_image_id = candidate
+        SET $gender_ids_used(~%candidate%~) = 1
+        SET candidate = 65535
+      END
+    END
+  END
+
+  SET gender_dragon_id = 0
+  PATCH_IF !gender_has_dragon BEGIN
+    FOR (candidate = 1; candidate < 65535; candidate += 1) BEGIN
+      PATCH_IF !VARIABLE_IS_SET $gender_ids_used(~%candidate%~) BEGIN
+        SET gender_dragon_id = candidate
+        SET $gender_ids_used(~%candidate%~) = 1
+        SET candidate = 65535
+      END
+    END
+  END
+BUT_ONLY
+
+ACTION_IF !gender_has_image BEGIN
+  APPEND ~gender.ids~ ~%gender_image_id% ILLUSIONARY_SUMMON_OR_IMAGE~
+END
+ACTION_IF !gender_has_dragon BEGIN
+  APPEND ~gender.ids~ ~%gender_dragon_id% ILLUSIONARY_DRAGON~
+END
+
 
 DEFINE_PATCH_FUNCTION old_to_new_projectl
   INT_VAR value = 0
@@ -84,6 +134,43 @@ COPY ~rick_bigg_mod/2da/msectype.2da~ ~override~
 BUT_ONLY
 
 
+DEFINE_PATCH_FUNCTION old_to_new_gender
+  INT_VAR value = 0
+  RET decoded
+BEGIN
+  PATCH_IF VARIABLE_IS_SET $gender_ids_old_decode(~%value%~) BEGIN
+    TEXT_SPRINT to_decode $gender_ids_old_decode(~%value%~)
+    PATCH_IF VARIABLE_IS_SET $gender_ids_new_decode(~%to_decode%~) BEGIN
+      SET decoded = $gender_ids_new_decode(~%to_decode%~)
+    END ELSE BEGIN
+      SET decoded = value
+    END
+  END ELSE BEGIN
+    SET decoded = value
+  END
+END
+
+COPY_EXISTING ~gender.ids~ ~override~
+  READ_2DA_ENTRIES_NOW gender_ids_new 2
+
+  FOR (i = 0; i < gender_ids_new; i += 1) BEGIN
+    READ_2DA_ENTRY_FORMER gender_ids_new i 0 value
+    READ_2DA_ENTRY_FORMER gender_ids_new i 1 code
+    value += 0
+    SET $gender_ids_new_decode(~%code%~) = value
+  END
+BUT_ONLY
+
+COPY ~rick_bigg_mod/2da/gender.ids~ ~override~
+  READ_2DA_ENTRIES_NOW gender_ids_old 2
+
+  FOR (i = 0; i < gender_ids_old; i += 1) BEGIN
+    READ_2DA_ENTRY_FORMER gender_ids_old i 0 value
+    READ_2DA_ENTRY_FORMER gender_ids_old i 1 code
+    value += 0
+    TEXT_SPRINT $gender_ids_old_decode(~%value%~) ~%code%~
+  END
+BUT_ONLY
 
 
 
@@ -102,6 +189,21 @@ BEGIN
     END
     READ_LONG  parameter1_offset parameter1
     READ_LONG  parameter2_offset parameter2
+
+    PATCH_IF (opcode == 0x47 && parameter2 == 1)
+          || ((opcode == 0x37 || opcode == 0x64 || opcode == 0x6d
+               || opcode == 0xaf || opcode == 0xb1 || opcode == 0xb2
+               || opcode == 0xb3 || opcode == 0xb9 || opcode == 0xdb
+               || opcode == 0xee || opcode == 0x11b || opcode == 0x13f
+               || opcode == 0x158) && parameter2 == 7)
+          || (opcode == 0x48 && parameter2 == 5)
+          || (opcode == 0x144 && parameter2 == 0x10f) BEGIN
+      LAUNCH_PATCH_FUNCTION old_to_new_gender
+        INT_VAR value = parameter1
+        RET decoded = decoded
+      END
+      WRITE_LONG parameter1_offset decoded
+    END
 
     PATCH_IF opcode == 0x53 /* protection from projectile */
           || opcode == 0xc5 /* bounce projectile */ BEGIN

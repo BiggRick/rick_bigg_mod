@@ -1,8 +1,53 @@
 INCLUDE ~rick_bigg_mod/lib/change_itm_icon.tpa~
 
+ACTION_CLEAR_ARRAY rbm_random_item_replacements
 
+COPY ~rick_bigg_mod/2da/items_overwrite.2da~ ~weidu_external/rick_bigg_mod/workspace/items_overwrite.2da~
+    READ_2DA_ENTRIES_NOW rbm_item_overwrite_read 3
+    FOR (row = 1; row < rbm_item_overwrite_read; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_item_overwrite_read row 0 new_item
+        READ_2DA_ENTRY_FORMER rbm_item_overwrite_read row 1 old_item
+        INNER_ACTION BEGIN
+            OUTER_SPRINT $rbm_random_item_replacements(~%old_item%~) ~%new_item%~
+        END
+    END
+BUT_ONLY
 
+ACTION_IF VARIABLE_IS_SET rbm_load_test_item_overwrite BEGIN
+    COPY ~rick_bigg_mod/2da/item_overwrite_test.2da~ ~weidu_external/rick_bigg_mod/workspace/item_overwrite_test.2da~
+        READ_2DA_ENTRIES_NOW rbm_item_overwrite_test_read 3
+        FOR (row = 1; row < rbm_item_overwrite_test_read; row += 1) BEGIN
+            READ_2DA_ENTRY_FORMER rbm_item_overwrite_test_read row 0 new_item
+            READ_2DA_ENTRY_FORMER rbm_item_overwrite_test_read row 1 old_item
+            INNER_ACTION BEGIN
+                OUTER_SPRINT $rbm_random_item_replacements(~%old_item%~) ~%new_item%~
+            END
+        END
+    BUT_ONLY
+END
 
+ACTION_PHP_EACH rbm_random_item_replacements AS old_item => new_item BEGIN
+    ACTION_FOR_EACH table IN RNDEQUIP RNDMAGIC RNDSCROL RNDTREAS RNDTRES RNDWEP BEGIN
+        COPY_EXISTING ~%table%.2DA~ ~override~
+            READ_2DA_ENTRIES_NOW rbm_random_items_read 3
+            FOR (row = 1; row < rbm_random_items_read; row += 1) BEGIN
+                SET column_count = EVALUATE_BUFFER ~%rbm_random_items_read_columns_row_%row%%~
+                FOR (column = 1; column < column_count; column += 1) BEGIN
+                    READ_2DA_ENTRY_FORMER rbm_random_items_read row column item
+                    SPRINT upper_item ~%item%~
+                    TO_UPPER upper_item
+                    PATCH_IF "%upper_item%" STRING_MATCHES_REGEXP ~^%old_item%([0-9]+|\*[0-9]+)?$~ = 1 BEGIN
+                        INNER_PATCH_SAVE replacement ~%item%~ BEGIN
+                            REPLACE_TEXTUALLY ~^%old_item%~ ~%new_item%~
+                        END
+                        SET_2DA_ENTRY_LATER rbm_random_items_write row column ~%replacement%~
+                    END
+                END
+            END
+            SET_2DA_ENTRIES_NOW rbm_random_items_write 3
+        BUT_ONLY
+    END
+END
 
 
 
