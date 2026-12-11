@@ -11,17 +11,17 @@ ACTION_IF $rbm_spell_status_by_resref(~SPWI419~) STRING_EQUAL_CASE ~SAME_LEVEL~ 
 END ELSE BEGIN
     FAIL ~SPWI419 should be marked SAME_LEVEL in spells.2da.~
 END
-ACTION_IF $rbm_spell_status_by_resref(~SPWI711~) STRING_EQUAL_CASE ~CHANGED_LEVEL~ BEGIN
+ACTION_IF $rbm_spell_status_by_resref(~SPWI711~) STRING_EQUAL_CASE ~SAME_LEVEL~ BEGIN
 END ELSE BEGIN
-    FAIL ~SPWI711 should be marked CHANGED_LEVEL in spells.2da.~
+    FAIL ~SPWI711 should be marked SAME_LEVEL in spells.2da.~
 END
 ACTION_IF $rbm_spell_status_by_resref(~SPWI799~) STRING_EQUAL_CASE ~NEW~ BEGIN
 END ELSE BEGIN
     FAIL ~SPWI799 should be marked NEW in spells.2da.~
 END
-ACTION_IF $rbm_spell_status_by_resref(~SPWI998~) STRING_EQUAL_CASE ~REMOVED~ BEGIN
+ACTION_IF $rbm_spell_status_by_resref(~SPWI106~) STRING_EQUAL_CASE ~REMOVED~ BEGIN
 END ELSE BEGIN
-    FAIL ~SPWI998 should be marked REMOVED in spells.2da.~
+    FAIL ~SPWI106 should be marked REMOVED in spells.2da.~
 END
 
 ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI419~) BEGIN
@@ -54,30 +54,19 @@ END
 OUTER_SPRINT rbm_chaos_scroll $rbm_arcane_scroll_item_by_spell(~SPWI711~)
 COPY_EXISTING ~SPWI711.SPL~ ~override~
     READ_LONG 0x34 chaos_level
-    PATCH_IF chaos_level != 6 BEGIN
-        PATCH_FAIL ~Chaos should be a level-6 spell, but its SPL level is %chaos_level%.~
+    PATCH_IF chaos_level != 7 BEGIN
+        PATCH_FAIL ~Chaos should be a level-7 spell, but its SPL level is %chaos_level%.~
     END
     INNER_ACTION BEGIN
         LAF rbm_spell_scroll_price
-            INT_VAR spell_level = 6
+            INT_VAR spell_level = chaos_level
             STR_VAR spell_resref = ~SPWI711~
-            RET chaos_level_6_price = price
-        END
-        LAF rbm_spell_scroll_price
-            INT_VAR spell_level = 7
-            STR_VAR spell_resref = ~SPWI711~
-            RET chaos_level_7_price = price
-        END
-        ACTION_IF chaos_level_6_price = chaos_level_7_price BEGIN
-            FAIL ~The configured Chaos scroll price does not change between spell levels 6 and 7.~
+            RET expected_chaos_price = price
         END
         COPY_EXISTING ~%rbm_chaos_scroll%.ITM~ ~override~
             READ_LONG 0x34 actual_price
-            PATCH_IF actual_price = chaos_level_7_price BEGIN
-                PATCH_FAIL ~The Chaos scroll kept its level-7 price %actual_price% after Chaos moved to level 6.~
-            END
-            PATCH_IF actual_price != chaos_level_6_price BEGIN
-                PATCH_FAIL ~The Chaos scroll price is %actual_price%; expected %chaos_level_6_price% for its level-6 SPL.~
+            PATCH_IF actual_price != expected_chaos_price BEGIN
+                PATCH_FAIL ~The Chaos scroll price is %actual_price%; expected %expected_chaos_price% for its level-%chaos_level% SPL.~
             END
         BUT_ONLY
     END

@@ -24,7 +24,7 @@ COPY ~rick_bigg_mod/2da/items_overwrite.2da~ ~weidu_external~
     END
 BUT_ONLY
 
-COPY_EXISTING_REGEXP ~^inn26.*\.sto$~ ~override~
+COPY_EXISTING_REGEXP ~^.*\.sto$~ ~override~
     GET_OFFSET_ARRAY items_array STO_V10_ITEMS_SOLD
 
     FOR (row = 1; row < items_overwrite; row += 1) BEGIN
