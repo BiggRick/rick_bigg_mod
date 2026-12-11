@@ -1,7 +1,3 @@
-COPY_EXISTING ~SPWI711.SPL~ ~override~
-    WRITE_LONG 0x34 6
-BUT_ONLY
-
 INCLUDE ~rick_bigg_mod/lib/items/items_overwrite.tpa~
 
 DEFINE_ACTION_FUNCTION rbm_spell_scroll_price
