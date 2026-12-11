@@ -277,15 +277,16 @@ COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI315.spl" "override"
 "Wraithform 
 Level: 4
 School: Illusion
-Range: 0
+Range: Personal
 Duration: 5 rounds
 Casting Time: 1
 Area of Effect: The caster
 Saving Throw: None 
 
-When this spell is cast, the wizard and all of <PRO_HISHER> gear become insubstantial. The caster is subject only to magical or special attacks, including those by weapons of +1 or better enchantment, or by creatures otherwise able to affect those struck only by magical weapons. The wizard also gains +5 Armor Class, 25% resistance to cold and acid damage and immunity to poison and disease. He also gains a 40% bonus to hide in shadows. While in shadowform, the caster cannot attack.
+When this spell is cast, the wizard and all of <PRO_HISHER> gear become insubstantial. The caster is subject only to magical or special attacks, including those by weapons of +1 or better enchantment, or by creatures otherwise able to affect those struck only by magical weapons. The wizard also gains +5 Armor Class, 25% resistance to cold and acid damage and immunity to poison and disease. He also gains a 40% bonus to hide in shadows and while in shadowform, the caster cannot attack. This spell cannot be removed by any means.
 "
 
+SAY 0x39e "Shadowform"
 
 //FIRE SHIELD//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI418.spl" "override"
@@ -430,7 +431,7 @@ Level: 4
 School: Divination
 Range: Short
 Duration: 8 hours
-Casting Time: 1 round
+Casting Time: 9
 Area of Effect: Special
 Saving Throw: None
 
@@ -476,6 +477,25 @@ Area of Effect: Special
 Saving Throw: Spell half
 
 This spell shoots a lance of force, which travels from the caster to a specified point 100 ft. in the distance. Any creatures in the lance's path take 8d8 points of magical damage. Victims can save vs. Spell at -4 for half damage. Undead are especially vulnerable and take and additional 4d8 damage from this spell.
+"
+
+
+
+
+//SIMBUL'S SPELL MATRIX//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI327.spl" "override"
+	SAY NAME1 "Simbul's Spell Matrix"
+	SAY UNIDENTIFIED_DESC 
+"Simbul's Spell Matrix
+Level: 4
+School: Generalist
+Range: Personal
+Duration: Special
+Casting Time: 9
+Area of Effect: Special
+Saving Throw: None
+
+This spell allows a mage to prepare a magical matrix that can store spells to be used later in a single swift action. The matrix can store two spells to be released simultaneously, all of which must be of 2nd level or lower. A mage can only possess one spell matrix at a time, and the matrix will remain active until the spells contained within it are released. This spell is too complex to be cast during combat.
 "
 
 
