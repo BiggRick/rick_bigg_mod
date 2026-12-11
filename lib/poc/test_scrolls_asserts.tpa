@@ -1,0 +1,140 @@
+ACTION_IF !VARIABLE_IS_SET $rbm_spell_status_by_resref(~SPWI419~) BEGIN
+    FAIL ~The SPWI419 test spell was not read from spells.2da.~
+END
+ACTION_IF !VARIABLE_IS_SET $rbm_spell_status_by_resref(~SPWI711~) BEGIN
+    FAIL ~The SPWI711 test spell was not read from spells.2da.~
+END
+ACTION_IF !VARIABLE_IS_SET $rbm_spell_status_by_resref(~SPWI799~) BEGIN
+    FAIL ~The SPWI799 test spell was not read from spells.2da.~
+END
+ACTION_IF $rbm_spell_status_by_resref(~SPWI419~) STRING_EQUAL_CASE ~SAME_LEVEL~ BEGIN
+END ELSE BEGIN
+    FAIL ~SPWI419 should be marked SAME_LEVEL in spells.2da.~
+END
+ACTION_IF $rbm_spell_status_by_resref(~SPWI711~) STRING_EQUAL_CASE ~CHANGED_LEVEL~ BEGIN
+END ELSE BEGIN
+    FAIL ~SPWI711 should be marked CHANGED_LEVEL in spells.2da.~
+END
+ACTION_IF $rbm_spell_status_by_resref(~SPWI799~) STRING_EQUAL_CASE ~NEW~ BEGIN
+END ELSE BEGIN
+    FAIL ~SPWI799 should be marked NEW in spells.2da.~
+END
+ACTION_IF $rbm_spell_status_by_resref(~SPWI998~) STRING_EQUAL_CASE ~REMOVED~ BEGIN
+END ELSE BEGIN
+    FAIL ~SPWI998 should be marked REMOVED in spells.2da.~
+END
+
+ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI419~) BEGIN
+    FAIL ~No arcane scroll for SPWI419 (Abjure Defense) was found.~
+END
+OUTER_SPRINT rbm_abjure_scroll $rbm_arcane_scroll_item_by_spell(~SPWI419~)
+COPY_EXISTING ~SPWI419.SPL~ ~override~
+    READ_STRREF 0x08 expected_name
+    READ_STRREF 0x50 expected_description
+    PATCH_IF !("%expected_name%" STRING_EQUAL_CASE ~Abjure Defense~) BEGIN
+        PATCH_FAIL ~SPWI419 is not named Abjure Defense.~
+    END
+    INNER_ACTION BEGIN
+        COPY_EXISTING ~%rbm_abjure_scroll%.ITM~ ~override~
+            READ_STRREF 0x0c actual_name
+            READ_STRREF 0x54 actual_description
+            PATCH_IF !("%actual_name%" STRING_EQUAL_CASE ~Abjure Defense~) BEGIN
+                PATCH_FAIL ~The Abjure Defense scroll does not use the spell name.~
+            END
+            PATCH_IF "%actual_description%" STRING_COMPARE_CASE "%expected_description%" BEGIN
+                PATCH_FAIL ~The Abjure Defense scroll does not use the spell description.~
+            END
+        BUT_ONLY
+    END
+BUT_ONLY
+
+ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI711~) BEGIN
+    FAIL ~No arcane scroll for SPWI711 (Chaos) was found.~
+END
+OUTER_SPRINT rbm_chaos_scroll $rbm_arcane_scroll_item_by_spell(~SPWI711~)
+COPY_EXISTING ~SPWI711.SPL~ ~override~
+    READ_LONG 0x34 chaos_level
+    PATCH_IF chaos_level != 6 BEGIN
+        PATCH_FAIL ~Chaos should be a level-6 spell, but its SPL level is %chaos_level%.~
+    END
+    INNER_ACTION BEGIN
+        LAF rbm_spell_scroll_price
+            INT_VAR spell_level = 6
+            STR_VAR spell_resref = ~SPWI711~
+            RET chaos_level_6_price = price
+        END
+        LAF rbm_spell_scroll_price
+            INT_VAR spell_level = 7
+            STR_VAR spell_resref = ~SPWI711~
+            RET chaos_level_7_price = price
+        END
+        ACTION_IF chaos_level_6_price = chaos_level_7_price BEGIN
+            FAIL ~The configured Chaos scroll price does not change between spell levels 6 and 7.~
+        END
+        COPY_EXISTING ~%rbm_chaos_scroll%.ITM~ ~override~
+            READ_LONG 0x34 actual_price
+            PATCH_IF actual_price = chaos_level_7_price BEGIN
+                PATCH_FAIL ~The Chaos scroll kept its level-7 price %actual_price% after Chaos moved to level 6.~
+            END
+            PATCH_IF actual_price != chaos_level_6_price BEGIN
+                PATCH_FAIL ~The Chaos scroll price is %actual_price%; expected %chaos_level_6_price% for its level-6 SPL.~
+            END
+        BUT_ONLY
+    END
+BUT_ONLY
+
+ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI799~) BEGIN
+    FAIL ~No arcane scroll for SPWI799 (Preemptive Sight) was found.~
+END
+OUTER_SPRINT rbm_preemptive_scroll $rbm_arcane_scroll_item_by_spell(~SPWI799~)
+ACTION_IF !("%rbm_preemptive_scroll%" STRING_EQUAL_CASE ~SPWI799~) && !("%rbm_preemptive_scroll%" STRING_EQUAL_CASE ~TB#SC799~) BEGIN
+    FAIL ~Preemptive Sight should use SPWI799.ITM or the TB#SC799 fallback.~
+END
+ACTION_IF !FILE_EXISTS_IN_GAME ~%rbm_preemptive_scroll%.ITM~ BEGIN
+    FAIL ~The Preemptive Sight scroll %rbm_preemptive_scroll%.ITM was not created.~
+END
+COPY_EXISTING ~SPWI799.SPL~ ~override~
+    READ_STRREF 0x08 expected_name
+    READ_STRREF 0x50 expected_description
+    INNER_ACTION BEGIN
+        COPY_EXISTING ~%rbm_preemptive_scroll%.ITM~ ~override~
+            READ_STRREF 0x0c actual_name
+            READ_STRREF 0x54 actual_description
+            PATCH_IF !("%actual_name%" STRING_EQUAL_CASE ~Preemptive Sight~) BEGIN
+                PATCH_FAIL ~The Preemptive Sight scroll does not use the spell name.~
+            END
+            PATCH_IF "%actual_description%" STRING_COMPARE_CASE "%expected_description%" BEGIN
+                PATCH_FAIL ~The Preemptive Sight scroll does not use the spell description.~
+            END
+        BUT_ONLY
+    END
+BUT_ONLY
+
+COPY_EXISTING ~RNDEQUIP.2DA~ ~override~
+    READ_2DA_ENTRIES_NOW rbm_equipment_items_read 3
+    SET has_plat99_stack = 0
+    SET has_plat98 = 0
+    SET has_removed_items = 0
+    FOR (row = 1; row < rbm_equipment_items_read; row += 1) BEGIN
+        SET column_count = EVALUATE_BUFFER ~%rbm_equipment_items_read_columns_row_%row%%~
+        FOR (column = 1; column < column_count; column += 1) BEGIN
+            READ_2DA_ENTRY_FORMER rbm_equipment_items_read row column item
+            TO_UPPER item
+            PATCH_IF "%item%" STRING_EQUAL_CASE ~PLAT99*10~ BEGIN
+                SET has_plat99_stack = 1
+            END
+            PATCH_IF "%item%" STRING_EQUAL_CASE ~PLAT98~ BEGIN
+                SET has_plat98 = 1
+            END
+            PATCH_IF "%item%" STRING_EQUAL_CASE ~WAND05~ || "%item%" STRING_EQUAL_CASE ~WAND0510~ || "%item%" STRING_EQUAL_CASE ~WAND05*10~ || "%item%" STRING_EQUAL_CASE ~POTN08~ BEGIN
+                SET has_removed_items = 1
+            END
+        END
+    END
+    PATCH_IF !has_plat99_stack || !has_plat98 BEGIN
+        PATCH_FAIL ~RNDEQUIP.2DA is missing PLAT99*10 or PLAT98 after item replacement.~
+    END
+    PATCH_IF has_removed_items BEGIN
+        PATCH_FAIL ~RNDEQUIP.2DA still contains WAND05, WAND0510, or POTN08 after item replacement.~
+    END
+BUT_ONLY

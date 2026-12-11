@@ -62,6 +62,7 @@ BEGIN ~Test scrolls~
 DESIGNATED 300
 
 INCLUDE ~rick_bigg_mod/lib/poc/test_scrolls.tpa~
+INCLUDE ~rick_bigg_mod/lib/poc/test_scrolls_asserts.tpa~
 
 
 
