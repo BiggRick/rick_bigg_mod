@@ -2,7 +2,7 @@ INCLUDE ~rick_bigg_mod/lib/duplicate_spell.tpa~
 
 
 ACTION_BASH_FOR ~rick_bigg_mod/lib/spells~ ~^.*\.tpa$~ BEGIN
-	ACTION_IF ~%BASH_FOR_RES%~ STRING_EQUAL_CASE ~spells_override~ BEGIN
+	ACTION_IF ~%BASH_FOR_RES%~ STRING_EQUAL_CASE ~spells_overwrite~ BEGIN
 		PRINT ~SKIP %BASH_FOR_FILESPEC%~
 	END ELSE BEGIN
 		PRINT ~EXECUTE %BASH_FOR_FILESPEC%~
