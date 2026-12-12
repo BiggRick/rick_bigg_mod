@@ -1,6 +1,8 @@
 OUTER_SET rbm_load_test_item_overwrite = 1
 
 INCLUDE ~rick_bigg_mod/lib/items/items_overwrite.tpa~
+INCLUDE ~rick_bigg_mod/lib/are_functions.tpa~
+INCLUDE ~rick_bigg_mod/lib/replace_items.tpa~
 
 DEFINE_ACTION_FUNCTION rbm_spell_scroll_price
     INT_VAR spell_level = 0

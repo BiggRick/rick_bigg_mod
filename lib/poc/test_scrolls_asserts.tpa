@@ -101,7 +101,7 @@ BUT_ONLY
 
 COPY_EXISTING ~RNDEQUIP.2DA~ ~override~
     READ_2DA_ENTRIES_NOW rbm_equipment_items_read 3
-    SET has_plat99_stack = 0
+    SET has_plat9910 = 0
     SET has_plat98 = 0
     SET has_removed_items = 0
     FOR (row = 1; row < rbm_equipment_items_read; row += 1) BEGIN
@@ -109,8 +109,8 @@ COPY_EXISTING ~RNDEQUIP.2DA~ ~override~
         FOR (column = 1; column < column_count; column += 1) BEGIN
             READ_2DA_ENTRY_FORMER rbm_equipment_items_read row column item
             TO_UPPER item
-            PATCH_IF "%item%" STRING_EQUAL_CASE ~PLAT99*10~ BEGIN
-                SET has_plat99_stack = 1
+            PATCH_IF "%item%" STRING_EQUAL_CASE ~PLAT9910~ BEGIN
+                SET has_plat9910 = 1
             END
             PATCH_IF "%item%" STRING_EQUAL_CASE ~PLAT98~ BEGIN
                 SET has_plat98 = 1
@@ -120,10 +120,47 @@ COPY_EXISTING ~RNDEQUIP.2DA~ ~override~
             END
         END
     END
-    PATCH_IF !has_plat99_stack || !has_plat98 BEGIN
-        PATCH_FAIL ~RNDEQUIP.2DA is missing PLAT99*10 or PLAT98 after item replacement.~
+    PATCH_IF !has_plat9910 || !has_plat98 BEGIN
+        PATCH_FAIL ~RNDEQUIP.2DA is missing PLAT9910 or PLAT98 after item replacement.~
     END
     PATCH_IF has_removed_items BEGIN
         PATCH_FAIL ~RNDEQUIP.2DA still contains WAND05, WAND0510, or POTN08 after item replacement.~
     END
 BUT_ONLY
+
+LAF rbm_resolve_random_item
+    STR_VAR item_name = ~AX1H11~
+    RET resolved_item quantity
+END
+ACTION_IF !("%resolved_item%" STRING_EQUAL_CASE ~AX1H11~) BEGIN
+    FAIL ~Resolving a regular item changed it to %resolved_item%.~
+END
+ACTION_IF quantity != 1 BEGIN
+    FAIL ~Resolving a regular item changed its quantity to %quantity%.~
+END
+
+LAF rbm_resolve_random_item
+    STR_VAR item_name = ~RNDWAND~
+    RET resolved_item quantity
+END
+ACTION_IF quantity != 1 BEGIN
+    FAIL ~Resolving RNDWAND changed its default item quantity to %quantity%.~
+END
+ACTION_IF !("%resolved_item%" STRING_EQUAL_CASE ~WAND03~) &&
+          !("%resolved_item%" STRING_EQUAL_CASE ~PLAT99~) &&
+          !("%resolved_item%" STRING_EQUAL_CASE ~WAND06~) &&
+          !("%resolved_item%" STRING_EQUAL_CASE ~WAND07~) &&
+          !("%resolved_item%" STRING_EQUAL_CASE ~WAND08~) BEGIN
+    FAIL ~RNDWAND resolved to %resolved_item%, which is not an item outcome from RNDTRES.2DA.~
+END
+
+LAF rbm_resolve_random_item
+    STR_VAR item_name = ~RNDMAG01~
+    RET resolved_item quantity
+END
+ACTION_IF IS_AN_INT ~%resolved_item%~ BEGIN
+    FAIL ~RNDMAG01 resolved to %resolved_item%; gold outcomes must be excluded.~
+END
+ACTION_IF !FILE_EXISTS_IN_GAME ~%resolved_item%.ITM~ BEGIN
+    FAIL ~RNDMAG01 resolved to %resolved_item%, which is not an item resource.~
+END

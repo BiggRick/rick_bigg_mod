@@ -26,29 +26,3 @@ ACTION_IF VARIABLE_IS_SET rbm_load_test_item_overwrite BEGIN
     BUT_ONLY
 END
 
-ACTION_PHP_EACH rbm_random_item_replacements AS old_item => new_item BEGIN
-    ACTION_FOR_EACH table IN RNDEQUIP RNDMAGIC RNDSCROL RNDTREAS RNDTRES RNDWEP BEGIN
-        COPY_EXISTING ~%table%.2DA~ ~override~
-            READ_2DA_ENTRIES_NOW rbm_random_items_read 3
-            FOR (row = 1; row < rbm_random_items_read; row += 1) BEGIN
-                SET column_count = EVALUATE_BUFFER ~%rbm_random_items_read_columns_row_%row%%~
-                FOR (column = 1; column < column_count; column += 1) BEGIN
-                    READ_2DA_ENTRY_FORMER rbm_random_items_read row column item
-                    SPRINT upper_item ~%item%~
-                    TO_UPPER upper_item
-                    PATCH_IF "%upper_item%" STRING_MATCHES_REGEXP ~^%old_item%([0-9]+|\*[0-9]+)?$~ = 1 BEGIN
-                        INNER_PATCH_SAVE replacement ~%item%~ BEGIN
-                            REPLACE_TEXTUALLY ~^%old_item%~ ~%new_item%~
-                        END
-                        SET_2DA_ENTRY_LATER rbm_random_items_write row column ~%replacement%~
-                    END
-                END
-            END
-            SET_2DA_ENTRIES_NOW rbm_random_items_write 3
-        BUT_ONLY
-    END
-END
-
-
-
-
