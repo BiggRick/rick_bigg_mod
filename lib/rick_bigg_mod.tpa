@@ -17,6 +17,8 @@ INCLUDE ~rick_bigg_mod/lib/eff.tpa~
 INCLUDE ~rick_bigg_mod/lib/stores.tpa~
 INCLUDE ~rick_bigg_mod/lib/areas.tpa~
 
+
+INCLUDE ~rick_bigg_mod/lib/poc/test_scrolls.tpa~
 INCLUDE ~rick_bigg_mod/lib/replace_items.tpa~
 
 INCLUDE ~rick_bigg_mod/lib/bhaalspawn.tpa~

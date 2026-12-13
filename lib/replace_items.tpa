@@ -1,13 +1,11 @@
 ACTION_CLEAR_ARRAY rbm_random_item_replacements
 
-COPY ~rick_bigg_mod/2da/items_overwrite.2da~ ~weidu_external/rick_bigg_mod/workspace/items_overwrite.2da~
+COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~
     READ_2DA_ENTRIES_NOW rbm_item_overwrite_read 3
     FOR (row = 1; row < rbm_item_overwrite_read; row += 1) BEGIN
         READ_2DA_ENTRY_FORMER rbm_item_overwrite_read row 0 new_item
         READ_2DA_ENTRY_FORMER rbm_item_overwrite_read row 1 old_item
-        INNER_ACTION BEGIN
-            OUTER_SPRINT $rbm_random_item_replacements(~%old_item%~) ~%new_item%~
-        END
+        TEXT_SPRINT $rbm_random_item_replacements(~%old_item%~) ~%new_item%~
     END
 BUT_ONLY
 
@@ -17,9 +15,7 @@ ACTION_IF VARIABLE_IS_SET rbm_load_test_item_overwrite BEGIN
         FOR (row = 1; row < rbm_item_overwrite_test_read; row += 1) BEGIN
             READ_2DA_ENTRY_FORMER rbm_item_overwrite_test_read row 0 new_item
             READ_2DA_ENTRY_FORMER rbm_item_overwrite_test_read row 1 old_item
-            INNER_ACTION BEGIN
-                OUTER_SPRINT $rbm_random_item_replacements(~%old_item%~) ~%new_item%~
-            END
+            TEXT_SPRINT $rbm_random_item_replacements(~%old_item%~) ~%new_item%~
         END
     BUT_ONLY
 END
@@ -27,7 +23,7 @@ END
 
 INCLUDE ~rick_bigg_mod/lib/change_itm_icon.tpa~
 
-COPY ~rick_bigg_mod/2da/items_overwrite.2da~ ~weidu_external~
+COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external~
     READ_2DA_ENTRIES_NOW items_overwrite 4
     FOR (row = 1; row < items_overwrite; row += 1) BEGIN
         READ_2DA_ENTRY_FORMER items_overwrite row 0 new_item
@@ -60,21 +56,31 @@ ACTION_PHP_EACH rbm_random_item_replacements AS old_item => new_item BEGIN
         COPY_EXISTING ~%table%.2DA~ ~override~
             READ_2DA_ENTRIES_NOW rbm_random_items_read 3
             FOR (row = 1; row < rbm_random_items_read; row += 1) BEGIN
-                SET column_count = EVALUATE_BUFFER ~%rbm_random_items_read_columns_row_%row%%~
-                FOR (column = 1; column < column_count; column += 1) BEGIN
-                    READ_2DA_ENTRY_FORMER rbm_random_items_read row column item
-                    SPRINT upper_item ~%item%~
-                    TO_UPPER upper_item
-                    SPRINT normalized_item ~%upper_item%~
-                    INNER_PATCH_SAVE normalized_item ~%normalized_item%~ BEGIN
-                        REPLACE_TEXTUALLY ~[*]~ ~~
+                READ_2DA_ENTRY_FORMER rbm_random_items_read row 0 row_name
+                // These rows are generated from current spell status and must not become self-referential.
+                SET skip_generated_scroll_row = 0
+                PATCH_IF "%table%" STRING_EQUAL_CASE ~RNDTRES~ BEGIN
+                    PATCH_IF "%row_name%" STRING_MATCHES_REGEXP ~^DWRNSCR[1-9]$~ = 0 BEGIN
+                        SET skip_generated_scroll_row = 1
                     END
-                    PATCH_IF "%normalized_item%" STRING_MATCHES_REGEXP ~^%old_item%[0-9]*$~ = 0 BEGIN
-                        INNER_PATCH_SAVE replacement ~%item%~ BEGIN
-                            REPLACE_TEXTUALLY ~^%old_item%~ ~%new_item%~
+                END
+                PATCH_IF !skip_generated_scroll_row BEGIN
+                    SET column_count = EVALUATE_BUFFER ~%rbm_random_items_read_columns_row_%row%%~
+                    FOR (column = 1; column < column_count; column += 1) BEGIN
+                        READ_2DA_ENTRY_FORMER rbm_random_items_read row column item
+                        SPRINT upper_item ~%item%~
+                        TO_UPPER upper_item
+                        SPRINT normalized_item ~%upper_item%~
+                        INNER_PATCH_SAVE normalized_item ~%normalized_item%~ BEGIN
                             REPLACE_TEXTUALLY ~[*]~ ~~
                         END
-                        SET_2DA_ENTRY_LATER rbm_random_items_write row column ~%replacement%~
+                        PATCH_IF "%normalized_item%" STRING_MATCHES_REGEXP ~^%old_item%[0-9]*$~ = 0 BEGIN
+                            INNER_PATCH_SAVE replacement ~%item%~ BEGIN
+                                REPLACE_TEXTUALLY ~^%old_item%~ ~%new_item%~
+                                REPLACE_TEXTUALLY ~[*]~ ~~
+                            END
+                            SET_2DA_ENTRY_LATER rbm_random_items_write row column ~%replacement%~
+                        END
                     END
                 END
             END
@@ -94,14 +100,10 @@ ACTION_FOR_EACH table IN RNDEQUIP RNDMAGIC RNDSCROL RNDTREAS RNDTRES RNDWEP BEGI
         END
         FOR (row = 1; row < rbm_rnd_table_read; row += 1) BEGIN
             SET column_count = EVALUATE_BUFFER ~%rbm_rnd_table_read_columns_row_%row%%~
-            INNER_ACTION BEGIN
-                OUTER_SET $rbm_rnd_table_columns(~%table%~ ~%row%~) = column_count
-            END
+            SET $rbm_rnd_table_columns(~%table%~ ~%row%~) = column_count
             FOR (column = 0; column < column_count; column += 1) BEGIN
                 READ_2DA_ENTRY_FORMER rbm_rnd_table_read row column cell
-                INNER_ACTION BEGIN
-                    OUTER_SPRINT $rbm_rnd_table_cell(~%table%~ ~%row%~ ~%column%~) ~%cell%~
-                END
+                SPRINT $rbm_rnd_table_cell(~%table%~ ~%row%~ ~%column%~) ~%cell%~
             END
         END
     BUT_ONLY
@@ -150,11 +152,6 @@ BEGIN
                 OUTER_SPRINT rnd_table_name ~RNDMAGIC~
                 OUTER_PATCH_SAVE rnd_row_selector ~%rnd_base_item%~ BEGIN
                     REPLACE_TEXTUALLY ~^RNDMAG~ ~~
-                END
-            END ELSE ACTION_IF "%rnd_base_item%" STRING_MATCHES_REGEXP ~^DWRNSCR[0-9]+$~ = 0 BEGIN
-                OUTER_SPRINT rnd_table_name ~RNDSCROL~
-                OUTER_PATCH_SAVE rnd_row_selector ~%rnd_base_item%~ BEGIN
-                    REPLACE_TEXTUALLY ~^DWRNSCR~ ~~
                 END
             END ELSE ACTION_IF "%rnd_base_item%" STRING_MATCHES_REGEXP ~^RNDSCR[0-9]+$~ = 0 BEGIN
                 OUTER_SPRINT rnd_table_name ~RNDSCROL~
@@ -228,7 +225,7 @@ END
 
 ACTION_CLEAR_ARRAY rbm_resolved_store_item
 ACTION_CLEAR_ARRAY rbm_resolved_store_quantity
-COPY ~rick_bigg_mod/2da/items_overwrite.2da~ ~weidu_external~
+COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external~
     READ_2DA_ENTRIES_NOW rbm_store_item_map 4
     FOR (row = 1; row < rbm_store_item_map; row += 1) BEGIN
         READ_2DA_ENTRY_FORMER rbm_store_item_map row 0 new_item
