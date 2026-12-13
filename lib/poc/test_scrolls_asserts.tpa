@@ -23,6 +23,64 @@ ACTION_IF $rbm_spell_status_by_resref(~SPWI106~) STRING_EQUAL_CASE ~REMOVED~ BEG
 END ELSE BEGIN
     FAIL ~SPWI106 should be marked REMOVED in spells.2da.~
 END
+DEFINE_ACTION_FUNCTION rbm_assert_scroll_sequencer_description
+    STR_VAR spell = ""
+            memorized_spell = ""
+            expected_status = ""
+BEGIN
+    ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~%spell%~) BEGIN
+        FAIL ~No arcane scroll for %spell% was found.~
+    END
+    OUTER_SPRINT actual_status $rbm_spell_status_by_resref(~%spell%~)
+    ACTION_IF "%actual_status%" STRING_COMPARE_CASE "%expected_status%" BEGIN
+        FAIL ~%spell% has status %actual_status%; expected %expected_status%.~
+    END
+    OUTER_SPRINT test_scroll_item $rbm_arcane_scroll_item_by_spell(~%spell%~)
+
+    COPY_EXISTING ~%spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_test_spell.SPL~
+        READ_STRREF 0x08 test_scroll_spell_name
+        READ_STRREF 0x50 test_scroll_spell_description
+        INNER_ACTION BEGIN
+            OUTER_SPRINT rbm_test_scroll_spell_name ~%test_scroll_spell_name%~
+            OUTER_SPRINT rbm_test_scroll_spell_description ~%test_scroll_spell_description%~
+        END
+    BUT_ONLY
+
+    COPY_EXISTING ~%memorized_spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_test_memorized.SPL~
+        READ_STRREF 0x08 test_memorized_spell_name
+        INNER_ACTION BEGIN
+            OUTER_SPRINT rbm_test_memorized_spell_name ~%test_memorized_spell_name%~
+        END
+    BUT_ONLY
+
+    OUTER_SPRINT expected_scroll_description ~%rbm_test_scroll_spell_description%
+
+Wizards should normally memorize %rbm_test_memorized_spell_name%, %rbm_test_scroll_spell_name% is provided for use in sequencers.~
+    COPY_EXISTING ~%test_scroll_item%.ITM~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_test_item.ITM~
+        READ_STRREF 0x54 test_actual_scroll_description
+        PATCH_IF "%test_actual_scroll_description%" STRING_COMPARE "%expected_scroll_description%" BEGIN
+            PATCH_FAIL ~The %spell% scroll description did not end with its sequencer note.~
+        END
+    BUT_ONLY
+END
+
+LAF rbm_assert_scroll_sequencer_description
+    STR_VAR spell = ~SPWI516~
+            memorized_spell = ~SPWI599~
+            expected_status = ~SAME_LEVEL_SPWI599~
+END
+
+LAF rbm_assert_scroll_sequencer_description
+    STR_VAR spell = ~SPWI319~
+            memorized_spell = ~SPWI422~
+            expected_status = ~CHANGED_LEVEL_SPWI422~
+END
+
+LAF rbm_assert_scroll_sequencer_description
+    STR_VAR spell = ~SPWI521~
+            memorized_spell = ~SPWI599~
+            expected_status = ~SAME_LEVEL_SPWI599~
+END
 
 ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI419~) BEGIN
     FAIL ~No arcane scroll for SPWI419 (Abjure Defense) was found.~
@@ -98,6 +156,16 @@ COPY_EXISTING ~SPWI799.SPL~ ~override~
         BUT_ONLY
     END
 BUT_ONLY
+
+ACTION_IF $rbm_spell_base_status_by_resref(~SPWI122~) STRING_EQUAL_CASE ~SAME_LEVEL~ BEGIN
+    ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI122~) BEGIN
+        FAIL ~SAME_LEVEL spell SPWI122 should create a scroll when no existing scroll is found.~
+    END
+    OUTER_SPRINT rbm_detect_alignment_scroll $rbm_arcane_scroll_item_by_spell(~SPWI122~)
+    ACTION_IF !FILE_EXISTS_IN_GAME ~%rbm_detect_alignment_scroll%.ITM~ BEGIN
+        FAIL ~The SAME_LEVEL scroll %rbm_detect_alignment_scroll%.ITM was not created.~
+    END
+END
 
 COPY_EXISTING ~RNDEQUIP.2DA~ ~override~
     READ_2DA_ENTRIES_NOW rbm_equipment_items_read 3
