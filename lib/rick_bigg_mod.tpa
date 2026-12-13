@@ -1,31 +1,31 @@
 
-INCLUDE ~rick_bigg_mod/lib/change_msec_pro.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/change_msec_pro.tpa~ LAM ~rbm_include~
 
 COPY ~weidu_external/rick_bigg_mod/workspace/copy~ ~override~
 
 
 
-INCLUDE ~rick_bigg_mod/lib/borrowed_from_cdtweaks/joinable_npc_array.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/borrowed_from_cdtweaks/joinable_npc_array.tpa~ LAM ~rbm_include~
 
-INCLUDE ~rick_bigg_mod/lib/items.tpa~
-INCLUDE ~rick_bigg_mod/lib/spells.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/items.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/spells.tpa~ LAM ~rbm_include~
 
 // FIXME - HP recalculation
 
-INCLUDE ~rick_bigg_mod/lib/creatures.tpa~
-INCLUDE ~rick_bigg_mod/lib/eff.tpa~
-INCLUDE ~rick_bigg_mod/lib/stores.tpa~
-INCLUDE ~rick_bigg_mod/lib/areas.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/creatures.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/eff.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/stores.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/areas.tpa~ LAM ~rbm_include~
 
 
-INCLUDE ~rick_bigg_mod/lib/poc/test_scrolls.tpa~
-INCLUDE ~rick_bigg_mod/lib/replace_items.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/wizard_scrolls.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/replace_items.tpa~ LAM ~rbm_include~
 
-INCLUDE ~rick_bigg_mod/lib/bhaalspawn.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/bhaalspawn.tpa~ LAM ~rbm_include~
 
-INCLUDE ~rick_bigg_mod/lib/races.tpa~
-INCLUDE ~rick_bigg_mod/lib/classes.tpa~
-INCLUDE ~rick_bigg_mod/lib/styles.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/races.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/classes.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/styles.tpa~ LAM ~rbm_include~
 
 COMPILE ~rick_bigg_mod/compile~
 
@@ -46,5 +46,5 @@ ACTION_BASH_FOR ~rick_bigg_mod/extend_top~ ~^.*\.baf$~ BEGIN
 END
 
 
-INCLUDE ~rick_bigg_mod/lib/item_rules.tpa~
-INCLUDE ~rick_bigg_mod/lib/weaponproficiencies.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/item_rules.tpa~ LAM ~rbm_include~
+// OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/weaponproficiencies.tpa~ LAM ~rbm_include~

@@ -4,7 +4,7 @@ MKDIR ~weidu_external/rick_bigg_mod/2da~
 COPY ~rick_bigg_mod/2da/items_overwrite.2da~ ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~
 OUTER_SET rbm_items_overwrite_working_copy_ready = 1
 
-INCLUDE ~rick_bigg_mod/lib/are_functions.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/are_functions.tpa~ LAM ~rbm_include~
 
 DEFINE_ACTION_FUNCTION rbm_spell_scroll_price
     INT_VAR spell_level = 0

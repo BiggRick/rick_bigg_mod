@@ -1,5 +1,5 @@
 ACTION_BASH_FOR ~rick_bigg_mod/lib/stores~ ~^.*\.tpa$~ BEGIN
     PRINT ~EXECUTE %BASH_FOR_FILESPEC%~
-    INCLUDE ~%BASH_FOR_FILESPEC%~
+    OUTER_TEXT_SPRINT rbm_file_to_include ~%BASH_FOR_FILESPEC%~ LAM ~rbm_include~
 END
 

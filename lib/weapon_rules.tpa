@@ -4,7 +4,7 @@ COPY ~rick_bigg_mod/2da/weapon_rules.2da~ ~weidu_external~
 BUT_ONLY
 
 
-INCLUDE ~rick_bigg_mod/lib/redescribe_weapon.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/redescribe_weapon.tpa~ LAM ~rbm_include~
 
 
 			

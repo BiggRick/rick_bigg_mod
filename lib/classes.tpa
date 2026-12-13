@@ -1,4 +1,4 @@
-INCLUDE ~rick_bigg_mod/lib/specialist_mages.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/specialist_mages.tpa~ LAM ~rbm_include~
 
 COPY ~weidu_external/rick_bigg_mod/workspace/spell/tb#cl001.spl~ ~override/tb#cl001.spl~
      ~weidu_external/rick_bigg_mod/workspace/spell/tb#cl001.spl~ ~override/tb#cl002.spl~

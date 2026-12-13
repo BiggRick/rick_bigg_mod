@@ -25,7 +25,15 @@ ALWAYS
 //    ACTION_DEFINE_ARRAY cdreload BEGIN descriptions items_description END // List of tra files that contain strings used for game content that get converted in the next step
     
 //    LAF HANDLE_CHARSETS INT_VAR infer_charset = 1 STR_VAR tra_path = EVAL ~%MOD_FOLDER%/lang~ noconvert_array = cdnoconvert reload_array = cdreload out_path = "weidu_external/rick_bigg_mod/tra" END
-    INCLUDE ~rick_bigg_mod/lib/common_functions.tpa~
+    DEFINE_ACTION_MACRO rbm_include BEGIN
+      ACTION_TIME ~%rbm_file_to_include%~ BEGIN
+        
+        PRINT ~execute %rbm_file_to_include%~
+        INCLUDE ~%rbm_file_to_include%~
+      END
+    END
+
+    OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/common_functions.tpa~ LAM ~rbm_include~
   END
 END
 
@@ -49,7 +57,7 @@ END
 BEGIN ~Rick & Bigg Mod~
 DESIGNATED 100
 
-INCLUDE ~rick_bigg_mod/lib/rick_bigg_mod.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/rick_bigg_mod.tpa~ LAM ~rbm_include~
 
 
 
@@ -61,9 +69,9 @@ INCLUDE ~rick_bigg_mod/lib/rick_bigg_mod.tpa~
 BEGIN ~Test scrolls~
 DESIGNATED 300
 
-INCLUDE ~rick_bigg_mod/lib/poc/test_scrolls.tpa~
-INCLUDE ~rick_bigg_mod/lib/replace_items.tpa~
-INCLUDE ~rick_bigg_mod/lib/poc/test_scrolls_asserts.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/wizard_scrolls.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/replace_items.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/poc/test_scrolls_asserts.tpa~ LAM ~rbm_include~
 
 
 
@@ -94,8 +102,8 @@ BEGIN ~Test gender conversion~
 DESIGNATED 302
 
 APPEND ~gender.ids~ ~55 ILLUSIONARY_SUMMON_OR_IMAGE~
-INCLUDE ~rick_bigg_mod/lib/change_msec_pro.tpa~
-INCLUDE ~rick_bigg_mod/lib/poc/test_change_msec_pro_asserts.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/change_msec_pro.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/poc/test_change_msec_pro_asserts.tpa~ LAM ~rbm_include~
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -106,7 +114,7 @@ DESIGNATED 999
 NO_LOG_RECORD
 
 SILENT
-INCLUDE ~rick_bigg_mod/lib/debug_eff_files.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/debug_eff_files.tpa~ LAM ~rbm_include~
 VERBOSE
 AT_NOW ~weidu_external/rick_bigg_mod/effects.txt~
 

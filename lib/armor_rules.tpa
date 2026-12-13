@@ -57,7 +57,7 @@ BEGIN
 	END
 END
 
-INCLUDE ~rick_bigg_mod/lib/redescribe_armor.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/redescribe_armor.tpa~ LAM ~rbm_include~
 
 OUTER_SET dummy_value = 0 - 1000
 

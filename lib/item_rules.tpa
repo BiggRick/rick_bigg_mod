@@ -1,7 +1,7 @@
-INCLUDE ~rick_bigg_mod/lib/redescribe_shared.tpa~
-INCLUDE ~rick_bigg_mod/lib/weapon_rules.tpa~
-INCLUDE ~rick_bigg_mod/lib/armor_rules.tpa~
-INCLUDE ~rick_bigg_mod/lib/fix_unusabilities.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/redescribe_shared.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/weapon_rules.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/armor_rules.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/fix_unusabilities.tpa~ LAM ~rbm_include~
 
 COPY_EXISTING_REGEXP ~^.*\.ITM$~ ~override~
 	LAUNCH_PATCH_MACRO ~weapon_rules~

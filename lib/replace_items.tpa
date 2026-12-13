@@ -21,7 +21,7 @@ ACTION_IF VARIABLE_IS_SET rbm_load_test_item_overwrite BEGIN
 END
 
 
-INCLUDE ~rick_bigg_mod/lib/change_itm_icon.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/change_itm_icon.tpa~ LAM ~rbm_include~
 
 COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external~
     READ_2DA_ENTRIES_NOW items_overwrite 4
