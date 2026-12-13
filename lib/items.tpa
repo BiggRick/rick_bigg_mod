@@ -1,13 +1,6 @@
 ACTION_BASH_FOR ~rick_bigg_mod/lib/items~ ~^.*\.tpa$~ BEGIN
-	ACTION_IF ~%BASH_FOR_RES%~ STRING_EQUAL_CASE ~items_overwrite~ BEGIN
-		PRINT ~SKIP %BASH_FOR_FILESPEC%~
-	END ELSE BEGIN
-		PRINT ~EXECUTE %BASH_FOR_FILESPEC%~
-		INCLUDE ~%BASH_FOR_FILESPEC%~
-	END
+	PRINT ~EXECUTE %BASH_FOR_FILESPEC%~
 END
-
-INCLUDE ~rick_bigg_mod/lib/items/items_overwrite.tpa~
 
 
 
