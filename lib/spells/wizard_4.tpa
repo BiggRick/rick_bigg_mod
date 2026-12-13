@@ -330,7 +330,7 @@ When this spell is cast, great magical hailstones pound down for 5 rounds within
 
 //CLOAK OF FEAR//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI497.spl" "override"
-	SAY NAME1 "Contagion"
+	SAY NAME1 "Cloak of Fear"
 	SAY UNIDENTIFIED_DESC 
 "Cloak of Fear
 Level: 4

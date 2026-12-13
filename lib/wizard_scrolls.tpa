@@ -42,11 +42,19 @@ BEGIN
         READ_LONG 0x50 spell_description
         READ_STRREF 0x08 spell_name_text
         READ_STRREF 0x50 spell_description_text
+        READ_ASCII 0x3a spell_icon (8) NULL
         INNER_ACTION BEGIN
             LAF rbm_spell_scroll_price
                 INT_VAR spell_level = spell_level
                 STR_VAR spell_resref = ~%spell%~
                 RET price
+            END
+            OUTER_SPRINT scroll_icon ~~
+            ACTION_IF "%spell_icon%" STRING_COMPARE_CASE "" BEGIN
+                OUTER_PATCH_SAVE scroll_icon ~%spell_icon%~ BEGIN
+                    REPLACE_TEXTUALLY ~.$~ ~A~
+                END
+                ACTION_TO_UPPER scroll_icon
             END
             OUTER_SPRINT updated_spell_description ~%spell_description_text%
 
@@ -57,6 +65,15 @@ Wizards should normally memorize %related_spell_name%, %spell_name_text% is prov
                     WRITE_LONG 0x34 price
                     WRITE_LONG 0x08 spell_name
                     WRITE_LONG 0x0c spell_name
+                    PATCH_IF !("%scroll_icon%" STRING_EQUAL_CASE "") BEGIN
+                        WRITE_ASCII 0x3a ~%scroll_icon%~ #8
+                        READ_LONG 0x64 ability_offset
+                        READ_SHORT 0x68 ability_count
+                        FOR (ability = 0; ability < ability_count; ability += 1) BEGIN
+                            SET ability_offset_current = ability_offset + ability * 0x38
+                            WRITE_ASCII ability_offset_current + 0x04 ~%scroll_icon%~ #8
+                        END
+                    END
                     PATCH_IF "%related_spell%" STRING_EQUAL_CASE "" BEGIN
                         WRITE_LONG 0x50 spell_description
                         WRITE_LONG 0x54 spell_description
@@ -81,11 +98,14 @@ Wizards should normally memorize %related_spell_name%, %spell_name_text% is prov
                         SET ability_offset_current = ability_offset + ability * 0x38
                         READ_SHORT ability_offset_current + 0x20 first_effect
                         READ_SHORT ability_offset_current + 0x22 effect_count
+                        PATCH_IF !("%scroll_icon%" STRING_EQUAL_CASE "") BEGIN
+                            WRITE_ASCII ability_offset_current + 0x04 ~%scroll_icon%~ #8
+                        END
 
                         FOR (effect = 0; effect < effect_count; effect += 1) BEGIN
                             SET effect_offset = effects_offset + (first_effect + effect) * 0x30
                             READ_SHORT effect_offset opcode
-                            PATCH_IF opcode = 146 || opcode = 147 BEGIN
+                            PATCH_IF opcode = 146 || opcode = 147 || opcode = 148 BEGIN
                                 WRITE_ASCII effect_offset + 0x14 ~%spell%~ #8
                                 SET found_spell_effect = 1
                             END
@@ -98,6 +118,9 @@ Wizards should normally memorize %related_spell_name%, %spell_name_text% is prov
                     WRITE_LONG 0x34 price
                     WRITE_LONG 0x08 spell_name
                     WRITE_LONG 0x0c spell_name
+                    PATCH_IF !("%scroll_icon%" STRING_EQUAL_CASE "") BEGIN
+                        WRITE_ASCII 0x3a ~%scroll_icon%~ #8
+                    END
                     PATCH_IF "%related_spell%" STRING_EQUAL_CASE "" BEGIN
                         WRITE_LONG 0x50 spell_description
                         WRITE_LONG 0x54 spell_description
