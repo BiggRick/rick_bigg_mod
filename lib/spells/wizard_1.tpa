@@ -19,7 +19,7 @@ This spell grants the recipient immunity to all petrification attacks. This incl
 
 
 //GLITTERDUST//
-COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI224.spl" "override"
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI123.spl" "override"
 	SAY NAME1 "Glitterdust"
 	SAY UNIDENTIFIED_DESC 
 "Glitterdust
@@ -118,8 +118,8 @@ A Spook spell enables the wizard to play upon natural fears to cause the target 
 
 
 
-//BLUR - per Valerio, da livello 2 a livello 1//
-COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI201.spl" "override"
+//BLUR//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI106.spl" "override"
 	SAY NAME1 "Blur"
 	SAY UNIDENTIFIED_DESC 
 "Blur
@@ -213,7 +213,7 @@ Upon casting this spell, the wizard creates one illusory image of himself that w
 
 
 //MALISON - icona e codice e scroll by Valerio//
-COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI199.spl" "override"
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI109.spl" "override"
 	SAY NAME1 "Malison"
 	SAY UNIDENTIFIED_DESC 
 "Malison

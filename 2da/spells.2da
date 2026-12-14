@@ -7,10 +7,10 @@ SPWI102     WIZARD_ARMOR                                 SAME_LEVEL
 SPWI103     WIZARD_BURNING_HANDS                         SAME_LEVEL
 SPWI104     WIZARD_CHARM_PERSON                          SAME_LEVEL
 SPWI105     WIZARD_COLOR_SPRAY                           SAME_LEVEL
-SPWI106     WIZARD_OBSCURING_MIST                        REMOVED
+SPWI106     WIZARD_BLUR_RBM                              NEW
 SPWI107     WIZARD_MONSTER_SUMMONING_LEVEL_1             SAME_LEVEL
 SPWI108     WIZARD_PROTECTION_FROM_PETRIFICATION         SAME_LEVEL
-SPWI109     WIZARD_EXPEDITIOUS_RETREAT                   REMOVED
+SPWI109     WIZARD_MALISON_RBM                           NEW
 SPWI110     WIZARD_IDENTIFY                              SAME_LEVEL
 SPWI111     WIZARD_TRUE_STRIKE                           SAME_LEVEL
 SPWI112     WIZARD_MAGIC_MISSILE                         SAME_LEVEL
@@ -24,14 +24,12 @@ SPWI119     WIZARD_LARLOCH_MINOR_DRAIN                   SAME_LEVEL
 SPWI120     WIZARD_REFLECTED_IMAGE                       SAME_LEVEL
 SPWI121     WIZARD_DIMENSION_JUMP                        SAME_LEVEL
 SPWI122     WIZARD_DETECT_ALIGNMENT                      SAME_LEVEL
-SPWI123     WIZARD_FIND_FAMILAR                          REMOVED
+SPWI123     WIZARD_GLITTERDUST_RBM                       NEW
 SPWI124     WIZARD_NAHALS_RECKLESS_DWEOMER               REMOVED
 SPWI125     WIZARD_SPOOK                                 SAME_LEVEL
-SPWI199     WIZARD_MALISON_RBM                           NEW
-SPWI201     WIZARD_BLUR                                  CHANGED_LEVEL
-SPWI224     WIZARD_GLITTERDUST                           CHANGED_LEVEL
 
 SPWI200     WIZARD_DARKNESS_15_FOOT                      REMOVED
+SPWI201     WIZARD_BLUR                                  REMOVED
 SPWI202     WIZARD_DETECT_EVIL                           REMOVED
 SPWI203     WIZARD_DETECT_INVISIBILITY                   SAME_LEVEL
 SPWI204     WIZARD_RESIST_ELEMENTS                       SAME_LEVEL
@@ -53,6 +51,7 @@ SPWI220     WIZARD_POWER_WORD_SLEEP                      REMOVED
 SPWI221     WIZARD_RAY_OF_ENFEEBLEMENT                   SAME_LEVEL
 SPWI222     WIZARD_CHAOS_SHIELD                          REMOVED
 SPWI223     WIZARD_SOUND_BURST                           SAME_LEVEL
+SPWI224     WIZARD_GLITTERDUST                           REMOVED
 SPWI225     WIZARD_SNILLOCS_SNOWBALL_SWARM               SAME_LEVEL
 SPWI226     WIZARD_DECASTAVE                             REMOVED
 SPWI227     WIZARD_CATS_GRACE                            REMOVED
