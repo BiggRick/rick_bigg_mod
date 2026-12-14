@@ -418,9 +418,9 @@ Casting Time: 1
 Area of Effect: Special
 Saving Throw: Special
 
-When the caster completes this spell, he gains the powers of a lich's touch. On a successful hit from the wizard, the target must save vs. Death at -2 or die. Even if they survives, the spell inflicts 6d8+6 points of magic damage, lowers the target's strength by 3 and fatigues them. Both effects last 1 turn. The spell expires once the caster makes a successful melee attack or after 1 turn has passed. The wizard gains a +4 bonus to hit the target.
+When the caster completes this spell, he gains the powers of a lich's touch. On a successful hit from the wizard, the target must save vs. Death at -2 or die. Even if they survives, the spell inflicts 6d8+6 points of magic damage, lowers the target's strength, dexterity and constitution by 3 and fatigues them. Both effects last 1 turn and do not stack with multiple castings. The spell expires once the caster makes a successful melee attack or after 1 turn has passed. The wizard gains a +4 bonus to hit the target.
 
-Undead suffer no effect from this spell.
+Undead and Golems suffer no effect from this spell.
 "
 
 

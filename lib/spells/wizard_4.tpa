@@ -330,7 +330,7 @@ When this spell is cast, great magical hailstones pound down for 5 rounds within
 
 //CLOAK OF FEAR//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI497.spl" "override"
-	SAY NAME1 "Contagion"
+	SAY NAME1 "Cloak of Fear"
 	SAY UNIDENTIFIED_DESC 
 "Cloak of Fear
 Level: 4
@@ -356,13 +356,14 @@ COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI409.spl" "override"
 Level: 4
 School: Necromancy
 Range: Short
-Duration: 8 hours
+Duration: Special
 Casting Time: 4
 Area of Effect: Target, and enemies within 5'
 Saving Throw: Death negates
 
-This spell causes a major disease and weakness in a creature. Every 2 rounds the afflicted individual must make a saving throw vs. death at -4 or suffer additional -2 penalty to strength, dexterity, constitution, and charisma (up to -8 to all stats). The effects of this spell will persist until the creature receives a Cure Disease spell, or the spell duration expires. This spell ignores magic resistance.
-Undead suffer no effect from this spell.
+This spell causes a major disease and weakness in a creature. The victim is fatigued for 8 hours and suffers one damage per second for one turn unless they save vs. Poison at -4. The effects of this spell will persist until the creature receives a Cure Disease spell, or the spell duration expires. This spell ignores magic resistance.
+
+Undead and Golems suffer no effect from this spell.
 "
 
 

@@ -328,8 +328,9 @@ Casting Time: 5
 Area of Effect: 30' radius
 Saving Throw: None
 
-Surges of negative energy render all hostile living creatures in the spell's area fatigued, as if they haven't rested in a day. Additionally, their Strength is reduced by 1 and their movement rate is decreased by 25%. Multiple castings of this spell are cumulative.
-Undead suffer no effect from this spell."
+Surges of negative energy render all hostile living creatures in the spell's area fatigued, as if they haven't rested in a day. Additionally, their Strength, Dexterity and Constitution are reduced by 3 and their movement rate is decreased by 25%. Multiple castings of this spell are not cumulative.
+
+Undead and Golems suffer no effect from this spell."
 
 
 

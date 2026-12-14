@@ -319,8 +319,9 @@ Casting Time: 2
 Area of Effect: 1 creature
 Saving Throw: Spell negates
 
-By means of a Ray of Enfeeblement, a wizard weakens an opponent, reducing its strength and thereby the attacks that rely upon it. The victim suffers a -6 penalty to strength and has its movement speed reduced by 50% unless they make a successful saving throw vs. spell at a -2 penalty.
-Undead suffer no effect from this spell.
+By means of a Ray of Enfeeblement, a wizard weakens an opponent, reducing its strength and thereby the attacks that rely upon it. The victim suffers a -6 penalty to strength, dexterity and constitution, it's fatigued and has its movement speed reduced by 50% unless they make a successful saving throw vs. spell at a -2 penalty. Multiple castings do not stack.
+
+Undead and Golems suffer no effect from this spell.
 "
 
 
@@ -356,7 +357,7 @@ COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI214.spl" "override"
 Level: 2
 School: Transmutation
 Range: Short
-Duration: 1 turn/level (max 10 turns)
+Duration: 5 turns
 Casting Time: 2
 Area of Effect: 1 creature
 Saving Throw: None
