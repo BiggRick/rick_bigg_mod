@@ -1,0 +1,357 @@
+
+//ARMOR OF FAITH - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR111.spl" "override"
+	SAY NAME1 "Armor of Faith"
+	SAY UNIDENTIFIED_DESC 
+"Armor of Faith
+Level: 1
+School: Abjuration
+Range: Personal
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: Caster
+Saving Throw: None
+
+The caster of the Armor of Faith receives significant protection against physical adamage. This magical armor is a force of energy that absorbs a portion of the damage intended for the caster, effectively reducing the damage sustained by 10%. Multiple castings of this spell are not cumulative.
+"
+
+
+
+
+
+//DETECT ALIGNMENT - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR104.spl" "override"
+	SAY NAME1 "Detect Alignment"
+	SAY UNIDENTIFIED_DESC 
+"Detect Alignment
+Level: 1
+School: Divination
+Range: Personal
+Duration: Instant
+Casting Time: 1
+Area of Effect: Special
+Saving Throw: None
+
+This spell allows the priest to search out the feelings of all creatures within the current area. When affected by this spell, a target will briefly glow red if he's evil, green if he's good, and white if he's neutral. Magic resistance does not affect this spell.
+"
+
+
+
+
+//SHILLELAGH - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR110.spl" "override"
+	SAY NAME1 "Shillelagh"
+	SAY UNIDENTIFIED_DESC 
+"Shillelagh
+Level: 1
+School: Conjuration
+Range: Personal
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: Special
+Saving Throw: None
+
+This spell enables the caster to create a magical cudgel. The shillelagh inflicts 2d4+1 points of damage on a successful hit and causes tendrils to wrap around and hold the victim in place for one round unless a save vs. wand is made. The caster wields the shillelagh according to his relative proficiency, at his normal THAC0. At level 1, it functions as a magical weapon with an enchantment bonus of +1. For every other four experience levels of the spellcaster, this bonus increases by one, up to a total of +3 enchantment level, +3 to attack rolls, and +3 to damage for a 9th-level caster. The shillelagh can be used only by the caster, and remains in his hand for the duration of the spell or until dispelled.
+"
+
+
+
+
+//MAGICAL STONE - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR106.spl" "override"
+	SAY NAME1 "Magical Stone"
+	SAY UNIDENTIFIED_DESC 
+"Magical Stone
+Level: 1
+School: Conjuration
+Range: Personal
+Duration: 5 turns
+Casting Time: 1
+Area of Effect: Special
+Saving Throw: None
+
+Using this spell, the priest can temporarily enchant three small stones, no larger than sling bullets. The character using them can then hurl up to three stones per round at an opponent, with a +4 bonus to attack rolls. Each stone that hits inflicts 1d4+2 points of damage (1d4+5 against undead), and is considered to be of +1 enchantment to determine what it can hit. The magic in each stone expires after 5 turns or when used.
+
+At higher levels the priest will summon six stones at 5th and nine stones at 9th level. Proficiency bonuses or maluses do not apply.
+"
+
+
+
+
+
+
+//CURSE - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR120.spl" "override"
+	SAY NAME1 "Curse"
+	SAY UNIDENTIFIED_DESC 
+"Curse
+Level: 1
+School: Enchantment
+Range: Visual range of the caster
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 15-ft. radius
+Saving Throw: None
+
+When uttering the Curse spell, the caster lowers the morale of enemy creatures and any attack and damage rolls they make by 1. At the instant the spell is completed, it affects all creatures in a 15-ft. radius centered on the point selected by the caster. Affected creatures leaving the area are still subject to the spell's effect; those entering the area after the casting is completed are not.
+"
+
+
+
+
+//CAUSE LIGHT WOUNDS - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR117.spl" "override"
+	SAY NAME1 "Cause Light Wounds"
+	SAY UNIDENTIFIED_DESC 
+"Cause Light Wounds
+Level: 1
+School: Necromancy
+Range: Personal
+Duration: Special
+Casting Time: 1
+Area of Effect: 1 creature
+Saving Throw: None
+
+This spell is the reverse of Cure Light Wounds. Instead of healing the creature touched, it causes damage. On a successful touch from the priest, the spell inflicts 1d8 + 2/level points of damage upon the target (up to a maximum of 1d8+20). The spell expires once the priest makes a successful melee attack or after 1 turn has passed. The priest gains a +4 bonus to hit the target. Magic resistance does not affect this spell.
+"
+
+
+
+
+
+
+//COMMAND - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR102.spl" "override"
+	SAY NAME1 "Command"
+	SAY UNIDENTIFIED_DESC 
+"Command
+Level: 1
+School: Enchantment
+Range: Long
+Duration: 1 round
+Casting Time: 1
+Area of Effect: 1 creature
+Saving Throw: Spell negates
+
+This spell enables the priest to command another creature to lie down and take no action (sleep) for a single round. The creature has a saving throw penalty of -1 (to save against this spell) for every four extra levels of the caster, to a maximum of -2 at 9th level.
+"
+
+
+
+
+
+
+//DOOM - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR113.spl" "override"
+	SAY NAME1 "Doom"
+	SAY UNIDENTIFIED_DESC 
+"Doom
+Level: 1
+School: Enchantment
+Range: Long
+Duration: 1 turn
+Casting Time: 1
+Area of Effect: 1 creature
+Saving Throw: Spell negates
+
+This spell causes a feeling of doom to overwhelm the target. For the duration of the spell, the target receives a -2 penalty to attack rolls, damage rolls, and saving throws, unless a save vs. spell is made. The creature has a saving throw penalty of -1 (to save against this spell) for every four extra levels of the caster, to a maximum of -2 at 9th level. Multiple castings of this spell are not cumulative.
+"
+
+
+
+
+
+
+//PROTECTION FROM EVIL - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR107.spl" "override"
+	SAY NAME1 "Protection from Evil"
+	SAY UNIDENTIFIED_DESC 
+"Protection from Evil
+Level: 1
+School: Abjuration
+Range: Touch
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: None
+
+When this spell is cast, it creates a magical barrier around the recipient at a distance of one foot. The barrier moves with the recipient and has two major effects: first, all attacks made by evil creatures against the protected creature receive a -2 penalty to their attack roll, and second, any saving throws caused by such attacks are made by the protected creature with a +2 bonus.
+"
+
+
+
+
+
+
+//SANCTUARY - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR109.spl" "override"
+	SAY NAME1 "Sanctuary"
+	SAY UNIDENTIFIED_DESC 
+"Sanctuary
+Level: 1
+School: Abjuration
+Range: Personal
+Duration: 1 turn
+Casting Time: 1
+Area of Effect: Caster
+Saving Throw: None
+
+When the priest casts a Sanctuary spell, it causes all of his opponents to ignore his existence, as if he were invisible. While protected by this spell, the subject cannot take direct offensive action without breaking the spell, but may use non-attack spells focused on himself or otherwise act in any way that does not violate the prohibition against offensive action. This allows a warded priest to heal his wounds, for example, or to cast a Chant spell. He cannot cast spells on other targets without ending the spell.
+"
+
+
+
+
+
+
+//CHARM ANIMAL - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR199.spl" "override"
+	SAY NAME1 "Charm Animal"
+	SAY UNIDENTIFIED_DESC 
+"Charm Animal
+Level: 1
+School: Enchantment
+Range: Short
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 1 animal
+Saving Throw: Spell negates
+
+This spell allows the priest to charm an animal, making it friendly towards him. The animal will obey simple commands and will not attack the priest or his allies. The target is entitled to a save vs. Spell at +2 bonus (+1 bonus at 5th level and no bonus at 9th level).
+"
+
+
+
+
+
+
+//ENTANGLE - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR105.spl" "override"
+	SAY NAME1 "Entangle"
+	SAY UNIDENTIFIED_DESC 
+"Entangle
+Level: 1
+School: Conjuration
+Range: Long
+Duration: 1 turn
+Casting Time: 1
+Area of Effect: 30' radius
+Saving Throw: Breath partial
+
+By means of this spell, the caster causes plants to entangle all creatures in the area of effect. The grasses, weeds, bushes, and even trees wrap, twist, and entwine about the creatures, holding them fast for the duration of the spell. Those held receive a -2 penalty to attack rolls and a +2 penalty to AC. Creatures that make a successful saving throw vs. breath temporarily avoid entanglement and can move at half speed through the area, but must make additional saving throws each round they remain in the area of effect. An entangled creature can attack, provided it does not have to move to reach an opponent. Incorporeal and flying creatures are unaffected by this spell, as are elementals and exceptionally large and strong creatures who suffer little to no distress from the entangling plants.
+"
+
+
+
+
+
+
+//GOODBERRY - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR116.spl" "override"
+	SAY NAME1 "Goodberry"
+	SAY UNIDENTIFIED_DESC 
+"Goodberry
+Level: 1
+School: Transmutation
+Range: Personal
+Duration: Special
+Casting Time: 9
+Area of Effect: Special
+Saving Throw: None
+
+Casting a Goodberry spell creates 5 magical berries that the caster can carry with him or give to others. These berries initially cure 1d4+1 point of physical damage for each one eaten. For every two levels of experience, the berries heal one additional point of damage (to a maximum of 1d4+5 points at level 9). The berries last for 8 hours, or until eaten.
+"
+
+
+
+
+
+
+//OBSCURING MIST - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR119.spl" "override"
+	SAY NAME1 "Obscuring Mist"
+	SAY UNIDENTIFIED_DESC 
+"Obscuring Mist
+Level: 1
+School: Illusion
+Range: Long
+Duration: 5 rounds
+Casting Time: 1
+Area of Effect: 20' radius
+Saving Throw: None
+
+When this spell is cast, a misty bank of fog billows out from the designated point obscuring all sight. Everyone within the cloud suffer -2 penalty to attack rolls, and have their line of sight halved. Anyone, inside or outside the cloud, trying to attack a creature concealed by the fog with ranged weapons will do so with a -4 penalty to attack rolls. Creatures with blindsight, or that do not rely on sight can fight within the cloud without penalties.
+"
+
+
+
+
+
+
+
+
+//REGENERATE LIGHT WOUNDS - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR115.spl" "override"
+	SAY NAME1 "Regenerate Light Wounds"
+	SAY UNIDENTIFIED_DESC 
+"Regenerate Light Wounds
+Level: 1
+School: Transmutation
+Range: Touch
+Duration: 1 turn + 2 rounds/level
+Casting Time: 1
+Area of Effect: 1 creature
+Saving Throw: None
+
+This spell enables the caster to imbue a creature with the ability to regenerate. The creature affected will regain 1 hit point per round (up to a maximum of 30 hit points within 3 turns at level 10). The effect lasts for the duration of the spell or until dispelled. Multiple castings of this spell are not cumulative.
+"
+
+
+
+
+
+
+
+
+//STRENGHT OF STONE - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR112.spl" "override"
+	SAY NAME1 "Strength of Stone"
+	SAY UNIDENTIFIED_DESC 
+"Strength of Stone
+Level: 1
+School: Transmutation
+Range: Personal
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: Caster
+Saving Throw: None
+
+Calling upon the strength of the earth, the caster gains some of the solidity and strength of stone. This spell sets the strength of the character to 18 and then adds 50 exceptional strength on top of this. The character receives any strength bonuses appropriate. For example, if a character has between 18/50 and 18/00 strength, then his strength will just be set to 18/00. If a character has a strength between 18/01 and 18/50, then his strength will become 18/50 + original percentage. If his strength is less then 18, then it will just become 18/50. However, this spell will actually lower a character's strength if it is already 19 or more. For the duration of the spell, the caster also becomes immune to everything, magical or otherwise, that pushes him away (e.g. wing buffets, gusts of wind, telekinesis, etc.), but will move at a reduced speed.
+"
+
+
+
+
+
+
+
+
+
+
+//SUNSCORCH - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR114.spl" "override"
+	SAY NAME1 "Sunscorch"
+	SAY UNIDENTIFIED_DESC 
+"Sunscorch
+Level: 1
+School: Invocation
+Range: Long
+Duration: Instant
+Casting Time: 1
+Area of Effect: 1 creature
+Saving Throw: Breath partial
+
+When this spell is cast, a brilliant ray of scorching heat slants down from the sky and strikes one target of the caster's choice. The creature struck by the ray sustains 1d6 points of fire damage plus 1d6 every two extra levels of experience (up to a maximum of 5d6). If the target successfully rolls a saving throw vs. breath he will receive only half damage. In addition to sustaining damage, victims who fail their saves are blinded for 1 round.
+"
+
+
