@@ -23,11 +23,11 @@ COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI123.spl" "override"
 	SAY NAME1 "Glitterdust"
 	SAY UNIDENTIFIED_DESC 
 "Glitterdust
-Level: 2
+Level: 1
 School: Conjuration
 Range: Medium
 Duration: 5 rounds
-Casting Time: 2
+Casting Time: 1
 Area of Effect: 10' radius
 Saving Throw: Special
 
