@@ -198,7 +198,7 @@ Upon completion of this spell, a swarm of minute meteors bombards the affected a
 
 
 //DEATH SPELL//
-COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI911.spl" "override"
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI913.spl" "override"
 	SAY NAME1 "Death Spell"
 	SAY UNIDENTIFIED_DESC 
 "Death Spell

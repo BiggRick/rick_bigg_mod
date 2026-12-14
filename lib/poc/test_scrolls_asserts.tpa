@@ -23,6 +23,64 @@ ACTION_IF $rbm_spell_status_by_resref(~SPWI106~) STRING_EQUAL_CASE ~REMOVED~ BEG
 END ELSE BEGIN
     FAIL ~SPWI106 should be marked REMOVED in spells.2da.~
 END
+DEFINE_ACTION_FUNCTION rbm_assert_scroll_sequencer_description
+    STR_VAR spell = ""
+            memorized_spell = ""
+            expected_status = ""
+BEGIN
+    ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~%spell%~) BEGIN
+        FAIL ~No arcane scroll for %spell% was found.~
+    END
+    OUTER_SPRINT actual_status $rbm_spell_status_by_resref(~%spell%~)
+    ACTION_IF "%actual_status%" STRING_COMPARE_CASE "%expected_status%" BEGIN
+        FAIL ~%spell% has status %actual_status%; expected %expected_status%.~
+    END
+    OUTER_SPRINT test_scroll_item $rbm_arcane_scroll_item_by_spell(~%spell%~)
+
+    COPY_EXISTING ~%spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_test_spell.SPL~
+        READ_STRREF 0x08 test_scroll_spell_name
+        READ_STRREF 0x50 test_scroll_spell_description
+        INNER_ACTION BEGIN
+            OUTER_SPRINT rbm_test_scroll_spell_name ~%test_scroll_spell_name%~
+            OUTER_SPRINT rbm_test_scroll_spell_description ~%test_scroll_spell_description%~
+        END
+    BUT_ONLY
+
+    COPY_EXISTING ~%memorized_spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_test_memorized.SPL~
+        READ_STRREF 0x08 test_memorized_spell_name
+        INNER_ACTION BEGIN
+            OUTER_SPRINT rbm_test_memorized_spell_name ~%test_memorized_spell_name%~
+        END
+    BUT_ONLY
+
+    OUTER_SPRINT expected_scroll_description ~%rbm_test_scroll_spell_description%
+
+Wizards should normally memorize %rbm_test_memorized_spell_name%, %rbm_test_scroll_spell_name% is provided for use in sequencers.~
+    COPY_EXISTING ~%test_scroll_item%.ITM~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_test_item.ITM~
+        READ_STRREF 0x54 test_actual_scroll_description
+        PATCH_IF "%test_actual_scroll_description%" STRING_COMPARE "%expected_scroll_description%" BEGIN
+            PATCH_FAIL ~The %spell% scroll description did not end with its sequencer note.~
+        END
+    BUT_ONLY
+END
+
+LAF rbm_assert_scroll_sequencer_description
+    STR_VAR spell = ~SPWI516~
+            memorized_spell = ~SPWI599~
+            expected_status = ~SAME_LEVEL_SPWI599~
+END
+
+LAF rbm_assert_scroll_sequencer_description
+    STR_VAR spell = ~SPWI319~
+            memorized_spell = ~SPWI422~
+            expected_status = ~CHANGED_LEVEL_SPWI422~
+END
+
+LAF rbm_assert_scroll_sequencer_description
+    STR_VAR spell = ~SPWI521~
+            memorized_spell = ~SPWI599~
+            expected_status = ~SAME_LEVEL_SPWI599~
+END
 
 ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI419~) BEGIN
     FAIL ~No arcane scroll for SPWI419 (Abjure Defense) was found.~
@@ -99,9 +157,163 @@ COPY_EXISTING ~SPWI799.SPL~ ~override~
     END
 BUT_ONLY
 
+ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI912~) BEGIN
+    FAIL ~No arcane scroll for SPWI912 (Power Word Kill) was found.~
+END
+OUTER_SPRINT rbm_power_word_kill_scroll $rbm_arcane_scroll_item_by_spell(~SPWI912~)
+COPY_EXISTING ~%rbm_power_word_kill_scroll%.ITM~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_test_item.ITM~
+    READ_ASCII 0x3a actual_inventory_icon (8) NULL
+    READ_LONG 0x64 ability_offset
+    READ_SHORT 0x68 ability_count
+    PATCH_IF !("%actual_inventory_icon%" STRING_EQUAL_CASE ~SPWI912A~) BEGIN
+        PATCH_FAIL ~The Power Word Kill scroll inventory icon is %actual_inventory_icon%; expected SPWI912A.~
+    END
+    PATCH_IF ability_count != 2 BEGIN
+        PATCH_FAIL ~The Power Word Kill scroll has %ability_count% abilities; expected two.~
+    END
+    FOR (ability = 0; ability < ability_count; ability += 1) BEGIN
+        SET ability_offset_current = ability_offset + ability * 0x38
+        READ_ASCII ability_offset_current + 0x04 actual_ability_icon (8) NULL
+        PATCH_IF !("%actual_ability_icon%" STRING_EQUAL_CASE ~SPWI912A~) BEGIN
+            PATCH_FAIL ~Power Word Kill scroll ability %ability% has icon %actual_ability_icon%; expected SPWI912A.~
+        END
+    END
+BUT_ONLY
+
+ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI499~) BEGIN
+    FAIL ~No arcane scroll for SPWI499 (Emotion: Fear) was found.~
+END
+OUTER_SPRINT rbm_emotion_fear_scroll $rbm_arcane_scroll_item_by_spell(~SPWI499~)
+COPY_EXISTING ~%rbm_emotion_fear_scroll%.ITM~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_test_item.ITM~
+    READ_LONG 0x64 ability_offset
+    READ_SHORT 0x68 ability_count
+    READ_LONG 0x6a effects_offset
+    SET found_launch_effect = 0
+    SET found_learn_effect = 0
+    FOR (ability = 0; ability < ability_count; ability += 1) BEGIN
+        SET ability_offset_current = ability_offset + ability * 0x38
+        READ_SHORT ability_offset_current + 0x20 first_effect
+        READ_SHORT ability_offset_current + 0x22 effect_count
+        FOR (effect = 0; effect < effect_count; effect += 1) BEGIN
+            SET effect_offset = effects_offset + (first_effect + effect) * 0x30
+            READ_SHORT effect_offset opcode
+            PATCH_IF opcode = 148 BEGIN
+                READ_ASCII effect_offset + 0x14 actual_launch_spell (8) NULL
+                PATCH_IF !("%actual_launch_spell%" STRING_EQUAL_CASE ~SPWI499~) BEGIN
+                    PATCH_FAIL ~The SPWI499 scroll launches %actual_launch_spell%; expected SPWI499.~
+                END
+                SET found_launch_effect = 1
+            END
+            PATCH_IF opcode = 147 BEGIN
+                READ_ASCII effect_offset + 0x14 actual_learn_spell (8) NULL
+                PATCH_IF !("%actual_learn_spell%" STRING_EQUAL_CASE ~SPWI499~) BEGIN
+                    PATCH_FAIL ~The SPWI499 scroll teaches %actual_learn_spell%; expected SPWI499.~
+                END
+                SET found_learn_effect = 1
+            END
+        END
+    END
+    PATCH_IF !found_launch_effect BEGIN
+        PATCH_FAIL ~The SPWI499 scroll has no launch effect (opcode 148).~
+    END
+    PATCH_IF !found_learn_effect BEGIN
+        PATCH_FAIL ~The SPWI499 scroll has no learn effect (opcode 147).~
+    END
+BUT_ONLY
+
+ACTION_IF $rbm_spell_base_status_by_resref(~SPWI122~) STRING_EQUAL_CASE ~SAME_LEVEL~ BEGIN
+    ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI122~) BEGIN
+        FAIL ~SAME_LEVEL spell SPWI122 should create a scroll when no existing scroll is found.~
+    END
+    OUTER_SPRINT rbm_detect_alignment_scroll $rbm_arcane_scroll_item_by_spell(~SPWI122~)
+    ACTION_IF !FILE_EXISTS_IN_GAME ~%rbm_detect_alignment_scroll%.ITM~ BEGIN
+        FAIL ~The SAME_LEVEL scroll %rbm_detect_alignment_scroll%.ITM was not created.~
+    END
+END
+
+COPY_EXISTING ~spell.ids~ ~weidu_external/rick_bigg_mod/workspace/rbm_spell_ids_test.ids~
+    READ_2DA_ENTRIES_NOW rbm_spell_ids_test 2
+    SET has_malison_spell_id = 0
+    SET malison_spell_id_count = 0
+    FOR (row = 1; row < rbm_spell_ids_test; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_spell_ids_test row 0 spell_id
+        READ_2DA_ENTRY_FORMER rbm_spell_ids_test row 1 spell_keyword
+        PATCH_IF "%spell_keyword%" STRING_EQUAL_CASE ~WIZARD_MALISON_RBM~ BEGIN
+            PATCH_IF "%spell_id%" STRING_COMPARE_CASE ~2199~ BEGIN
+                PATCH_FAIL ~WIZARD_MALISON_RBM has spell ID %spell_id%; expected 2199.~
+            END
+            SET has_malison_spell_id = 1
+            SET malison_spell_id_count += 1
+        END
+    END
+    PATCH_IF !has_malison_spell_id BEGIN
+        PATCH_FAIL ~spell.ids is missing 2199 WIZARD_MALISON_RBM.~
+    END
+    PATCH_IF malison_spell_id_count != 1 BEGIN
+        PATCH_FAIL ~spell.ids contains %malison_spell_id_count% WIZARD_MALISON_RBM entries; expected exactly one.~
+    END
+BUT_ONLY
+
+ACTION_IF $rbm_random_item_replacements(~SCRL71~) STRING_EQUAL_CASE ~DWRNSCR1~ BEGIN
+END ELSE BEGIN
+    FAIL ~The removed SPWI106 scroll SCRL71 should be replaced by DWRNSCR1.~
+END
+
+OUTER_SPRINT rbm_grease_scroll $rbm_arcane_scroll_item_by_spell(~SPWI101~)
+ACTION_IF "%rbm_grease_scroll%" STRING_EQUAL_CASE "" BEGIN
+    FAIL ~No scroll for active spell SPWI101 was found for DWRNSCR1.~
+END
+COPY_EXISTING ~RNDTRES.2DA~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_random_items.2da~
+    READ_2DA_ENTRIES_NOW rbm_scroll_random_items 3
+    SET found_dwrnscr1 = 0
+    SET found_grease_scroll = 0
+    SET found_dwrnscr_rows = 0
+    FOR (row = 1; row < rbm_scroll_random_items; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_scroll_random_items row 0 row_name
+        PATCH_IF "%row_name%" STRING_MATCHES_REGEXP ~^DWRNSCR[1-9]$~ = 0 BEGIN
+            SET found_dwrnscr_rows += 1
+        END
+        PATCH_IF "%row_name%" STRING_EQUAL_CASE ~DWRNSCR1~ BEGIN
+            SET found_dwrnscr1 = 1
+        END
+        SET column_count = EVALUATE_BUFFER ~%rbm_scroll_random_items_columns_row_%row%%~
+        FOR (column = 1; column < column_count; column += 1) BEGIN
+            READ_2DA_ENTRY_FORMER rbm_scroll_random_items row column item
+            PATCH_IF "%row_name%" STRING_EQUAL_CASE ~DWRNSCR1~ BEGIN
+                PATCH_IF "%item%" STRING_EQUAL_CASE "%rbm_grease_scroll%" BEGIN
+                    SET found_grease_scroll = 1
+                END
+            END
+            PATCH_IF "%row_name%" STRING_MATCHES_REGEXP ~^DWRNSCR[1-9]$~ = 0 &&
+                "%item%" STRING_MATCHES_REGEXP ~^DWRNSCR[1-9]$~ = 0 BEGIN
+                PATCH_FAIL ~%row_name% contains random-scroll marker %item% instead of a scroll.~
+            END
+            PATCH_IF "%row_name%" STRING_MATCHES_REGEXP ~^DWRNSCR[1-9]$~ = 0 &&
+                "%item%" STRING_EQUAL_CASE ~SCRL71~ BEGIN
+                PATCH_FAIL ~%row_name% still contains removed scroll SCRL71.~
+            END
+        END
+    END
+    PATCH_IF !found_dwrnscr1 BEGIN
+        PATCH_FAIL ~RNDTRES.2DA is missing DWRNSCR1.~
+    END
+    PATCH_IF !found_grease_scroll BEGIN
+        PATCH_FAIL ~DWRNSCR1 is missing the active SPWI101 scroll %rbm_grease_scroll%.~
+    END
+    PATCH_IF found_dwrnscr_rows != 9 BEGIN
+        PATCH_FAIL ~RNDTRES.2DA contains %found_dwrnscr_rows% DWRNSCR rows; expected DWRNSCR1 through DWRNSCR9.~
+    END
+BUT_ONLY
+
+OUTER_FOR (scroll_level = 1; scroll_level <= 9; scroll_level += 1) BEGIN
+    ACTION_IF !FILE_EXISTS_IN_GAME ~DWRNSCR%scroll_level%.ITM~ BEGIN
+        FAIL ~Random scroll marker DWRNSCR%scroll_level%.ITM was not generated.~
+    END
+END
+
 COPY_EXISTING ~RNDEQUIP.2DA~ ~override~
     READ_2DA_ENTRIES_NOW rbm_equipment_items_read 3
-    SET has_plat99_stack = 0
+    SET has_plat9910 = 0
     SET has_plat98 = 0
     SET has_removed_items = 0
     FOR (row = 1; row < rbm_equipment_items_read; row += 1) BEGIN
@@ -109,8 +321,8 @@ COPY_EXISTING ~RNDEQUIP.2DA~ ~override~
         FOR (column = 1; column < column_count; column += 1) BEGIN
             READ_2DA_ENTRY_FORMER rbm_equipment_items_read row column item
             TO_UPPER item
-            PATCH_IF "%item%" STRING_EQUAL_CASE ~PLAT99*10~ BEGIN
-                SET has_plat99_stack = 1
+            PATCH_IF "%item%" STRING_EQUAL_CASE ~PLAT9910~ BEGIN
+                SET has_plat9910 = 1
             END
             PATCH_IF "%item%" STRING_EQUAL_CASE ~PLAT98~ BEGIN
                 SET has_plat98 = 1
@@ -120,10 +332,70 @@ COPY_EXISTING ~RNDEQUIP.2DA~ ~override~
             END
         END
     END
-    PATCH_IF !has_plat99_stack || !has_plat98 BEGIN
-        PATCH_FAIL ~RNDEQUIP.2DA is missing PLAT99*10 or PLAT98 after item replacement.~
+    PATCH_IF !has_plat9910 || !has_plat98 BEGIN
+        PATCH_FAIL ~RNDEQUIP.2DA is missing PLAT9910 or PLAT98 after item replacement.~
     END
     PATCH_IF has_removed_items BEGIN
         PATCH_FAIL ~RNDEQUIP.2DA still contains WAND05, WAND0510, or POTN08 after item replacement.~
     END
 BUT_ONLY
+
+LAF rbm_resolve_random_item
+    STR_VAR item_name = ~AX1H11~
+    RET resolved_item quantity
+END
+ACTION_IF !("%resolved_item%" STRING_EQUAL_CASE ~AX1H11~) BEGIN
+    FAIL ~Resolving a regular item changed it to %resolved_item%.~
+END
+ACTION_IF quantity != 1 BEGIN
+    FAIL ~Resolving a regular item changed its quantity to %quantity%.~
+END
+
+LAF rbm_resolve_random_item
+    STR_VAR item_name = ~RNDWAND~
+    RET resolved_item quantity
+END
+ACTION_IF quantity != 1 BEGIN
+    FAIL ~Resolving RNDWAND changed its default item quantity to %quantity%.~
+END
+ACTION_IF !("%resolved_item%" STRING_EQUAL_CASE ~WAND03~) &&
+          !("%resolved_item%" STRING_EQUAL_CASE ~PLAT99~) &&
+          !("%resolved_item%" STRING_EQUAL_CASE ~WAND06~) &&
+          !("%resolved_item%" STRING_EQUAL_CASE ~WAND07~) &&
+          !("%resolved_item%" STRING_EQUAL_CASE ~WAND08~) BEGIN
+    FAIL ~RNDWAND resolved to %resolved_item%, which is not an item outcome from RNDTRES.2DA.~
+END
+
+LAF rbm_resolve_random_item
+    STR_VAR item_name = ~RNDMAG01~
+    RET resolved_item quantity
+END
+ACTION_IF IS_AN_INT ~%resolved_item%~ BEGIN
+    FAIL ~RNDMAG01 resolved to %resolved_item%; gold outcomes must be excluded.~
+END
+ACTION_IF !FILE_EXISTS_IN_GAME ~%resolved_item%.ITM~ BEGIN
+    FAIL ~RNDMAG01 resolved to %resolved_item%, which is not an item resource.~
+END
+
+LAF rbm_resolve_random_item
+    STR_VAR item_name = ~DWRNSCR8~
+    RET resolved_item quantity
+END
+ACTION_IF quantity != 1 BEGIN
+    FAIL ~Resolving DWRNSCR8 changed its default item quantity to %quantity%.~
+END
+OUTER_SET rbm_test_found_dwrnscr8_outcome = 0
+OUTER_FOR (row = 1; row < $rbm_rnd_table_rows(~RNDTRES~); row += 1) BEGIN
+    OUTER_SPRINT row_name $rbm_rnd_table_cell(~RNDTRES~ ~%row%~ ~0~)
+    ACTION_IF "%row_name%" STRING_EQUAL_CASE ~DWRNSCR8~ BEGIN
+        OUTER_FOR (column = 1; column < $rbm_rnd_table_columns(~RNDTRES~ ~%row%~); column += 1) BEGIN
+            OUTER_SPRINT item $rbm_rnd_table_cell(~RNDTRES~ ~%row%~ ~%column%~)
+            ACTION_IF "%item%" STRING_EQUAL_CASE "%resolved_item%" BEGIN
+                OUTER_SET rbm_test_found_dwrnscr8_outcome = 1
+            END
+        END
+    END
+END
+ACTION_IF !rbm_test_found_dwrnscr8_outcome BEGIN
+    FAIL ~DWRNSCR8 resolved to %resolved_item%, which is not an outcome in its RNDTRES.2DA row.~
+END

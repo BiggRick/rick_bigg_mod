@@ -2,11 +2,11 @@ LOAD_TRA ~stratagems/lang/english/mage.tra~
 LOAD_TRA ~stratagems/lang/english/shared.tra~
 
 OUTER_SET SFO_batch_mode_component_number=9999999
-INCLUDE ~stratagems/sfo2e/batch_mode.tpc~
+OUTER_TEXT_SPRINT rbm_file_to_include ~stratagems/sfo2e/batch_mode.tpc~ LAM ~rbm_include~
 
 OUTER_SPRINT rbm_test_original_mod_folder "%MOD_FOLDER%"
 OUTER_SPRINT MOD_FOLDER stratagems
-INCLUDE ~stratagems/lib/always.tph~
+OUTER_TEXT_SPRINT rbm_file_to_include ~stratagems/lib/always.tph~ LAM ~rbm_include~
 OUTER_SPRINT component_loc mage
 COPY_EXISTING ~SPWI711.SPL~ ~override~
 	WRITE_LONG 0x34 6

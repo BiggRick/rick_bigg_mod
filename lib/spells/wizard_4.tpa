@@ -484,7 +484,7 @@ This spell shoots a lance of force, which travels from the caster to a specified
 
 
 //SIMBUL'S SPELL MATRIX//
-COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI327.spl" "override"
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI420.spl" "override"
 	SAY NAME1 "Simbul's Spell Matrix"
 	SAY UNIDENTIFIED_DESC 
 "Simbul's Spell Matrix

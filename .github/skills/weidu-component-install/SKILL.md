@@ -9,19 +9,25 @@ Install from the game directory, not the mod source directory. Find the parent
 folder that contains `chitin.key`; this is the game directory and must also
 contain `setup-rick_bigg_mod.exe`.
 
-Run the requested component numbers with one `--force-install` argument per
-component:
+Pass all requested component numbers to a single `--force-install-list`
+argument:
 
 ```powershell
-.\setup-rick_bigg_mod.exe --force-install 300 --force-install 100
+.\setup-rick_bigg_mod.exe --force-install-list 100 300
 ```
+
+For uninstalling multiple components, use `--force-uninstall-list` followed by
+the component numbers instead of repeating `--force-uninstall`.
+
+Do not add `--yes` by default. It automatically answers yes to prompts, including
+unrelated confirmations; use it only when that behavior is explicitly intended.
 
 After the command exits, check its return code. In PowerShell, inspect
 `$LASTEXITCODE`; zero indicates success and a nonzero code indicates an install
 failure.
 
 ```powershell
-.\setup-rick_bigg_mod.exe --force-install 300 --force-install 100
+.\setup-rick_bigg_mod.exe --force-install-list 100 300
 $LASTEXITCODE
 ```
 

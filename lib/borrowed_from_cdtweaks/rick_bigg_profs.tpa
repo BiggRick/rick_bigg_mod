@@ -118,7 +118,7 @@ DEFINE_PATCH_MACRO ~prof_descripts~ BEGIN
 END
 
 OUTER_SET club_except = 101
-INCLUDE ~rick_bigg_mod/lib/borrowed_from_cdtweaks/profs_common2.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/borrowed_from_cdtweaks/profs_common2.tpa~ LAM ~rbm_include~
 
 //item changes
 COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~ // item changes
@@ -511,4 +511,4 @@ APPEND ~stats.ids~ ~95 PROFICIENCYDAGGER
 107 PROFICIENCY_DART_SLING~
 
 // adjust joinable NPCs who lose total pips when profs combine
-INCLUDE ~rick_bigg_mod/lib/borrowed_from_cdtweaks/profs_common3.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/borrowed_from_cdtweaks/profs_common3.tpa~ LAM ~rbm_include~

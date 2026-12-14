@@ -1,0 +1,631 @@
+OUTER_SET rbm_load_test_item_overwrite = 1
+
+MKDIR ~weidu_external/rick_bigg_mod/2da~
+COPY ~rick_bigg_mod/2da/items_overwrite.2da~ ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~
+OUTER_SET rbm_items_overwrite_working_copy_ready = 1
+
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/are_functions.tpa~ LAM ~rbm_include~
+
+DEFINE_ACTION_FUNCTION rbm_spell_scroll_price
+    INT_VAR spell_level = 0
+    STR_VAR spell_resref = ""
+    RET price
+BEGIN
+    ACTION_IF VARIABLE_IS_SET $rbm_spell_prices(~%spell_resref%~) BEGIN
+        OUTER_SET price = $rbm_spell_prices(~%spell_resref%~)
+    END ELSE ACTION_IF VARIABLE_IS_SET $rbm_spell_prices(~%spell_level%~) BEGIN
+        OUTER_SET price = $rbm_spell_prices(~%spell_level%~)
+    END ELSE BEGIN
+        FAIL ~No scroll price is configured for %spell_resref% at level %spell_level%.~
+    END
+END
+
+DEFINE_ACTION_FUNCTION rbm_update_arcane_scroll
+    STR_VAR item = ""
+            spell = ""
+            template = ""
+            related_spell = ""
+BEGIN
+    OUTER_SPRINT related_spell_name ~~
+    ACTION_IF "%related_spell%" STRING_COMPARE_CASE "" BEGIN
+        COPY_EXISTING ~%related_spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_related_spell.SPL~
+            READ_STRREF 0x08 related_spell_name_ref
+            INNER_ACTION BEGIN
+                OUTER_SPRINT related_spell_name ~%related_spell_name_ref%~
+            END
+        BUT_ONLY
+    END
+
+    COPY_EXISTING ~%spell%.SPL~ ~override~
+        READ_LONG 0x34 spell_level
+        READ_LONG 0x08 spell_name
+        READ_LONG 0x50 spell_description
+        READ_STRREF 0x08 spell_name_text
+        READ_STRREF 0x50 spell_description_text
+        READ_ASCII 0x3a spell_icon (8) NULL
+        INNER_ACTION BEGIN
+            LAF rbm_spell_scroll_price
+                INT_VAR spell_level = spell_level
+                STR_VAR spell_resref = ~%spell%~
+                RET price
+            END
+            OUTER_SPRINT scroll_icon ~~
+            ACTION_IF "%spell_icon%" STRING_COMPARE_CASE "" BEGIN
+                OUTER_PATCH_SAVE scroll_icon ~%spell_icon%~ BEGIN
+                    REPLACE_TEXTUALLY ~.$~ ~A~
+                END
+                ACTION_TO_UPPER scroll_icon
+            END
+            OUTER_SPRINT updated_spell_description ~%spell_description_text%
+
+Wizards should normally memorize %related_spell_name%, %spell_name_text% is provided for use in sequencers.~
+
+            ACTION_IF "%template%" STRING_EQUAL_CASE "" BEGIN
+                COPY_EXISTING ~%item%.ITM~ ~override~
+                    WRITE_LONG 0x34 price
+                    WRITE_LONG 0x08 spell_name
+                    WRITE_LONG 0x0c spell_name
+                    PATCH_IF !("%scroll_icon%" STRING_EQUAL_CASE "") BEGIN
+                        WRITE_ASCII 0x3a ~%scroll_icon%~ #8
+                        READ_LONG 0x64 ability_offset
+                        READ_SHORT 0x68 ability_count
+                        FOR (ability = 0; ability < ability_count; ability += 1) BEGIN
+                            SET ability_offset_current = ability_offset + ability * 0x38
+                            WRITE_ASCII ability_offset_current + 0x04 ~%scroll_icon%~ #8
+                        END
+                    END
+                    PATCH_IF "%related_spell%" STRING_EQUAL_CASE "" BEGIN
+                        WRITE_LONG 0x50 spell_description
+                        WRITE_LONG 0x54 spell_description
+                    END ELSE BEGIN
+                        SAY 0x50 ~%updated_spell_description%~
+                        SAY 0x54 ~%updated_spell_description%~
+                    END
+                BUT_ONLY
+            END ELSE BEGIN
+                COPY_EXISTING ~%template%.ITM~ ~override/%item%.ITM~
+                    READ_SHORT 0x1c item_type
+                    READ_LONG 0x64 ability_offset
+                    READ_SHORT 0x68 ability_count
+                    READ_LONG 0x6a effects_offset
+                    SET found_spell_effect = 0
+
+                    PATCH_IF item_type != 11 BEGIN
+                        PATCH_FAIL ~The scroll template %template% is not a scroll.~
+                    END
+
+                    FOR (ability = 0; ability < ability_count; ability += 1) BEGIN
+                        SET ability_offset_current = ability_offset + ability * 0x38
+                        READ_SHORT ability_offset_current + 0x20 first_effect
+                        READ_SHORT ability_offset_current + 0x22 effect_count
+                        PATCH_IF !("%scroll_icon%" STRING_EQUAL_CASE "") BEGIN
+                            WRITE_ASCII ability_offset_current + 0x04 ~%scroll_icon%~ #8
+                        END
+
+                        FOR (effect = 0; effect < effect_count; effect += 1) BEGIN
+                            SET effect_offset = effects_offset + (first_effect + effect) * 0x30
+                            READ_SHORT effect_offset opcode
+                            PATCH_IF opcode = 146 || opcode = 147 || opcode = 148 BEGIN
+                                WRITE_ASCII effect_offset + 0x14 ~%spell%~ #8
+                                SET found_spell_effect = 1
+                            END
+                        END
+                    END
+
+                    PATCH_IF !found_spell_effect BEGIN
+                        PATCH_FAIL ~The scroll template %template% has no cast-spell effect.~
+                    END
+                    WRITE_LONG 0x34 price
+                    WRITE_LONG 0x08 spell_name
+                    WRITE_LONG 0x0c spell_name
+                    PATCH_IF !("%scroll_icon%" STRING_EQUAL_CASE "") BEGIN
+                        WRITE_ASCII 0x3a ~%scroll_icon%~ #8
+                    END
+                    PATCH_IF "%related_spell%" STRING_EQUAL_CASE "" BEGIN
+                        WRITE_LONG 0x50 spell_description
+                        WRITE_LONG 0x54 spell_description
+                    END ELSE BEGIN
+                        SAY 0x50 ~%updated_spell_description%~
+                        SAY 0x54 ~%updated_spell_description%~
+                    END
+                BUT_ONLY
+            END
+        END
+    BUT_ONLY
+END
+
+DEFINE_ACTION_FUNCTION rbm_create_arcane_scroll
+    STR_VAR spell = ""
+            status = ""
+            related_spell = ""
+    RET created_item
+BEGIN
+    ACTION_IF !FILE_EXISTS_IN_GAME ~%spell%.SPL~ BEGIN
+        FAIL ~The %status% spell %spell% has no SPL file.~
+    END ELSE BEGIN
+        OUTER_SPRINT new_item ~%spell%~
+        ACTION_IF FILE_EXISTS_IN_GAME ~%new_item%.ITM~ BEGIN
+            OUTER_PATCH_SAVE fallback_item ~%spell%~ BEGIN
+                REPLACE_TEXTUALLY ~^SPWI~ ~TB#SC~
+            END
+            ACTION_IF FILE_EXISTS_IN_GAME ~%fallback_item%.ITM~ BEGIN
+                FAIL ~Both %new_item%.ITM and %fallback_item%.ITM already exist for %status% spell %spell%.~
+            END
+            OUTER_SPRINT new_item ~%fallback_item%~
+        END
+
+        OUTER_SPRINT new_scroll_template ~~
+        COPY_EXISTING ~%spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_new_scroll_spell.SPL~
+            READ_LONG 0x34 new_spell_level
+            INNER_ACTION BEGIN
+                ACTION_IF VARIABLE_IS_SET $rbm_arcane_scroll_template_by_level(~%new_spell_level%~) BEGIN
+                    OUTER_SPRINT new_scroll_template $rbm_arcane_scroll_template_by_level(~%new_spell_level%~)
+                END ELSE BEGIN
+                    FAIL ~No existing arcane scroll of level %new_spell_level% is available as a template for %status% spell %spell%.~
+                END
+            END
+        BUT_ONLY
+
+        LAF rbm_update_arcane_scroll
+            STR_VAR item = ~%new_item%~
+                    spell = ~%spell%~
+                    template = ~%new_scroll_template%~
+                    related_spell = ~%related_spell%~
+        END
+        OUTER_SPRINT created_item ~%new_item%~
+    END
+END
+
+ACTION_CLEAR_ARRAY rbm_spell_prices
+COPY ~rick_bigg_mod/2da/spell_prices.2da~ ~weidu_external/rick_bigg_mod/workspace/spell_prices.2da~
+    // The price table has two fields; random item tables use three as their minimum row width.
+    READ_2DA_ENTRIES_NOW rbm_spell_price_rows 2
+    FOR (row = 1; row < rbm_spell_price_rows; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_spell_price_rows row 0 price_id
+        READ_2DA_ENTRY_FORMER rbm_spell_price_rows row 1 price
+        INNER_ACTION BEGIN
+            OUTER_SPRINT $rbm_spell_prices(~%price_id%~) ~%price%~
+        END
+    END
+BUT_ONLY
+
+ACTION_CLEAR_ARRAY rbm_arcane_scroll_spell_by_item
+ACTION_CLEAR_ARRAY rbm_arcane_scroll_item_by_spell
+ACTION_CLEAR_ARRAY rbm_arcane_scroll_count
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+    PATCH_IF BUFFER_LENGTH > 0x71 BEGIN
+        READ_SHORT 0x1c item_type
+        PATCH_IF item_type = 11 BEGIN
+            READ_LONG 0x64 ability_offset
+            READ_SHORT 0x68 ability_count
+            READ_LONG 0x6a effects_offset
+            SET found_preferred_spell = 0
+            SPRINT selected_spell_resref ~~
+            SPRINT fallback_spell_resref ~~
+
+            PATCH_IF ability_count > 0 && ability_offset >= 0x72 && ability_offset + ability_count * 0x38 <= BUFFER_LENGTH BEGIN
+                FOR (ability = 0; ability < ability_count; ability += 1) BEGIN
+                    SET ability_offset_current = ability_offset + ability * 0x38
+                    READ_SHORT ability_offset_current + 0x20 first_effect
+                    READ_SHORT ability_offset_current + 0x22 effect_count
+
+                    FOR (effect = 0; effect < effect_count; effect += 1) BEGIN
+                        SET effect_offset = effects_offset + (first_effect + effect) * 0x30
+                        PATCH_IF effects_offset >= 0x72 && effect_offset + 0x1c <= BUFFER_LENGTH BEGIN
+                            READ_SHORT effect_offset opcode
+                            PATCH_IF opcode = 146 || opcode = 147 BEGIN
+                                READ_ASCII effect_offset + 0x14 spell_resref (8) NULL
+                                TO_UPPER spell_resref
+                                PATCH_IF INDEX("SPWI" "%spell_resref%") = 0 BEGIN
+                                    PATCH_IF opcode = 147 && !found_preferred_spell BEGIN
+                                        SPRINT selected_spell_resref ~%spell_resref%~
+                                        SET found_preferred_spell = 1
+                                    END ELSE PATCH_IF opcode = 146 && "%fallback_spell_resref%" STRING_EQUAL_CASE "" BEGIN
+                                        SPRINT fallback_spell_resref ~%spell_resref%~
+                                    END
+                                END
+                            END
+                        END
+                    END
+                END
+            END
+
+            PATCH_IF found_preferred_spell BEGIN
+                SPRINT spell_to_register ~%selected_spell_resref%~
+            END ELSE BEGIN
+                SPRINT spell_to_register ~%fallback_spell_resref%~
+            END
+
+            PATCH_IF !("%spell_to_register%" STRING_EQUAL_CASE "") BEGIN
+                SPRINT item_resref ~%SOURCE_RES%~
+                TO_UPPER item_resref
+                PATCH_IF !("%item_resref%" STRING_MATCHES_REGEXP ~^(DW#RND|RND|DWRNSCR)[A-Z0-9]*$~ = 0) BEGIN
+                    INNER_ACTION BEGIN
+                        OUTER_SPRINT $rbm_arcane_scroll_spell_by_item(~%item_resref%~) ~%spell_to_register%~
+                        OUTER_SPRINT $rbm_arcane_scroll_item_by_spell(~%spell_to_register%~) ~%item_resref%~
+                        ACTION_IF VARIABLE_IS_SET $rbm_arcane_scroll_count(~%spell_to_register%~) BEGIN
+                            OUTER_SET $rbm_arcane_scroll_count(~%spell_to_register%~) += 1
+                        END ELSE BEGIN
+                            OUTER_SET $rbm_arcane_scroll_count(~%spell_to_register%~) = 1
+                        END
+                    END
+                END
+            END
+        END
+    END
+BUT_ONLY
+
+ACTION_BASH_FOR ~weidu_external/rick_bigg_mod/backup/100~ ~^.*\.itm$~ BEGIN
+    ACTION_TO_UPPER BASH_FOR_RES
+    ACTION_IF !("%BASH_FOR_RES%" STRING_MATCHES_REGEXP ~^(DW#RND|RND|DWRNSCR)[A-Z0-9]*$~ = 0) BEGIN
+        COPY ~weidu_external/rick_bigg_mod/backup/100/%BASH_FOR_RES%.itm~ ~weidu_external/rick_bigg_mod/workspace/rbm_backup_scroll.ITM~
+        PATCH_IF BUFFER_LENGTH > 0x71 BEGIN
+            READ_SHORT 0x1c item_type
+            PATCH_IF item_type = 11 BEGIN
+                READ_LONG 0x64 ability_offset
+                READ_SHORT 0x68 ability_count
+                READ_LONG 0x6a effects_offset
+                SET found_preferred_spell = 0
+                SPRINT selected_spell_resref ~~
+                SPRINT fallback_spell_resref ~~
+
+                PATCH_IF ability_count > 0 && ability_offset >= 0x72 && ability_offset + ability_count * 0x38 <= BUFFER_LENGTH BEGIN
+                    FOR (ability = 0; ability < ability_count; ability += 1) BEGIN
+                        SET ability_offset_current = ability_offset + ability * 0x38
+                        READ_SHORT ability_offset_current + 0x20 first_effect
+                        READ_SHORT ability_offset_current + 0x22 effect_count
+
+                        FOR (effect = 0; effect < effect_count; effect += 1) BEGIN
+                            SET effect_offset = effects_offset + (first_effect + effect) * 0x30
+                            PATCH_IF effects_offset >= 0x72 && effect_offset + 0x1c <= BUFFER_LENGTH BEGIN
+                                READ_SHORT effect_offset opcode
+                                PATCH_IF opcode = 146 || opcode = 147 BEGIN
+                                    READ_ASCII effect_offset + 0x14 spell_resref (8) NULL
+                                    TO_UPPER spell_resref
+                                    PATCH_IF INDEX("SPWI" "%spell_resref%") = 0 BEGIN
+                                        PATCH_IF opcode = 147 && !found_preferred_spell BEGIN
+                                            SPRINT selected_spell_resref ~%spell_resref%~
+                                            SET found_preferred_spell = 1
+                                        END ELSE PATCH_IF opcode = 146 && "%fallback_spell_resref%" STRING_EQUAL_CASE "" BEGIN
+                                            SPRINT fallback_spell_resref ~%spell_resref%~
+                                        END
+                                    END
+                                END
+                            END
+                        END
+                    END
+                END
+
+                PATCH_IF found_preferred_spell BEGIN
+                    SPRINT spell_to_register ~%selected_spell_resref%~
+                END ELSE BEGIN
+                    SPRINT spell_to_register ~%fallback_spell_resref%~
+                END
+
+                PATCH_IF !("%spell_to_register%" STRING_EQUAL_CASE "") BEGIN
+                    SPRINT item_resref ~%BASH_FOR_RES%~
+                    TO_UPPER item_resref
+                    INNER_ACTION BEGIN
+                        ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_spell_by_item(~%item_resref%~) BEGIN
+                            OUTER_SPRINT $rbm_arcane_scroll_spell_by_item(~%item_resref%~) ~%spell_to_register%~
+                            OUTER_SPRINT $rbm_arcane_scroll_item_by_spell(~%spell_to_register%~) ~%item_resref%~
+                            ACTION_IF VARIABLE_IS_SET $rbm_arcane_scroll_count(~%spell_to_register%~) BEGIN
+                                OUTER_SET $rbm_arcane_scroll_count(~%spell_to_register%~) += 1
+                            END ELSE BEGIN
+                                OUTER_SET $rbm_arcane_scroll_count(~%spell_to_register%~) = 1
+                            END
+                        END
+                    END
+                END
+            END
+        END
+        BUT_ONLY
+    END
+END
+
+ACTION_CLEAR_ARRAY rbm_arcane_scroll_template_by_level
+ACTION_PHP_EACH rbm_arcane_scroll_spell_by_item AS item => spell BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%spell%.SPL~ BEGIN
+        COPY_EXISTING ~%spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_template.SPL~
+            READ_LONG 0x34 template_spell_level
+            INNER_ACTION BEGIN
+                ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_template_by_level(~%template_spell_level%~) BEGIN
+                    OUTER_SPRINT $rbm_arcane_scroll_template_by_level(~%template_spell_level%~) ~%item%~
+                END
+            END
+        BUT_ONLY
+    END
+END
+
+ACTION_CLEAR_ARRAY rbm_spell_status_by_resref
+ACTION_CLEAR_ARRAY rbm_spell_ids_by_resref
+ACTION_CLEAR_ARRAY rbm_spell_base_status_by_resref
+ACTION_CLEAR_ARRAY rbm_spell_related_spell_by_resref
+COPY ~rick_bigg_mod/2da/spells.2da~ ~weidu_external/rick_bigg_mod/workspace/spells.2da~
+    READ_2DA_ENTRIES_NOW rbm_spell_rows 3
+    FOR (row = 1; row < rbm_spell_rows; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_spell_rows row 0 spell_resref
+        READ_2DA_ENTRY_FORMER rbm_spell_rows row 1 spell_ids_reference
+        READ_2DA_ENTRY_FORMER rbm_spell_rows row 2 spell_status
+        TO_UPPER spell_resref
+        TO_UPPER spell_ids_reference
+        TO_UPPER spell_status
+        INNER_ACTION BEGIN
+            ACTION_IF "%spell_status%" STRING_EQUAL_CASE ~CHANGEME~ BEGIN
+            END ELSE BEGIN
+                OUTER_SPRINT spell_base_status ~%spell_status%~
+                OUTER_SPRINT spell_related_spell ~%spell_status%~
+                OUTER_PATCH_SAVE spell_related_spell ~%spell_related_spell%~ BEGIN
+                    REPLACE_TEXTUALLY ~^SAME_LEVEL_~ ~~
+                END
+                ACTION_IF "%spell_related_spell%" STRING_COMPARE_CASE "%spell_status%" BEGIN
+                    OUTER_SPRINT spell_base_status ~SAME_LEVEL~
+                END ELSE BEGIN
+                    OUTER_PATCH_SAVE spell_related_spell ~%spell_status%~ BEGIN
+                        REPLACE_TEXTUALLY ~^NEW_~ ~~
+                    END
+                    ACTION_IF "%spell_related_spell%" STRING_COMPARE_CASE "%spell_status%" BEGIN
+                        OUTER_SPRINT spell_base_status ~NEW~
+                    END ELSE BEGIN
+                        OUTER_PATCH_SAVE spell_related_spell ~%spell_status%~ BEGIN
+                            REPLACE_TEXTUALLY ~^CHANGED_LEVEL_~ ~~
+                        END
+                        ACTION_IF "%spell_related_spell%" STRING_COMPARE_CASE "%spell_status%" BEGIN
+                            OUTER_SPRINT spell_base_status ~CHANGED_LEVEL~
+                        END
+                    END
+                END
+                ACTION_IF "%spell_base_status%" STRING_EQUAL_CASE ~REMOVED~ ||
+                    "%spell_base_status%" STRING_EQUAL_CASE ~SAME_LEVEL~ ||
+                    "%spell_base_status%" STRING_EQUAL_CASE ~NEW~ ||
+                    "%spell_base_status%" STRING_EQUAL_CASE ~CHANGED_LEVEL~ BEGIN
+                    ACTION_IF "%spell_related_spell%" STRING_COMPARE_CASE "%spell_status%" BEGIN
+                        ACTION_IF !FILE_EXISTS_IN_GAME ~%spell_related_spell%.SPL~ BEGIN
+                            FAIL ~Status %spell_status% for %spell_resref% references missing spell %spell_related_spell%.SPL.~
+                        END
+                    END
+
+                    ACTION_IF VARIABLE_IS_SET $rbm_spell_status_by_resref(~%spell_resref%~) BEGIN
+                        OUTER_SPRINT previous_spell_status $rbm_spell_status_by_resref(~%spell_resref%~)
+                        ACTION_IF "%previous_spell_status%" STRING_EQUAL_CASE ~REMOVED~ &&
+                            "%spell_status%" STRING_EQUAL_CASE ~REMOVED~ BEGIN
+                        END ELSE BEGIN
+                            FAIL ~Duplicate spell resref %spell_resref% in spells.2da.~
+                        END
+                    END
+                    OUTER_SPRINT $rbm_spell_ids_by_resref(~%spell_resref%~) ~%spell_ids_reference%~
+                    OUTER_SPRINT $rbm_spell_status_by_resref(~%spell_resref%~) ~%spell_status%~
+                    OUTER_SPRINT $rbm_spell_base_status_by_resref(~%spell_resref%~) ~%spell_base_status%~
+                    ACTION_IF "%spell_related_spell%" STRING_COMPARE_CASE "%spell_status%" BEGIN
+                        OUTER_SPRINT $rbm_spell_related_spell_by_resref(~%spell_resref%~) ~%spell_related_spell%~
+                    END
+                END ELSE BEGIN
+                    FAIL ~Unknown spell status %spell_status% for %spell_resref% in spells.2da.~
+                END
+            END
+        END
+    END
+BUT_ONLY
+
+ACTION_PHP_EACH rbm_spell_status_by_resref AS spell => status BEGIN
+    OUTER_SPRINT spell_ids_reference $rbm_spell_ids_by_resref(~%spell%~)
+    OUTER_SPRINT spell_base_status $rbm_spell_base_status_by_resref(~%spell%~)
+    OUTER_SPRINT related_spell ~~
+    ACTION_IF VARIABLE_IS_SET $rbm_spell_related_spell_by_resref(~%spell%~) BEGIN
+        OUTER_SPRINT related_spell $rbm_spell_related_spell_by_resref(~%spell%~)
+    END
+    ACTION_IF "%spell_ids_reference%" STRING_EQUAL_CASE "" BEGIN
+        FAIL ~The IDS reference for %spell% is missing from spells.2da.~
+    END
+    ACTION_IF "%spell_base_status%" STRING_EQUAL_CASE ~REMOVED~ BEGIN
+    END ELSE ACTION_IF "%spell_base_status%" STRING_EQUAL_CASE ~SAME_LEVEL~ || "%spell_base_status%" STRING_EQUAL_CASE ~CHANGED_LEVEL~ BEGIN
+        ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_count(~%spell%~) BEGIN
+            LAF rbm_create_arcane_scroll
+                STR_VAR spell = ~%spell%~
+                        status = ~%spell_base_status%~
+                        related_spell = ~%related_spell%~
+                RET created_item = created_item
+            END
+            OUTER_SPRINT $rbm_arcane_scroll_spell_by_item(~%created_item%~) ~%spell%~
+            OUTER_SPRINT $rbm_arcane_scroll_item_by_spell(~%spell%~) ~%created_item%~
+            OUTER_SET $rbm_arcane_scroll_count(~%spell%~) = 1
+        END ELSE BEGIN
+            ACTION_PHP_EACH rbm_arcane_scroll_spell_by_item AS item => scroll_spell BEGIN
+                ACTION_IF "%scroll_spell%" STRING_EQUAL_CASE ~%spell%~ BEGIN
+                    LAF rbm_update_arcane_scroll
+                        STR_VAR item = ~%item%~
+                                spell = ~%spell%~
+                                related_spell = ~%related_spell%~
+                    END
+                END
+            END
+        END
+    END ELSE ACTION_IF "%spell_base_status%" STRING_EQUAL_CASE ~NEW~ BEGIN
+        LAF rbm_create_arcane_scroll
+            STR_VAR spell = ~%spell%~
+                    status = ~%spell_base_status%~
+                    related_spell = ~%related_spell%~
+            RET created_item = created_item
+        END
+        OUTER_SPRINT $rbm_arcane_scroll_spell_by_item(~%created_item%~) ~%spell%~
+        OUTER_SPRINT $rbm_arcane_scroll_item_by_spell(~%spell%~) ~%created_item%~
+        OUTER_SET $rbm_arcane_scroll_count(~%spell%~) = 1
+    END ELSE BEGIN
+        FAIL ~Unknown spell status %status% for %spell% in spells.2da.~
+    END
+END
+
+ACTION_CLEAR_ARRAY rbm_scroll_item_overwrite_by_old
+COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_item_overwrite.2da~
+    READ_2DA_ENTRIES_NOW rbm_scroll_item_overwrite_read 3
+    FOR (row = 1; row < rbm_scroll_item_overwrite_read; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_scroll_item_overwrite_read row 0 new_item
+        READ_2DA_ENTRY_FORMER rbm_scroll_item_overwrite_read row 1 old_item
+        INNER_ACTION BEGIN
+            OUTER_SPRINT $rbm_scroll_item_overwrite_by_old(~%old_item%~) ~%new_item%~
+        END
+    END
+BUT_ONLY
+
+ACTION_PHP_EACH rbm_spell_status_by_resref AS spell => status BEGIN
+    OUTER_SPRINT spell_ids_reference $rbm_spell_ids_by_resref(~%spell%~)
+    OUTER_SPRINT spell_base_status $rbm_spell_base_status_by_resref(~%spell%~)
+    ACTION_IF "%spell_base_status%" STRING_EQUAL_CASE ~REMOVED~ BEGIN
+        ACTION_IF VARIABLE_IS_SET $rbm_arcane_scroll_count(~%spell%~) BEGIN
+            ACTION_IF !FILE_EXISTS_IN_GAME ~%spell%.SPL~ BEGIN
+                FAIL ~Removed spell %spell% has a scroll but no SPL file to determine its level.~
+            END
+            COPY_EXISTING ~%spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_removed_scroll_spell.SPL~
+                READ_LONG 0x34 removed_scroll_level
+                INNER_ACTION BEGIN
+                    OUTER_SET rbm_removed_scroll_level = removed_scroll_level
+                END
+            BUT_ONLY
+            ACTION_IF rbm_removed_scroll_level < 1 || rbm_removed_scroll_level > 9 BEGIN
+                FAIL ~Removed spell %spell% has unsupported scroll level %rbm_removed_scroll_level%.~
+            END
+            OUTER_SPRINT removed_scroll_marker ~DWRNSCR%rbm_removed_scroll_level%~
+            OUTER_PATCH_SAVE removed_scroll_comment ~%spell_ids_reference%~ BEGIN
+                REPLACE_TEXTUALLY ~^WIZARD_~ ~~
+                REPLACE_TEXTUALLY ~_~ ~ ~
+            END
+            ACTION_PHP_EACH rbm_arcane_scroll_spell_by_item AS item => scroll_spell BEGIN
+                ACTION_IF "%scroll_spell%" STRING_EQUAL_CASE ~%spell%~ BEGIN
+                    ACTION_TO_UPPER item
+                    ACTION_IF VARIABLE_IS_SET $rbm_scroll_item_overwrite_by_old(~%item%~) BEGIN
+                        OUTER_SPRINT existing_scroll_replacement $rbm_scroll_item_overwrite_by_old(~%item%~)
+                        ACTION_IF "%existing_scroll_replacement%" STRING_EQUAL_CASE "%removed_scroll_marker%" BEGIN
+                        END ELSE BEGIN
+                            FAIL ~Removed scroll %item% already maps to %existing_scroll_replacement%, not %removed_scroll_marker%.~
+                        END
+                    END ELSE BEGIN
+                        APPEND_OUTER ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~%MNL%%removed_scroll_marker%    %item%    _    _    %removed_scroll_comment%%MNL%~
+                        OUTER_SPRINT $rbm_scroll_item_overwrite_by_old(~%item%~) ~%removed_scroll_marker%~
+                    END
+                END
+            END
+        END
+    END ELSE BEGIN
+        OUTER_PATCH_SAVE spell_ids_number ~%spell%~ BEGIN
+            REPLACE_TEXTUALLY ~^SPWI~ ~2~
+        END
+        APPEND ~spell.ids~ ~%spell_ids_number% %spell_ids_reference%~ UNLESS ~\b%spell_ids_reference%\b~
+    END
+END
+
+ACTION_CLEAR_ARRAY rbm_dwrnscr_scrolls_by_level
+ACTION_CLEAR_ARRAY rbm_dwrnscr_scroll_count_by_level
+ACTION_PHP_EACH rbm_arcane_scroll_spell_by_item AS item => scroll_spell BEGIN
+    ACTION_IF VARIABLE_IS_SET $rbm_spell_base_status_by_resref(~%scroll_spell%~) BEGIN
+        OUTER_SPRINT scroll_spell_status $rbm_spell_base_status_by_resref(~%scroll_spell%~)
+        ACTION_IF "%scroll_spell_status%" STRING_COMPARE_CASE ~REMOVED~ BEGIN
+            COPY_EXISTING ~%scroll_spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_dwrnscr_spell.SPL~
+                READ_LONG 0x34 scroll_level
+                INNER_ACTION BEGIN
+                    ACTION_IF scroll_level < 1 || scroll_level > 9 BEGIN
+                        FAIL ~Active scroll spell %scroll_spell% has unsupported level %scroll_level%.~
+                    END
+                    ACTION_IF VARIABLE_IS_SET $rbm_dwrnscr_scroll_count_by_level(~%scroll_level%~) BEGIN
+                        OUTER_SET $rbm_dwrnscr_scroll_count_by_level(~%scroll_level%~) += 1
+                    END ELSE BEGIN
+                        OUTER_SET $rbm_dwrnscr_scroll_count_by_level(~%scroll_level%~) = 1
+                    END
+                    OUTER_SET scroll_index = $rbm_dwrnscr_scroll_count_by_level(~%scroll_level%~)
+                    OUTER_SPRINT $rbm_dwrnscr_scrolls_by_level(~%scroll_level%~ ~%scroll_index%~) ~%item%~
+                END
+            BUT_ONLY
+        END
+    END
+END
+
+ACTION_CLEAR_ARRAY rbm_dwrnscr_row_index
+ACTION_CLEAR_ARRAY rbm_dwrnscr_row_columns
+OUTER_SET rbm_dwrnscr_header_columns = 0
+COPY_EXISTING ~RNDTRES.2DA~ ~override~
+    READ_2DA_ENTRIES_NOW rbm_dwrnscr_table_read 3
+    INNER_ACTION BEGIN
+        OUTER_SET rbm_dwrnscr_header_columns = EVALUATE_BUFFER ~%rbm_dwrnscr_table_read_columns_row_0%~
+    END
+    FOR (row = 1; row < rbm_dwrnscr_table_read; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_dwrnscr_table_read row 0 row_name
+        SET row_columns = EVALUATE_BUFFER ~%rbm_dwrnscr_table_read_columns_row_%row%%~
+        INNER_ACTION BEGIN
+            OUTER_SPRINT $rbm_dwrnscr_row_index(~%row_name%~) ~%row%~
+            OUTER_SET $rbm_dwrnscr_row_columns(~%row_name%~) = row_columns
+        END
+    END
+BUT_ONLY
+
+OUTER_SET rbm_dwrnscr_required_columns = rbm_dwrnscr_header_columns
+OUTER_FOR (scroll_level = 1; scroll_level <= 9; scroll_level += 1) BEGIN
+    OUTER_SPRINT scroll_marker ~DWRNSCR%scroll_level%~
+    ACTION_IF VARIABLE_IS_SET $rbm_dwrnscr_scroll_count_by_level(~%scroll_level%~) BEGIN
+        OUTER_SET scroll_count = $rbm_dwrnscr_scroll_count_by_level(~%scroll_level%~)
+        ACTION_IF scroll_count > rbm_dwrnscr_required_columns BEGIN
+            OUTER_SET rbm_dwrnscr_required_columns = scroll_count
+        END
+    END
+    ACTION_IF VARIABLE_IS_SET $rbm_dwrnscr_row_columns(~%scroll_marker%~) BEGIN
+        OUTER_SET existing_row_columns = $rbm_dwrnscr_row_columns(~%scroll_marker%~)
+        OUTER_SET existing_data_columns = existing_row_columns - 1
+        ACTION_IF existing_data_columns > rbm_dwrnscr_required_columns BEGIN
+            OUTER_SET rbm_dwrnscr_required_columns = existing_data_columns
+        END
+    END
+END
+
+COPY_EXISTING ~RNDTRES.2DA~ ~override~
+    READ_2DA_ENTRIES_NOW rbm_dwrnscr_table_edit 3
+    FOR (column = 0; column < rbm_dwrnscr_required_columns; column += 1) BEGIN
+        SET header_value = column + 1
+        SET_2DA_ENTRY_LATER rbm_dwrnscr_table_write 0 column ~%header_value%~
+    END
+    FOR (scroll_level = 1; scroll_level <= 9; scroll_level += 1) BEGIN
+        SPRINT scroll_marker ~DWRNSCR%scroll_level%~
+        PATCH_IF VARIABLE_IS_SET $rbm_dwrnscr_row_index(~%scroll_marker%~) BEGIN
+            SET target_row = $rbm_dwrnscr_row_index(~%scroll_marker%~)
+            SET scroll_count = 0
+            PATCH_IF VARIABLE_IS_SET $rbm_dwrnscr_scroll_count_by_level(~%scroll_level%~) BEGIN
+                SET scroll_count = $rbm_dwrnscr_scroll_count_by_level(~%scroll_level%~)
+            END
+            SET_2DA_ENTRY_LATER rbm_dwrnscr_table_write target_row 0 ~%scroll_marker%~
+            FOR (column = 1; column <= rbm_dwrnscr_required_columns; column += 1) BEGIN
+                PATCH_IF column <= scroll_count BEGIN
+                    SPRINT scroll_item $rbm_dwrnscr_scrolls_by_level(~%scroll_level%~ ~%column%~)
+                END ELSE BEGIN
+                    SPRINT scroll_item ~*~
+                END
+                SET_2DA_ENTRY_LATER rbm_dwrnscr_table_write target_row column ~%scroll_item%~
+            END
+        END
+    END
+    SET_2DA_ENTRIES_NOW rbm_dwrnscr_table_write 3
+BUT_ONLY
+
+OUTER_FOR (scroll_level = 1; scroll_level <= 9; scroll_level += 1) BEGIN
+    OUTER_SPRINT scroll_marker ~DWRNSCR%scroll_level%~
+    ACTION_IF !VARIABLE_IS_SET $rbm_dwrnscr_row_index(~%scroll_marker%~) BEGIN
+        OUTER_SPRINT dwrnscr_row ~%scroll_marker%~
+        OUTER_SET scroll_count = 0
+        ACTION_IF VARIABLE_IS_SET $rbm_dwrnscr_scroll_count_by_level(~%scroll_level%~) BEGIN
+            OUTER_SET scroll_count = $rbm_dwrnscr_scroll_count_by_level(~%scroll_level%~)
+        END
+        OUTER_FOR (column = 1; column <= rbm_dwrnscr_required_columns; column += 1) BEGIN
+            ACTION_IF column <= scroll_count BEGIN
+                OUTER_SPRINT scroll_item $rbm_dwrnscr_scrolls_by_level(~%scroll_level%~ ~%column%~)
+            END ELSE BEGIN
+                OUTER_SPRINT scroll_item ~*~
+            END
+            OUTER_SPRINT dwrnscr_row ~%dwrnscr_row%    %scroll_item%~
+        END
+        APPEND_OUTER ~override/RNDTRES.2DA~ ~%MNL%%dwrnscr_row%%MNL%~
+    END
+END
+
+OUTER_FOR (scroll_level = 1; scroll_level <= 9; scroll_level += 1) BEGIN
+    OUTER_SPRINT scroll_marker ~DWRNSCR%scroll_level%~
+    ACTION_IF !FILE_EXISTS_IN_GAME ~%scroll_marker%.ITM~ BEGIN
+        COPY ~override/RNDTRE40.ITM~ ~override/%scroll_marker%.ITM~
+    END
+END
+

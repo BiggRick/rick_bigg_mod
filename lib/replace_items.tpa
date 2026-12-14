@@ -1,6 +1,29 @@
-INCLUDE ~rick_bigg_mod/lib/change_itm_icon.tpa~
+ACTION_CLEAR_ARRAY rbm_random_item_replacements
 
-COPY ~rick_bigg_mod/2da/items_overwrite.2da~ ~weidu_external~
+COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~
+    READ_2DA_ENTRIES_NOW rbm_item_overwrite_read 3
+    FOR (row = 1; row < rbm_item_overwrite_read; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_item_overwrite_read row 0 new_item
+        READ_2DA_ENTRY_FORMER rbm_item_overwrite_read row 1 old_item
+        TEXT_SPRINT $rbm_random_item_replacements(~%old_item%~) ~%new_item%~
+    END
+BUT_ONLY
+
+ACTION_IF VARIABLE_IS_SET rbm_load_test_item_overwrite BEGIN
+    COPY ~rick_bigg_mod/2da/item_overwrite_test.2da~ ~weidu_external/rick_bigg_mod/workspace/item_overwrite_test.2da~
+        READ_2DA_ENTRIES_NOW rbm_item_overwrite_test_read 3
+        FOR (row = 1; row < rbm_item_overwrite_test_read; row += 1) BEGIN
+            READ_2DA_ENTRY_FORMER rbm_item_overwrite_test_read row 0 new_item
+            READ_2DA_ENTRY_FORMER rbm_item_overwrite_test_read row 1 old_item
+            TEXT_SPRINT $rbm_random_item_replacements(~%old_item%~) ~%new_item%~
+        END
+    BUT_ONLY
+END
+
+
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/change_itm_icon.tpa~ LAM ~rbm_include~
+
+COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external~
     READ_2DA_ENTRIES_NOW items_overwrite 4
     FOR (row = 1; row < items_overwrite; row += 1) BEGIN
         READ_2DA_ENTRY_FORMER items_overwrite row 0 new_item
@@ -9,17 +32,258 @@ COPY ~rick_bigg_mod/2da/items_overwrite.2da~ ~weidu_external~
         READ_2DA_ENTRY_FORMER items_overwrite row 3 type
 
         INNER_ACTION BEGIN
-            COPY_EXISTING ~%new_item%.itm~ ~override/%item_to_replace%.itm~
-                PATCH_IF ~%new_icon%~ STRING_COMPARE ~_~ BEGIN
-                    WRITE_EVALUATED_ASCII 0x3a "%new_icon%" #8
+            ACTION_IF "%new_item%" STRING_MATCHES_REGEXP ~^DW#RND~ &&
+                "%new_item%" STRING_MATCHES_REGEXP ~^RND~ &&
+                "%new_item%" STRING_MATCHES_REGEXP ~^DWRNSCR~ BEGIN
+                COPY_EXISTING ~%new_item%.itm~ ~override/%item_to_replace%.itm~
+                    PATCH_IF ~%new_icon%~ STRING_COMPARE ~_~ BEGIN
+                        WRITE_EVALUATED_ASCII 0x3a "%new_icon%" #8
 
-                    PATCH_IF IS_AN_INT ~%type%~ BEGIN
-                        LAUNCH_PATCH_FUNCTION change_itm_icon
-                            INT_VAR type = type
-                            STR_VAR icon_name = EVALUATE_BUFFER "%new_icon%"
+                        PATCH_IF IS_AN_INT ~%type%~ BEGIN
+                            LAUNCH_PATCH_FUNCTION change_itm_icon
+                                INT_VAR type = type
+                                STR_VAR icon_name = EVALUATE_BUFFER "%new_icon%"
+                            END
+                        END
+                    END
+            END
+        END
+    END
+BUT_ONLY
+
+ACTION_PHP_EACH rbm_random_item_replacements AS old_item => new_item BEGIN
+    ACTION_FOR_EACH table IN RNDEQUIP RNDMAGIC RNDSCROL RNDTREAS RNDTRES RNDWEP BEGIN
+        COPY_EXISTING ~%table%.2DA~ ~override~
+            READ_2DA_ENTRIES_NOW rbm_random_items_read 3
+            FOR (row = 1; row < rbm_random_items_read; row += 1) BEGIN
+                READ_2DA_ENTRY_FORMER rbm_random_items_read row 0 row_name
+                // These rows are generated from current spell status and must not become self-referential.
+                SET skip_generated_scroll_row = 0
+                PATCH_IF "%table%" STRING_EQUAL_CASE ~RNDTRES~ BEGIN
+                    PATCH_IF "%row_name%" STRING_MATCHES_REGEXP ~^DWRNSCR[1-9]$~ = 0 BEGIN
+                        SET skip_generated_scroll_row = 1
+                    END
+                END
+                PATCH_IF !skip_generated_scroll_row BEGIN
+                    SET column_count = EVALUATE_BUFFER ~%rbm_random_items_read_columns_row_%row%%~
+                    FOR (column = 1; column < column_count; column += 1) BEGIN
+                        READ_2DA_ENTRY_FORMER rbm_random_items_read row column item
+                        SPRINT upper_item ~%item%~
+                        TO_UPPER upper_item
+                        SPRINT normalized_item ~%upper_item%~
+                        INNER_PATCH_SAVE normalized_item ~%normalized_item%~ BEGIN
+                            REPLACE_TEXTUALLY ~[*]~ ~~
+                        END
+                        PATCH_IF "%normalized_item%" STRING_MATCHES_REGEXP ~^%old_item%[0-9]*$~ = 0 BEGIN
+                            INNER_PATCH_SAVE replacement ~%item%~ BEGIN
+                                REPLACE_TEXTUALLY ~^%old_item%~ ~%new_item%~
+                                REPLACE_TEXTUALLY ~[*]~ ~~
+                            END
+                            SET_2DA_ENTRY_LATER rbm_random_items_write row column ~%replacement%~
                         END
                     END
                 END
+            END
+            SET_2DA_ENTRIES_NOW rbm_random_items_write 3
+        BUT_ONLY
+    END
+END
+
+ACTION_CLEAR_ARRAY rbm_rnd_table_cell
+ACTION_CLEAR_ARRAY rbm_rnd_table_rows
+ACTION_CLEAR_ARRAY rbm_rnd_table_columns
+ACTION_FOR_EACH table IN RNDEQUIP RNDMAGIC RNDSCROL RNDTREAS RNDTRES RNDWEP BEGIN
+    COPY_EXISTING ~%table%.2DA~ ~override~
+        READ_2DA_ENTRIES_NOW rbm_rnd_table_read 3
+        INNER_ACTION BEGIN
+            OUTER_SET $rbm_rnd_table_rows(~%table%~) = rbm_rnd_table_read
+        END
+        FOR (row = 1; row < rbm_rnd_table_read; row += 1) BEGIN
+            SET column_count = EVALUATE_BUFFER ~%rbm_rnd_table_read_columns_row_%row%%~
+            SET $rbm_rnd_table_columns(~%table%~ ~%row%~) = column_count
+            FOR (column = 0; column < column_count; column += 1) BEGIN
+                READ_2DA_ENTRY_FORMER rbm_rnd_table_read row column cell
+                SPRINT $rbm_rnd_table_cell(~%table%~ ~%row%~ ~%column%~) ~%cell%~
+            END
+        END
+    BUT_ONLY
+END
+
+DEFINE_ACTION_FUNCTION rbm_resolve_random_item
+    STR_VAR item_name = ""
+    RET resolved_item
+        quantity
+BEGIN
+    OUTER_SPRINT rnd_current_item ~%item_name%~
+    OUTER_SET quantity = 1
+    OUTER_SET rnd_resolved = 0
+
+    OUTER_FOR (rnd_depth = 0; rnd_depth < 8; rnd_depth += 1) BEGIN
+        OUTER_PATCH_SAVE rnd_base_item ~%rnd_current_item%~ BEGIN
+            REPLACE_TEXTUALLY ~\*[0-9]+$~ ~~
+        END
+        ACTION_IF "%rnd_base_item%" STRING_COMPARE_CASE "%rnd_current_item%" BEGIN
+            OUTER_PATCH_SAVE rnd_quantity_text ~%rnd_current_item%~ BEGIN
+                REPLACE_TEXTUALLY ~^.*\*~ ~~
+            END
+            OUTER_SET rnd_item_quantity = EVALUATE_BUFFER ~%rnd_quantity_text%~
+            OUTER_SET quantity = quantity * rnd_item_quantity
+        END
+
+        OUTER_SPRINT rnd_table_name ~~
+        OUTER_SPRINT rnd_row_selector ~~
+        OUTER_SET rnd_row_index = 0 - 1
+        OUTER_SET rnd_row_count = $rbm_rnd_table_rows(~RNDTRES~)
+        OUTER_FOR (rnd_row = 1; rnd_row < rnd_row_count; rnd_row += 1) BEGIN
+            OUTER_SPRINT rnd_row_name $rbm_rnd_table_cell(~RNDTRES~ ~%rnd_row%~ ~0~)
+            ACTION_IF "%rnd_row_name%" STRING_EQUAL_CASE "%rnd_base_item%" BEGIN
+                OUTER_SPRINT rnd_table_name ~RNDTRES~
+                OUTER_SET rnd_row_index = rnd_row
+            END
+        END
+
+        ACTION_IF rnd_row_index < 0 BEGIN
+            ACTION_IF "%rnd_base_item%" STRING_MATCHES_REGEXP ~^RNDEQU[0-9]+$~ = 0 BEGIN
+                OUTER_SPRINT rnd_table_name ~RNDEQUIP~
+                OUTER_PATCH_SAVE rnd_row_selector ~%rnd_base_item%~ BEGIN
+                    REPLACE_TEXTUALLY ~^RNDEQU~ ~~
+                END
+            END ELSE ACTION_IF "%rnd_base_item%" STRING_MATCHES_REGEXP ~^RNDMAG[0-9]+$~ = 0 BEGIN
+                OUTER_SPRINT rnd_table_name ~RNDMAGIC~
+                OUTER_PATCH_SAVE rnd_row_selector ~%rnd_base_item%~ BEGIN
+                    REPLACE_TEXTUALLY ~^RNDMAG~ ~~
+                END
+            END ELSE ACTION_IF "%rnd_base_item%" STRING_MATCHES_REGEXP ~^RNDSCR[0-9]+$~ = 0 BEGIN
+                OUTER_SPRINT rnd_table_name ~RNDSCROL~
+                OUTER_PATCH_SAVE rnd_row_selector ~%rnd_base_item%~ BEGIN
+                    REPLACE_TEXTUALLY ~^RNDSCR~ ~~
+                END
+            END ELSE ACTION_IF "%rnd_base_item%" STRING_MATCHES_REGEXP ~^RNDTRE[0-9]+$~ = 0 BEGIN
+                OUTER_SPRINT rnd_table_name ~RNDTREAS~
+                OUTER_PATCH_SAVE rnd_row_selector ~%rnd_base_item%~ BEGIN
+                    REPLACE_TEXTUALLY ~^RNDTRE~ ~~
+                END
+            END ELSE ACTION_IF "%rnd_base_item%" STRING_MATCHES_REGEXP ~^RNDWEP[0-9]+$~ = 0 BEGIN
+                OUTER_SPRINT rnd_table_name ~RNDWEP~
+                OUTER_PATCH_SAVE rnd_row_selector ~%rnd_base_item%~ BEGIN
+                    REPLACE_TEXTUALLY ~^RNDWEP~ ~~
+                END
+            END
+
+            ACTION_IF !("%rnd_table_name%" STRING_EQUAL_CASE "") BEGIN
+                OUTER_PATCH_SAVE rnd_row_selector ~%rnd_row_selector%~ BEGIN
+                    REPLACE_TEXTUALLY ~^0+~ ~~
+                END
+                OUTER_SET rnd_row_count = $rbm_rnd_table_rows(~%rnd_table_name%~)
+                OUTER_FOR (rnd_row = 1; rnd_row < rnd_row_count; rnd_row += 1) BEGIN
+                    OUTER_SPRINT rnd_row_name ~%rnd_row%~
+                    ACTION_IF "%rnd_row_name%" STRING_EQUAL_CASE "%rnd_row_selector%" BEGIN
+                        OUTER_SET rnd_row_index = rnd_row
+                    END
+                END
+            END
+        END
+
+        ACTION_IF "%rnd_table_name%" STRING_EQUAL_CASE "" BEGIN
+            ACTION_IF "%rnd_base_item%" STRING_MATCHES_REGEXP ~^DW#RND~ = 0 ||
+                "%rnd_base_item%" STRING_MATCHES_REGEXP ~^RND~ = 0 ||
+                "%rnd_base_item%" STRING_MATCHES_REGEXP ~^DWRNSCR~ = 0 BEGIN
+                FAIL ~Random marker %rnd_base_item% has no matching row in the loaded RND tables.~
+            END ELSE BEGIN
+                OUTER_SPRINT resolved_item ~%rnd_base_item%~
+                OUTER_SET rnd_resolved = 1
+                OUTER_SET rnd_depth = 8
+            END
+        END ELSE BEGIN
+            ACTION_IF rnd_row_index < 1 || rnd_row_index >= $rbm_rnd_table_rows(~%rnd_table_name%~) BEGIN
+                FAIL ~Random item %rnd_base_item% references missing row %rnd_row_selector% in %rnd_table_name%.2DA.~
+            END
+            OUTER_SET rnd_candidate_count = 0
+            OUTER_SET rnd_selected_column_count = $rbm_rnd_table_columns(~%rnd_table_name%~ ~%rnd_row_index%~)
+            OUTER_FOR (rnd_column = 1; rnd_column < rnd_selected_column_count; rnd_column += 1) BEGIN
+                OUTER_SPRINT rnd_candidate $rbm_rnd_table_cell(~%rnd_table_name%~ ~%rnd_row_index%~ ~%rnd_column%~)
+                ACTION_IF "%rnd_table_name%" STRING_EQUAL_CASE ~RNDTRES~ && "%rnd_candidate%" STRING_EQUAL_CASE ~*~ BEGIN
+                    OUTER_SET rnd_selected_column_count = rnd_column
+                END ELSE ACTION_IF !("%rnd_candidate%" STRING_EQUAL_CASE ~*~) && !IS_AN_INT ~%rnd_candidate%~ BEGIN
+                    OUTER_SET rnd_candidate_count += 1
+                    ACTION_IF RANDOM(1 rnd_candidate_count) = 1 BEGIN
+                        OUTER_SPRINT rnd_selected_item ~%rnd_candidate%~
+                    END
+                END
+            END
+            ACTION_IF rnd_candidate_count = 0 BEGIN
+                FAIL ~Random item table %rnd_table_name%.2DA row %rnd_row_index% has no item outcomes for %rnd_base_item%.~
+            END
+            OUTER_SPRINT rnd_current_item ~%rnd_selected_item%~
+        END
+    END
+
+    ACTION_IF !rnd_resolved BEGIN
+        FAIL ~Random item %item_name% contains more than eight nested random-table references.~
+    END
+END
+
+ACTION_CLEAR_ARRAY rbm_resolved_store_item
+ACTION_CLEAR_ARRAY rbm_resolved_store_quantity
+COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external~
+    READ_2DA_ENTRIES_NOW rbm_store_item_map 4
+    FOR (row = 1; row < rbm_store_item_map; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_store_item_map row 0 new_item
+        INNER_ACTION BEGIN
+            ACTION_IF "%new_item%" STRING_MATCHES_REGEXP ~^DW#RND~ = 0 ||
+                "%new_item%" STRING_MATCHES_REGEXP ~^RND~ = 0 ||
+                "%new_item%" STRING_MATCHES_REGEXP ~^DWRNSCR~ = 0 BEGIN
+                LAF rbm_resolve_random_item
+                    STR_VAR item_name = EVALUATE_BUFFER ~%new_item%~
+                    RET resolved_item quantity
+                END
+                OUTER_SPRINT $rbm_resolved_store_item(~%new_item%~) ~%resolved_item%~
+                OUTER_SET $rbm_resolved_store_quantity(~%new_item%~) = quantity
+            END
+        END
+    END
+BUT_ONLY
+
+ACTION_CLEAR_ARRAY rbm_overwrite_rows_by_item
+ACTION_CLEAR_ARRAY rbm_overwrite_unique_new_items
+ACTION_CLEAR_ARRAY rbm_overwrite_seen_new_items
+COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external~
+    READ_2DA_ENTRIES_NOW rbm_item_overwrite_index 4
+    FOR (row = 1; row < rbm_item_overwrite_index; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_item_overwrite_index row 0 new_item
+        READ_2DA_ENTRY_FORMER rbm_item_overwrite_index row 1 item_to_replace
+        SPRINT new_item_key ~%new_item%~
+        TO_UPPER new_item_key
+        SPRINT old_item_key ~%item_to_replace%~
+        TO_UPPER old_item_key
+
+        PATCH_IF VARIABLE_IS_SET $rbm_overwrite_rows_by_item(~%old_item_key%~ ~count~) BEGIN
+            SET overwrite_item_row_count = $rbm_overwrite_rows_by_item(~%old_item_key%~ ~count~)
+        END ELSE BEGIN
+            SET overwrite_item_row_count = 0
+        END
+        SET $rbm_overwrite_rows_by_item(~%old_item_key%~ ~%overwrite_item_row_count%~) = row
+        SET $rbm_overwrite_rows_by_item(~%old_item_key%~ ~count~) = overwrite_item_row_count + 1
+
+        PATCH_IF !VARIABLE_IS_SET $rbm_overwrite_seen_new_items(~%new_item%~) BEGIN
+            SET $rbm_overwrite_seen_new_items(~%new_item%~) = 1
+            PATCH_IF VARIABLE_IS_SET $rbm_overwrite_unique_new_items(~count~) BEGIN
+                SET unique_new_item_row_count = $rbm_overwrite_unique_new_items(~count~)
+            END ELSE BEGIN
+                SET unique_new_item_row_count = 0
+            END
+            TEXT_SPRINT $rbm_overwrite_unique_new_items(~%unique_new_item_row_count%~) ~%new_item%~
+            SET $rbm_overwrite_unique_new_items(~count~) = unique_new_item_row_count + 1
+        END
+
+        PATCH_IF ~%new_item_key%~ STRING_COMPARE_CASE ~%old_item_key%~ BEGIN
+            PATCH_IF VARIABLE_IS_SET $rbm_overwrite_rows_by_item(~%new_item_key%~ ~count~) BEGIN
+                SET overwrite_item_row_count = $rbm_overwrite_rows_by_item(~%new_item_key%~ ~count~)
+            END ELSE BEGIN
+                SET overwrite_item_row_count = 0
+            END
+            SET $rbm_overwrite_rows_by_item(~%new_item_key%~ ~%overwrite_item_row_count%~) = row
+            SET $rbm_overwrite_rows_by_item(~%new_item_key%~ ~count~) = overwrite_item_row_count + 1
         END
     END
 BUT_ONLY
@@ -27,8 +291,9 @@ BUT_ONLY
 COPY_EXISTING_REGEXP ~^.*\.sto$~ ~override~
     GET_OFFSET_ARRAY items_array STO_V10_ITEMS_SOLD
 
-    FOR (row = 1; row < items_overwrite; row += 1) BEGIN
-        READ_2DA_ENTRY_FORMER items_overwrite row 0 new_item
+    SET unique_new_item_row_count = $rbm_overwrite_unique_new_items(~count~)
+    FOR (unique_new_item_index = 0; unique_new_item_index < unique_new_item_row_count; unique_new_item_index += 1) BEGIN
+        SPRINT new_item $rbm_overwrite_unique_new_items(~%unique_new_item_index%~)
 
         SET $store_item_detail(~%new_item%~ ~exists~) = 0
         SET $store_item_detail(~%new_item%~ ~charge1~) = 0
@@ -39,13 +304,21 @@ COPY_EXISTING_REGEXP ~^.*\.sto$~ ~override~
         SET $store_item_detail(~%new_item%~ ~unlimited~) = 0
         SET $store_item_detail(~%new_item%~ ~replace~) = 0
         SET $store_item_detail(~%new_item%~ ~at_position~) = 0
+        SET $store_item_detail(~%new_item%~ ~active~) = 0
         TEXT_SPRINT $store_item_detail(~%new_item%~ ~position~)  ~~
     END
 
     PHP_EACH items_array AS item_idx => item_off BEGIN
         READ_ASCII item_off item_name
 
-        FOR (row = 1; row < items_overwrite; row += 1) BEGIN
+        SPRINT item_lookup_key ~%item_name%~
+        TO_UPPER item_lookup_key
+        SET item_lookup_row_count = 0
+        PATCH_IF VARIABLE_IS_SET $rbm_overwrite_rows_by_item(~%item_lookup_key%~ ~count~) BEGIN
+            SET item_lookup_row_count = $rbm_overwrite_rows_by_item(~%item_lookup_key%~ ~count~)
+        END
+        FOR (item_lookup_index = 0; item_lookup_index < item_lookup_row_count; item_lookup_index += 1) BEGIN
+            SET row = $rbm_overwrite_rows_by_item(~%item_lookup_key%~ ~%item_lookup_index%~)
             READ_2DA_ENTRY_FORMER items_overwrite row 0 new_item
             READ_2DA_ENTRY_FORMER items_overwrite row 1 item_to_replace
 
@@ -63,7 +336,15 @@ COPY_EXISTING_REGEXP ~^.*\.sto$~ ~override~
                 READ_LONG  item_off + 0x14 stack
                 READ_LONG  item_off + 0x18 unlimited
 
-                SET $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~exists~) = $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~exists~) + 1
+                PATCH_IF VARIABLE_IS_SET $rbm_resolved_store_quantity(~%new_item%~) BEGIN
+                    SET stack = stack * $rbm_resolved_store_quantity(~%new_item%~)
+                END
+
+                SET store_item_exists = $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~exists~)
+                PATCH_IF store_item_exists = 0 BEGIN
+                    SET $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~active~) = 1
+                END
+                SET $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~exists~) = store_item_exists + 1
                 SET $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~charge1~) = $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~charge1~) > charge1 ? $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~charge1~) : charge1
                 SET $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~charge2~) = $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~charge2~) > charge2 ? $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~charge2~) : charge2
                 SET $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~charge3~) = $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~charge3~) > charge3 ? $store_item_detail(EVALUATE_BUFFER ~%new_item%~ ~charge3~) : charge3
@@ -87,55 +368,206 @@ COPY_EXISTING_REGEXP ~^.*\.sto$~ ~override~
         END
     END
 
-    FOR (row = 1; row < items_overwrite; row += 1) BEGIN
-        READ_2DA_ENTRY_FORMER items_overwrite row 0 new_item
-        READ_2DA_ENTRY_FORMER items_overwrite row 1 item_to_replace
+    SET unique_new_item_row_count = $rbm_overwrite_unique_new_items(~count~)
+    FOR (unique_new_item_index = 0; unique_new_item_index < unique_new_item_row_count; unique_new_item_index += 1) BEGIN
+        SPRINT new_item $rbm_overwrite_unique_new_items(~%unique_new_item_index%~)
+        PATCH_IF $store_item_detail(~%new_item%~ ~active~) BEGIN
+            SET count = $store_item_detail(~%new_item%~ ~exists~)
+            SET stack = $store_item_detail(~%new_item%~ ~stack~)
+            SET charge1 = $store_item_detail(~%new_item%~ ~charge1~)
+            SET charge2 = $store_item_detail(~%new_item%~ ~charge2~)
+            SET charge3 = $store_item_detail(~%new_item%~ ~charge3~)
+            SET flags = $store_item_detail(~%new_item%~ ~flags~)
+            SET unlimited = $store_item_detail(~%new_item%~ ~unlimited~)
 
-        SET count = $store_item_detail(~%new_item%~ ~exists~)
-        SET stack = $store_item_detail(~%new_item%~ ~stack~)
-        SET charge1 = $store_item_detail(~%new_item%~ ~charge1~)
-        SET charge2 = $store_item_detail(~%new_item%~ ~charge2~)
-        SET charge3 = $store_item_detail(~%new_item%~ ~charge3~)
-        SET flags = $store_item_detail(~%new_item%~ ~flags~)
-        SET unlimited = $store_item_detail(~%new_item%~ ~unlimited~)
-
-        PATCH_IF count BEGIN
-
-            TEXT_SPRINT position ~~
-            PATCH_IF $store_item_detail(~%new_item%~ ~at_position~) BEGIN
-                TEXT_SPRINT position $store_item_detail(~%new_item%~ ~position~)
-                TEXT_SPRINT position ~AFTER %position%~
+            PATCH_IF count BEGIN
+                TEXT_SPRINT position ~FIRST~
+                PATCH_IF $store_item_detail(~%new_item%~ ~at_position~) BEGIN
+                    TEXT_SPRINT position $store_item_detail(~%new_item%~ ~position~)
+                    TEXT_SPRINT position ~AFTER %position%~
 //                PATCH_PRINT ~%SOURCE_RES% %new_item% %item_to_replace%~
+                END
+
+                SET overwrite = $store_item_detail(~%new_item%~ ~replace~)
+                SPRINT actual_new_item ~%new_item%~
+                PATCH_IF VARIABLE_IS_SET $rbm_resolved_store_item(~%new_item%~) BEGIN
+                    SPRINT actual_new_item $rbm_resolved_store_item(~%new_item%~)
+                END
+
+                PATCH_SILENT
+                LAUNCH_PATCH_FUNCTION ADD_STORE_ITEM_EX
+                    INT_VAR 
+                        charge1 = charge1
+                        charge2 = charge2
+                        charge3 = charge3
+                        stack = unlimited ? 0 : stack
+                        unlimited = unlimited
+                        overwrite = overwrite
+                        expiration = 0
+                    STR_VAR
+                        item_name = EVALUATE_BUFFER ~%actual_new_item%~
+                        position = EVALUATE_BUFFER ~%position%~
+                        flags = EVALUATE_BUFFER ~%flags%~
+                END
+                PATCH_VERBOSE
+
+                SET $store_item_detail(~%new_item%~ ~exists~) = 0
             END
-
-            SET overwrite = $store_item_detail(~%new_item%~ ~replace~)
-
-            PATCH_SILENT
-            LAUNCH_PATCH_FUNCTION ADD_STORE_ITEM_EX
-                INT_VAR 
-                    charge1 = charge1
-                    charge2 = charge2
-                    charge3 = charge3
-                    stack = unlimited ? 0 : stack
-                    unlimited = unlimited
-                    overwrite = overwrite
-                    expiration = 0
-                STR_VAR
-                    item_name = EVALUATE_BUFFER ~%new_item%~
-                    position = EVALUATE_BUFFER ~%position%~
-                    flags = EVALUATE_BUFFER ~%flags%~
-            END
-            PATCH_VERBOSE
-
-            SET $store_item_detail(~%new_item%~ ~exists~) = 0
+            SET $store_item_detail(~%new_item%~ ~active~) = 0
         END
     END
+
     FOR (row = 1; row < items_overwrite; row += 1) BEGIN
         READ_2DA_ENTRY_FORMER items_overwrite row 0 new_item
         READ_2DA_ENTRY_FORMER items_overwrite row 1 item_to_replace
 
         PATCH_IF ~%new_item%~ STRING_COMPARE_CASE ~%item_to_replace%~ BEGIN
             REMOVE_STORE_ITEM ~%item_to_replace%~
+        END
+    END
+BUT_ONLY
+
+ACTION_CLEAR_ARRAY rbm_creature_rows_by_item
+COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external~
+    READ_2DA_ENTRIES_NOW rbm_creature_overwrite_index 4
+    FOR (row = 1; row < rbm_creature_overwrite_index; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_creature_overwrite_index row 1 item_to_replace
+        SPRINT item_lookup_key ~%item_to_replace%~
+        TO_UPPER item_lookup_key
+        PATCH_IF VARIABLE_IS_SET $rbm_creature_rows_by_item(~%item_lookup_key%~ ~count~) BEGIN
+            SET item_lookup_row_count = $rbm_creature_rows_by_item(~%item_lookup_key%~ ~count~)
+        END ELSE BEGIN
+            SET item_lookup_row_count = 0
+        END
+        SET $rbm_creature_rows_by_item(~%item_lookup_key%~ ~%item_lookup_row_count%~) = row
+        SET $rbm_creature_rows_by_item(~%item_lookup_key%~ ~count~) = item_lookup_row_count + 1
+    END
+BUT_ONLY
+
+COPY_EXISTING_REGEXP ~^.*\.cre$~ ~override~
+    GET_OFFSET_ARRAY creature_items CRE_V10_ITEMS
+    SET duplicate_count = 0
+    PHP_EACH creature_items AS item_idx => item_off BEGIN
+        READ_ASCII item_off item_name (8) NULL
+        SPRINT item_lookup_key ~%item_name%~
+        TO_UPPER item_lookup_key
+        SET replaced = 0
+        SET item_lookup_row_count = 0
+        PATCH_IF VARIABLE_IS_SET $rbm_creature_rows_by_item(~%item_lookup_key%~ ~count~) BEGIN
+            SET item_lookup_row_count = $rbm_creature_rows_by_item(~%item_lookup_key%~ ~count~)
+        END
+        FOR (item_lookup_index = 0; item_lookup_index < item_lookup_row_count; item_lookup_index += 1) BEGIN
+            SET row = $rbm_creature_rows_by_item(~%item_lookup_key%~ ~%item_lookup_index%~)
+            READ_2DA_ENTRY_FORMER items_overwrite row 0 new_item
+            READ_2DA_ENTRY_FORMER items_overwrite row 1 item_to_replace
+            PATCH_IF !replaced &&
+                ~%item_name%~ STRING_EQUAL_CASE ~%item_to_replace%~ &&
+                (("%new_item%" STRING_MATCHES_REGEXP ~^DW#RND~ = 0) OR
+                 ("%new_item%" STRING_MATCHES_REGEXP ~^RND~ = 0) OR
+                 ("%new_item%" STRING_MATCHES_REGEXP ~^DWRNSCR~ = 0)) BEGIN
+                READ_SHORT item_off + 0x0a item_count
+                READ_LONG item_off + 0x10 item_flags
+                PATCH_IF item_count < 1 BEGIN
+                    SET item_count = 1
+                END
+                WRITE_ASCII item_off ~%new_item%~ #8
+                WRITE_SHORT item_off + 0x0a 1
+                WRITE_SHORT item_off + 0x0c 0
+                WRITE_SHORT item_off + 0x0e 0
+
+                PATCH_IF item_count > 1 BEGIN
+                    SET duplicate_count += 1
+                    SET $rbm_cre_duplicate(~%duplicate_count%~ ~count~) = item_count - 1
+                    TEXT_SPRINT $rbm_cre_duplicate(~%duplicate_count%~ ~item~) ~%new_item%~
+                    SPRINT cre_flags ~~
+                    PATCH_IF item_flags BAND BIT0 BEGIN
+                        SPRINT cre_flags ~%cre_flags% IDENTIFIED~
+                    END
+                    PATCH_IF item_flags BAND BIT1 BEGIN
+                        SPRINT cre_flags ~%cre_flags% UNSTEALABLE~
+                    END
+                    PATCH_IF item_flags BAND BIT2 BEGIN
+                        SPRINT cre_flags ~%cre_flags% STOLEN~
+                    END
+                    PATCH_IF item_flags BAND BIT3 BEGIN
+                        SPRINT cre_flags ~%cre_flags% UNDROPPABLE~
+                    END
+                    PATCH_IF "%cre_flags%" STRING_EQUAL_CASE "" BEGIN
+                        SPRINT cre_flags ~NONE~
+                    END
+                    TEXT_SPRINT $rbm_cre_duplicate(~%duplicate_count%~ ~flags~) ~%cre_flags%~
+                END
+                SET replaced = 1
+            END
+        END
+    END
+    FOR (duplicate = 1; duplicate <= duplicate_count; duplicate += 1) BEGIN
+        SET copy_count = $rbm_cre_duplicate(~%duplicate%~ ~count~)
+        SPRINT item_to_add $rbm_cre_duplicate(~%duplicate%~ ~item~)
+        SPRINT flags_to_add $rbm_cre_duplicate(~%duplicate%~ ~flags~)
+        FOR (copy = 0; copy < copy_count; copy += 1) BEGIN
+            ADD_CRE_ITEM ~%item_to_add%~ #1 #0 #0 ~%flags_to_add%~ ~INV~
+        END
+    END
+BUT_ONLY
+
+COPY_EXISTING_REGEXP ~^.*\.are$~ ~override~
+    GET_OFFSET_ARRAY area_containers ARE_V10_CONTAINERS
+    SET duplicate_count = 0
+    PHP_EACH area_containers AS container_idx => container_off BEGIN
+        READ_ASCII container_off container_name (32) NULL
+        GET_OFFSET_ARRAY2 area_items container_off ARE_V10_ITEMS
+        PHP_EACH area_items AS item_idx => item_off BEGIN
+            READ_ASCII item_off item_name (8) NULL
+            SET replaced = 0
+            FOR (row = 1; row < items_overwrite; row += 1) BEGIN
+                READ_2DA_ENTRY_FORMER items_overwrite row 0 new_item
+                READ_2DA_ENTRY_FORMER items_overwrite row 1 item_to_replace
+                PATCH_IF !replaced &&
+                    ~%item_name%~ STRING_EQUAL_CASE ~%item_to_replace%~ &&
+                    (("%new_item%" STRING_MATCHES_REGEXP ~^DW#RND~ = 0) OR
+                     ("%new_item%" STRING_MATCHES_REGEXP ~^RND~ = 0) OR
+                     ("%new_item%" STRING_MATCHES_REGEXP ~^DWRNSCR~ = 0)) BEGIN
+                    READ_SHORT item_off + 0x0a item_count
+                    READ_SHORT item_off + 0x0c charge_2
+                    READ_SHORT item_off + 0x0e charge_3
+                    READ_LONG item_off + 0x10 item_flags
+                    PATCH_IF item_count < 1 BEGIN
+                        SET item_count = 1
+                    END
+                    WRITE_ASCII item_off ~%new_item%~ #8
+                    WRITE_SHORT item_off + 0x0a 1
+                    WRITE_SHORT item_off + 0x0c 0
+                    WRITE_SHORT item_off + 0x0e 0
+
+                    PATCH_IF item_count > 1 BEGIN
+                        SET duplicate_count += 1
+                        SET $rbm_are_duplicate(~%duplicate_count%~ ~count~) = item_count - 1
+                        SET $rbm_are_duplicate(~%duplicate_count%~ ~flags~) = item_flags
+                        TEXT_SPRINT $rbm_are_duplicate(~%duplicate_count%~ ~container~) ~%container_name%~
+                        TEXT_SPRINT $rbm_are_duplicate(~%duplicate_count%~ ~item~) ~%new_item%~
+                    END
+                    SET replaced = 1
+                END
+            END
+        END
+    END
+    FOR (duplicate = 1; duplicate <= duplicate_count; duplicate += 1) BEGIN
+        SET copy_count = $rbm_are_duplicate(~%duplicate%~ ~count~)
+        SET item_flags = $rbm_are_duplicate(~%duplicate%~ ~flags~)
+        SPRINT container_to_add $rbm_are_duplicate(~%duplicate%~ ~container~)
+        SPRINT item_to_add $rbm_are_duplicate(~%duplicate%~ ~item~)
+        FOR (copy = 0; copy < copy_count; copy += 1) BEGIN
+            LAUNCH_PATCH_FUNCTION add_are_item
+                INT_VAR
+                    charge_1 = 1
+                    charge_2 = 0
+                    charge_3 = 0
+                    flags = item_flags
+                STR_VAR
+                    container_name = EVALUATE_BUFFER ~%container_to_add%~
+                    item_name = EVALUATE_BUFFER ~%item_to_add%~
+            END
         END
     END
 BUT_ONLY

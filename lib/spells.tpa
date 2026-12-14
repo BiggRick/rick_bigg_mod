@@ -1,16 +1,15 @@
-INCLUDE ~rick_bigg_mod/lib/duplicate_spell.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/duplicate_spell.tpa~ LAM ~rbm_include~
 
 
 ACTION_BASH_FOR ~rick_bigg_mod/lib/spells~ ~^.*\.tpa$~ BEGIN
-	ACTION_IF ~%BASH_FOR_RES%~ STRING_EQUAL_CASE ~spells_override~ BEGIN
+	ACTION_IF ~%BASH_FOR_RES%~ STRING_EQUAL_CASE ~spells_overwrite~ BEGIN
 		PRINT ~SKIP %BASH_FOR_FILESPEC%~
 	END ELSE BEGIN
-		PRINT ~EXECUTE %BASH_FOR_FILESPEC%~
-		INCLUDE ~%BASH_FOR_FILESPEC%~
+		OUTER_TEXT_SPRINT rbm_file_to_include ~%BASH_FOR_FILESPEC%~ LAM ~rbm_include~
 	END
 END
 
-INCLUDE ~rick_bigg_mod/lib/spells/spells_overwrite.tpa~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/spells/spells_overwrite.tpa~ LAM ~rbm_include~
 
 COPY_EXISTING_REGEXP ~^.*\.spl$~ ~override~
 	READ_LONG 0x1e unusable

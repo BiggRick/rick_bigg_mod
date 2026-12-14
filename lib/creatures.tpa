@@ -2,13 +2,13 @@ LOAD_TRA ~stratagems/lang/english/mage.tra~
 LOAD_TRA ~stratagems/lang/english/shared.tra~
 
 OUTER_SET SFO_batch_mode_component_number=9999999
-INCLUDE ~stratagems/sfo2e/batch_mode.tpc~
-INCLUDE ~stratagems/mage/spell_swaps.tph~
-INCLUDE ~stratagems/priest/spell_swaps.tph~
+OUTER_TEXT_SPRINT rbm_file_to_include ~stratagems/sfo2e/batch_mode.tpc~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~stratagems/mage/spell_swaps.tph~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~stratagems/priest/spell_swaps.tph~ LAM ~rbm_include~
 
 OUTER_SPRINT rbm_test_original_mod_folder "%MOD_FOLDER%"
 OUTER_SPRINT MOD_FOLDER stratagems
-INCLUDE ~stratagems/lib/always.tph~
+OUTER_TEXT_SPRINT rbm_file_to_include ~stratagems/lib/always.tph~ LAM ~rbm_include~
 
 // LAF run STR_VAR file=mage location=mage version=1 END
 LOAD_TRA ~stratagems/lang/english/priest.tra~
@@ -106,12 +106,10 @@ END
 
 
 ACTION_BASH_FOR ~rick_bigg_mod/lib/creatures/changes~ ~^.*\.tpa$~ BEGIN
-    PRINT ~EXECUTE %BASH_FOR_FILESPEC%~
-    INCLUDE ~%BASH_FOR_FILESPEC%~
+    OUTER_TEXT_SPRINT rbm_file_to_include ~%BASH_FOR_FILESPEC%~ LAM ~rbm_include~
 END
 
 ACTION_BASH_FOR ~rick_bigg_mod/lib/creatures/duplications~ ~^.*\.tpa$~ BEGIN
-    PRINT ~EXECUTE %BASH_FOR_FILESPEC%~
-    INCLUDE ~%BASH_FOR_FILESPEC%~
+    OUTER_TEXT_SPRINT rbm_file_to_include ~%BASH_FOR_FILESPEC%~ LAM ~rbm_include~
 END
 
