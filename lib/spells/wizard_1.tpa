@@ -23,11 +23,11 @@ COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI224.spl" "override"
 	SAY NAME1 "Glitterdust"
 	SAY UNIDENTIFIED_DESC 
 "Glitterdust
-Level: 2
+Level: 1
 School: Conjuration
 Range: Medium
 Duration: 5 rounds
-Casting Time: 2
+Casting Time: 1
 Area of Effect: 10' radius
 Saving Throw: Special
 
@@ -118,7 +118,7 @@ A Spook spell enables the wizard to play upon natural fears to cause the target 
 
 
 
-//BLUR - per Valerio, da livello 2 a livello 1//
+//BLUR//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI201.spl" "override"
 	SAY NAME1 "Blur"
 	SAY UNIDENTIFIED_DESC 
@@ -212,7 +212,7 @@ Upon casting this spell, the wizard creates one illusory image of himself that w
 
 
 
-//MALISON - icona e codice e scroll by Valerio//
+//MALISON//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI199.spl" "override"
 	SAY NAME1 "Malison"
 	SAY UNIDENTIFIED_DESC 
