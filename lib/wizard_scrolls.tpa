@@ -242,7 +242,9 @@ COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
                 PATCH_IF !("%item_resref%" STRING_MATCHES_REGEXP ~^(DW#RND|RND|DWRNSCR)[A-Z0-9]*$~ = 0) BEGIN
                     INNER_ACTION BEGIN
                         OUTER_SPRINT $rbm_arcane_scroll_spell_by_item(~%item_resref%~) ~%spell_to_register%~
-                        OUTER_SPRINT $rbm_arcane_scroll_item_by_spell(~%spell_to_register%~) ~%item_resref%~
+                        ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~%spell_to_register%~) BEGIN
+                            OUTER_SPRINT $rbm_arcane_scroll_item_by_spell(~%spell_to_register%~) ~%item_resref%~
+                        END
                         ACTION_IF VARIABLE_IS_SET $rbm_arcane_scroll_count(~%spell_to_register%~) BEGIN
                             OUTER_SET $rbm_arcane_scroll_count(~%spell_to_register%~) += 1
                         END ELSE BEGIN
@@ -308,7 +310,9 @@ ACTION_BASH_FOR ~weidu_external/rick_bigg_mod/backup/100~ ~^.*\.itm$~ BEGIN
                     INNER_ACTION BEGIN
                         ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_spell_by_item(~%item_resref%~) BEGIN
                             OUTER_SPRINT $rbm_arcane_scroll_spell_by_item(~%item_resref%~) ~%spell_to_register%~
-                            OUTER_SPRINT $rbm_arcane_scroll_item_by_spell(~%spell_to_register%~) ~%item_resref%~
+                            ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~%spell_to_register%~) BEGIN
+                                OUTER_SPRINT $rbm_arcane_scroll_item_by_spell(~%spell_to_register%~) ~%item_resref%~
+                            END
                             ACTION_IF VARIABLE_IS_SET $rbm_arcane_scroll_count(~%spell_to_register%~) BEGIN
                                 OUTER_SET $rbm_arcane_scroll_count(~%spell_to_register%~) += 1
                             END ELSE BEGIN
@@ -418,7 +422,9 @@ ACTION_PHP_EACH rbm_spell_status_by_resref AS spell => status BEGIN
         FAIL ~The IDS reference for %spell% is missing from spells.2da.~
     END
     ACTION_IF "%spell_base_status%" STRING_EQUAL_CASE ~REMOVED~ BEGIN
-    END ELSE ACTION_IF "%spell_base_status%" STRING_EQUAL_CASE ~SAME_LEVEL~ || "%spell_base_status%" STRING_EQUAL_CASE ~CHANGED_LEVEL~ BEGIN
+    END ELSE ACTION_IF "%spell_base_status%" STRING_EQUAL_CASE ~SAME_LEVEL~ ||
+        "%spell_base_status%" STRING_EQUAL_CASE ~CHANGED_LEVEL~ ||
+        "%spell_base_status%" STRING_EQUAL_CASE ~NEW~ BEGIN
         ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_count(~%spell%~) BEGIN
             LAF rbm_create_arcane_scroll
                 STR_VAR spell = ~%spell%~
@@ -440,16 +446,6 @@ ACTION_PHP_EACH rbm_spell_status_by_resref AS spell => status BEGIN
                 END
             END
         END
-    END ELSE ACTION_IF "%spell_base_status%" STRING_EQUAL_CASE ~NEW~ BEGIN
-        LAF rbm_create_arcane_scroll
-            STR_VAR spell = ~%spell%~
-                    status = ~%spell_base_status%~
-                    related_spell = ~%related_spell%~
-            RET created_item = created_item
-        END
-        OUTER_SPRINT $rbm_arcane_scroll_spell_by_item(~%created_item%~) ~%spell%~
-        OUTER_SPRINT $rbm_arcane_scroll_item_by_spell(~%spell%~) ~%created_item%~
-        OUTER_SET $rbm_arcane_scroll_count(~%spell%~) = 1
     END ELSE BEGIN
         FAIL ~Unknown spell status %status% for %spell% in spells.2da.~
     END
