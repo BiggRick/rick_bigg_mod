@@ -323,12 +323,12 @@ COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI508.spl" "override"
 Level: 5
 School: Necromancy
 Range: Long
-Duration: 5 rounds
+Duration: Special
 Casting Time: 5
 Area of Effect: 30' radius
 Saving Throw: None
 
-Surges of negative energy render all hostile living creatures in the spell's area fatigued, as if they haven't rested in a day. Additionally, their Strength, Dexterity and Constitution are reduced by 3 and their movement rate is decreased by 25%. Multiple castings of this spell are not cumulative.
+Surges of negative energy render all hostile living creatures in the spell's area fatigued, as if they haven't rested in a day. Additionally, their Strength, Dexterity and Constitution are reduced by 3 and their movement rate is decreased by 25%. All effects last for 5 rounds except the Fatigue, which lasts until the victim rests. Multiple castings do not stack, except they will worsen the fatigue.
 
 Undead and Golems suffer no effect from this spell."
 
