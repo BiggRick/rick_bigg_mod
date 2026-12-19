@@ -355,7 +355,9 @@ COPY ~rick_bigg_mod/2da/spells.2da~ ~weidu_external/rick_bigg_mod/workspace/spel
         TO_UPPER spell_ids_reference
         TO_UPPER spell_status
         INNER_ACTION BEGIN
-            ACTION_IF "%spell_status%" STRING_EQUAL_CASE ~CHANGEME~ BEGIN
+            ACTION_IF "%spell_status%" STRING_EQUAL_CASE ~CHANGEME~ ||
+                "%spell_status%" STRING_EQUAL_CASE ~TBD~ ||
+                "%spell_status%" STRING_MATCHES_REGEXP ~^TBD_.*$~ = 0 BEGIN
             END ELSE BEGIN
                 OUTER_SPRINT spell_base_status ~%spell_status%~
                 OUTER_SPRINT spell_related_spell ~%spell_status%~

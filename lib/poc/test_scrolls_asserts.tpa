@@ -7,6 +7,12 @@ END
 ACTION_IF !VARIABLE_IS_SET $rbm_spell_status_by_resref(~SPWI799~) BEGIN
     FAIL ~The SPWI799 test spell was not read from spells.2da.~
 END
+ACTION_IF VARIABLE_IS_SET $rbm_spell_status_by_resref(~SPWI706~) BEGIN
+    FAIL ~TBD spell SPWI706 should be ignored.~
+END
+ACTION_IF VARIABLE_IS_SET $rbm_spell_status_by_resref(~SPWI717~) BEGIN
+    FAIL ~TBD spell SPWI717 with a spell reference should be ignored.~
+END
 ACTION_IF $rbm_spell_status_by_resref(~SPWI419~) STRING_EQUAL_CASE ~SAME_LEVEL~ BEGIN
 END ELSE BEGIN
     FAIL ~SPWI419 should be marked SAME_LEVEL in spells.2da.~

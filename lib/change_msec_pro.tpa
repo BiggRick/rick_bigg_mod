@@ -51,6 +51,236 @@ ACTION_IF !gender_has_dragon BEGIN
 END
 
 
+ACTION_CLEAR_ARRAY rbm_splprot_game_stat
+ACTION_CLEAR_ARRAY rbm_splprot_game_value
+ACTION_CLEAR_ARRAY rbm_splprot_game_relation
+ACTION_CLEAR_ARRAY rbm_splprot_id_map
+
+COPY_EXISTING ~splprot.2da~ ~override~
+  READ_2DA_ENTRIES_NOW splprot_game_rows 4
+  SET splprot_game_max_id = 0
+  SET splprot_has_fatigued = 0
+
+  FOR (row = 0; row < splprot_game_rows; row += 1) BEGIN
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 0 row_name
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 1 stat
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 2 value
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 3 relation
+
+    PATCH_IF ("%row_name%" STRING_COMPARE_REGEXP ~^[0-9]+.*$~ = 0)
+          && (IS_AN_INT ~%stat%~ || "%stat%" STRING_EQUAL_CASE ~0x103~ || "%stat%" STRING_EQUAL_CASE ~0x104~)
+          && IS_AN_INT ~%value%~
+          && IS_AN_INT ~%relation%~ BEGIN
+      INNER_PATCH_SAVE id_text ~%row_name%~ BEGIN
+        REPLACE_TEXTUALLY ~_.*$~ ~~
+      END
+      SET id = id_text + 0
+      SET stat += 0
+      SET value += 0
+      SET relation += 0
+
+      PATCH_IF id > splprot_game_max_id BEGIN
+        SET splprot_game_max_id = id
+      END
+      PATCH_IF stat = 30 && value = 6 && relation = 4 BEGIN
+        SET splprot_has_fatigued = 1
+      END
+    END
+  END
+
+  SET splprot_fatigued_game_id = splprot_game_max_id + 1
+  INNER_ACTION BEGIN
+    ACTION_IF !splprot_has_fatigued BEGIN
+      APPEND ~splprot.2da~ ~%splprot_fatigued_game_id%_Fatigued 30 6 4~
+    END
+  END
+BUT_ONLY
+
+COPY_EXISTING ~splprot.2da~ ~override~
+  READ_2DA_ENTRIES_NOW splprot_game_rows 4
+  SET splprot_game_max_id = 0
+
+  FOR (row = 0; row < splprot_game_rows; row += 1) BEGIN
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 0 row_name
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 1 stat
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 2 value
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 3 relation
+
+    PATCH_IF ("%row_name%" STRING_COMPARE_REGEXP ~^[0-9]+.*$~ = 0)
+          && (IS_AN_INT ~%stat%~ || "%stat%" STRING_EQUAL_CASE ~0x103~ || "%stat%" STRING_EQUAL_CASE ~0x104~)
+          && IS_AN_INT ~%value%~
+          && IS_AN_INT ~%relation%~ BEGIN
+      INNER_PATCH_SAVE id_text ~%row_name%~ BEGIN
+        REPLACE_TEXTUALLY ~_.*$~ ~~
+      END
+      SET id = id_text + 0
+      SET stat += 0
+      SET value += 0
+      SET relation += 0
+
+      INNER_ACTION BEGIN
+        OUTER_SET $rbm_splprot_game_stat(~%id%~) = stat
+        OUTER_SET $rbm_splprot_game_value(~%id%~) = value
+        OUTER_SET $rbm_splprot_game_relation(~%id%~) = relation
+      END
+    END
+  END
+BUT_ONLY
+
+COPY ~rick_bigg_mod/2da/splprot.2da~ ~weidu_external/rick_bigg_mod/workspace/splprot_mod.2da~
+  READ_2DA_ENTRIES_NOW splprot_mod_rows 4
+
+  FOR (row = 0; row < splprot_mod_rows; row += 1) BEGIN
+    READ_2DA_ENTRY_FORMER splprot_mod_rows row 0 row_name
+    READ_2DA_ENTRY_FORMER splprot_mod_rows row 1 stat
+    READ_2DA_ENTRY_FORMER splprot_mod_rows row 2 value
+    READ_2DA_ENTRY_FORMER splprot_mod_rows row 3 relation
+    PATCH_IF ("%row_name%" STRING_COMPARE_REGEXP ~^[0-9]+.*$~ = 0)
+          && (IS_AN_INT ~%stat%~ || "%stat%" STRING_EQUAL_CASE ~0x103~ || "%stat%" STRING_EQUAL_CASE ~0x104~)
+          && IS_AN_INT ~%value%~
+          && IS_AN_INT ~%relation%~ BEGIN
+      INNER_PATCH_SAVE id_text ~%row_name%~ BEGIN
+        REPLACE_TEXTUALLY ~_.*$~ ~~
+      END
+      SET id = id_text + 0
+      SET stat += 0
+      SET value += 0
+      SET relation += 0
+
+      PATCH_IF stat != 0x103 && stat != 0x104 BEGIN
+        FOR (candidate = 0; candidate < 65535; candidate += 1) BEGIN
+          PATCH_IF VARIABLE_IS_SET $rbm_splprot_game_stat(~%candidate%~) BEGIN
+            PATCH_IF $rbm_splprot_game_stat(~%candidate%~) = stat
+                  && $rbm_splprot_game_value(~%candidate%~) = value
+                  && $rbm_splprot_game_relation(~%candidate%~) = relation BEGIN
+              INNER_ACTION BEGIN
+                OUTER_SET $rbm_splprot_id_map(~%id%~) = candidate
+              END
+              SET candidate = 65535
+            END
+          END
+        END
+      END
+    END
+  END
+BUT_ONLY
+
+COPY_EXISTING ~splprot.2da~ ~override~
+  READ_2DA_ENTRIES_NOW splprot_game_rows 4
+  FOR (row = 0; row < splprot_game_rows; row += 1) BEGIN
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 0 row_name
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 1 stat
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 2 value
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 3 relation
+    PATCH_IF "%stat%" STRING_EQUAL_CASE ~0x103~
+          || "%stat%" STRING_EQUAL_CASE ~0x104~ BEGIN
+      SET stat += 0
+      SET value += 0
+      SET relation += 0
+
+      SET mapped_value = value
+      SET mapped_relation = relation
+      PATCH_IF VARIABLE_IS_SET $rbm_splprot_id_map(~%value%~) BEGIN
+        SET mapped_value = $rbm_splprot_id_map(~%value%~)
+      END
+      PATCH_IF VARIABLE_IS_SET $rbm_splprot_id_map(~%relation%~) BEGIN
+        SET mapped_relation = $rbm_splprot_id_map(~%relation%~)
+      END
+      PATCH_IF mapped_value != value BEGIN
+        SET_2DA_ENTRY row 2 4 ~%mapped_value%~
+      END
+      PATCH_IF mapped_relation != relation BEGIN
+        SET_2DA_ENTRY row 3 4 ~%mapped_relation%~
+      END
+    END
+  END
+  SET_2DA_ENTRIES_NOW splprot_game_rows 4
+BUT_ONLY
+
+ACTION_CLEAR_ARRAY rbm_splprot_game_stat
+ACTION_CLEAR_ARRAY rbm_splprot_game_value
+ACTION_CLEAR_ARRAY rbm_splprot_game_relation
+
+COPY_EXISTING ~splprot.2da~ ~override~
+  READ_2DA_ENTRIES_NOW splprot_game_rows 4
+  SET splprot_game_max_id = 0
+
+  FOR (row = 0; row < splprot_game_rows; row += 1) BEGIN
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 0 row_name
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 1 stat
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 2 value
+    READ_2DA_ENTRY_FORMER splprot_game_rows row 3 relation
+
+    PATCH_IF ("%row_name%" STRING_COMPARE_REGEXP ~^[0-9]+.*$~ = 0)
+          && (IS_AN_INT ~%stat%~ || "%stat%" STRING_EQUAL_CASE ~0x103~ || "%stat%" STRING_EQUAL_CASE ~0x104~)
+          && IS_AN_INT ~%value%~
+          && IS_AN_INT ~%relation%~ BEGIN
+      INNER_PATCH_SAVE id_text ~%row_name%~ BEGIN
+        REPLACE_TEXTUALLY ~_.*$~ ~~
+      END
+      SET id = id_text + 0
+      SET stat += 0
+      SET value += 0
+      SET relation += 0
+
+      INNER_ACTION BEGIN
+        OUTER_SET $rbm_splprot_game_stat(~%id%~) = stat
+        OUTER_SET $rbm_splprot_game_value(~%id%~) = value
+        OUTER_SET $rbm_splprot_game_relation(~%id%~) = relation
+      END
+    END
+  END
+BUT_ONLY
+
+COPY ~rick_bigg_mod/2da/splprot.2da~ ~weidu_external/rick_bigg_mod/workspace/splprot_mod.2da~
+  READ_2DA_ENTRIES_NOW splprot_mod_rows 4
+
+  FOR (row = 0; row < splprot_mod_rows; row += 1) BEGIN
+    READ_2DA_ENTRY_FORMER splprot_mod_rows row 0 row_name
+    READ_2DA_ENTRY_FORMER splprot_mod_rows row 1 stat
+    READ_2DA_ENTRY_FORMER splprot_mod_rows row 2 value
+    READ_2DA_ENTRY_FORMER splprot_mod_rows row 3 relation
+
+    PATCH_IF ("%row_name%" STRING_COMPARE_REGEXP ~^[0-9]+.*$~ = 0)
+          && (IS_AN_INT ~%stat%~ || "%stat%" STRING_EQUAL_CASE ~0x103~ || "%stat%" STRING_EQUAL_CASE ~0x104~)
+          && IS_AN_INT ~%value%~
+          && IS_AN_INT ~%relation%~ BEGIN
+      INNER_PATCH_SAVE id_text ~%row_name%~ BEGIN
+        REPLACE_TEXTUALLY ~_.*$~ ~~
+      END
+      SET id = id_text + 0
+      SET stat += 0
+      SET value += 0
+      SET relation += 0
+
+      PATCH_IF stat = 0x103 || stat = 0x104 BEGIN
+        SET mapped_value = value
+        SET mapped_relation = relation
+        PATCH_IF VARIABLE_IS_SET $rbm_splprot_id_map(~%value%~) BEGIN
+          SET mapped_value = $rbm_splprot_id_map(~%value%~)
+        END
+        PATCH_IF VARIABLE_IS_SET $rbm_splprot_id_map(~%relation%~) BEGIN
+          SET mapped_relation = $rbm_splprot_id_map(~%relation%~)
+        END
+
+        FOR (candidate = 0; candidate < 65535; candidate += 1) BEGIN
+          PATCH_IF VARIABLE_IS_SET $rbm_splprot_game_stat(~%candidate%~) BEGIN
+            PATCH_IF $rbm_splprot_game_stat(~%candidate%~) = stat
+                  && $rbm_splprot_game_value(~%candidate%~) = mapped_value
+                  && $rbm_splprot_game_relation(~%candidate%~) = mapped_relation BEGIN
+              INNER_ACTION BEGIN
+                OUTER_SET $rbm_splprot_id_map(~%id%~) = candidate
+              END
+              SET candidate = 65535
+            END
+          END
+        END
+      END
+    END
+  END
+BUT_ONLY
+
+
 DEFINE_PATCH_FUNCTION old_to_new_projectl
   INT_VAR value = 0
   RET decoded
@@ -58,10 +288,6 @@ BEGIN
   PATCH_IF VARIABLE_IS_SET $projectl_ids_old_decode( ~%value%~ ) BEGIN
     TEXT_SPRINT to_decode $projectl_ids_old_decode( ~%value%~ )
     SET decoded = $projectl_ids_new_decode( ~%to_decode%~ )
-
-    PATCH_IF ~%SOURCE_FILE%~ STRING_EQUAL_CASE ~SPWI111.spl~ BEGIN
-      PATCH_PRINT ~%SOURCE_FILE% %value% %to_decode% %decoded%~
-    END
   END ELSE BEGIN
     decoded = value
   END
@@ -173,6 +399,16 @@ COPY ~rick_bigg_mod/2da/gender.ids~ ~override~
 BUT_ONLY
 
 
+DEFINE_PATCH_FUNCTION old_to_new_splprot
+  INT_VAR value = 0
+  RET decoded
+BEGIN
+  SET decoded = value
+  PATCH_IF VARIABLE_IS_SET $rbm_splprot_id_map(~%value%~) BEGIN
+    SET decoded = $rbm_splprot_id_map(~%value%~)
+  END
+END
+
 
 
 
@@ -189,6 +425,14 @@ BEGIN
     END
     READ_LONG  parameter1_offset parameter1
     READ_LONG  parameter2_offset parameter2
+
+    PATCH_IF opcode == 0x13e || opcode == 0x144 || opcode == 0x146 BEGIN
+      LAUNCH_PATCH_FUNCTION old_to_new_splprot
+        INT_VAR value = parameter2
+        RET decoded = decoded
+      END
+      WRITE_LONG parameter2_offset decoded
+    END
 
     PATCH_IF (opcode == 0x47 && parameter2 == 1)
           || ((opcode == 0x37 || opcode == 0x64 || opcode == 0x6d

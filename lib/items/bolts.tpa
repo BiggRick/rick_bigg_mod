@@ -1,0 +1,60 @@
+
+
+
+//BOLT OF LIGHTNING//
+COPY "weidu_external/rick_bigg_mod/workspace/items/BOLT03.itm" "override"
+	SAY NAME1 "Bolt"
+	SAY UNIDENTIFIED_DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size.
+
+STATISTICS:
+
+Damage: 1d8 (missile)
+Launcher: Crossbow
+
+Weight: 0"
+
+
+	SAY NAME2 "Bolt of Lightning"
+	SAY DESC "This bolt seems to crackle with energy as it is held in the hand. When shot from the crossbow, it seems to leap towards its target, leaving behind an Electricity sulfuric smell. As it hits, there is a crackle as the energy stored is released into the target's wound.
+
+STATISTICS:
+
+Damage: 1d8, +4d4 Electricity damage (Save vs. Breath for half)
+Damage type: Missile
+Launcher: Crossbow
+
+Weight: 0" 
+
+
+
+
+
+
+
+
+//PARALYTIC BOLT//
+COPY "weidu_external/rick_bigg_mod/workspace/items/BOLT05.itm" "override"
+	SAY NAME1 "Bolt"
+	SAY UNIDENTIFIED_DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size.
+
+STATISTICS:
+
+Damage: 1d8 (missile)
+Launcher: Crossbow
+
+Weight: 0"
+
+
+	SAY NAME2 "Paralytic Bolt"
+	SAY DESC "Any target hit by this bolt must make a Saving Throw or be paralyzed for 5 rounds.
+
+STATISTICS:
+
+Combat abilities:
+– Hit target must save vs. Paralyzation or be stunned for 5 rounds
+
+Damage: 1d8 (missile)
+Launcher: Crossbow
+
+Weight: 0"
+

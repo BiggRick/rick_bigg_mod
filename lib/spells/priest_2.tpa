@@ -1,0 +1,39 @@
+
+//REMOVE FEAR - C //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 1
+		druid = 0
+		good = 1
+		neutral = 1
+		evil = 1
+	STR_VAR
+		source_file = SPWI210
+		destination_file = SPPR224
+END
+
+
+
+
+
+//SPIKE GROWTH - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR225.spl" "override"
+	SAY NAME1 "Spike Growth"
+	SAY UNIDENTIFIED_DESC 
+"Spike Growth
+Level: 2
+School: Transmutation
+Range: Long
+Duration: 1 turn
+Casting Time: 6
+Area of Effect: 15-ft. radius
+Saving Throw: None
+
+This spell transforms the surrounding terrain into spiky plants. Any creature entering the area takes 1d4 points of piercing damage and 1d4 points of slashing damage every round until the spell expires.
+"
+
+
+
+
+
+

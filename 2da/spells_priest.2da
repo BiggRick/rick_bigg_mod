@@ -9,6 +9,7 @@ SPPR104	    CLERIC_DETECT_ALIGNMENT_RBM                  SAME_LEVEL
 SPPR105	    CLERIC_ENTANGLE                              SAME_LEVEL
 SPPR106	    CLERIC_MAGIC_STONE                           SAME_LEVEL
 SPPR107	    CLERIC_PROTECT_FROM_EVIL                     SAME_LEVEL
+SPPR108	    CLERIC_REMOVE_FEAR                           REMOVED
 SPPR109	    CLERIC_SANCTUARY                             SAME_LEVEL
 SPPR110	    CLERIC_SHILLELAGH                            SAME_LEVEL
 SPPR111	    CLERIC_ARMOR_OF_FAITH                        SAME_LEVEL
@@ -24,7 +25,6 @@ SPPR120	    CLERIC_CURSE                                 SAME_LEVEL
 SPPR150	    CLERIC_SPIRIT_WARD                           REMOVED
 SPPR199     CLERIC_CHARM_ANIMAL                          NEW
 
-SPPR108	    CLERIC_REMOVE_FEAR                           CHANGED_LEVEL
 SPPR201	    CLERIC_AID                                   SAME_LEVEL
 SPPR202	    CLERIC_BARKSKIN                              SAME_LEVEL
 SPPR203	    CLERIC_CHANT                                 SAME_LEVEL
@@ -49,8 +49,9 @@ SPPR220	    CLERIC_ANIMAL_SUMMONING_LEVEL_2              SAME_LEVEL
 SPPR221	    CLERIC_ALICORN_LANCE                         REMOVED
 SPPR222	    CLERIC_BEAST_CLAW                            REMOVED
 SPPR223     CLERIC_DETECT_INVISIBLE                      NEW
+SPPR224     CLERIC_REMOVE_FEAR_RBM                       NEW
+SPPR225	    CLERIC_SPIKE_GROWTH_RBM                      NEW
 SPPR250	    CLERIC_WRITHING_FOG                          REMOVED
-SPPR325	    CLERIC_SPIKE_GROWTH                          CHANGED_LEVEL
 
 SPPR301	    CLERIC_ANIMATE_DEAD                          SAME_LEVEL
 SPPR302	    CLERIC_CALL_LIGHTNING                        SAME_LEVEL
@@ -74,6 +75,7 @@ SPPR321	    CLERIC_CAUSE_SERIOUS_WOUNDS_RBM              SAME_LEVEL
 SPPR322	    CLERIC_STORM_SHIELD                          SAME_LEVEL
 SPPR323	    CLERIC_REGENERATE_SERIOUS_WOUNDS             SAME_LEVEL
 SPPR324	    CLERIC_MAGIC_FANG                            SAME_LEVEL
+SPPR325	    CLERIC_SPIKE_GROWTH                          REMOVED
 SPPR326	    CLERIC_ICELANCE                              SAME_LEVEL
 SPPR327	    CLERIC_PRAYER                                REMOVED
 SPPR328	    CLERIC_CAUSE_DISEASE                         REMOVED

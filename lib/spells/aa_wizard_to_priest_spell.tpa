@@ -1,0 +1,20 @@
+DEFINE_ACTION_FUNCTION wizard_to_priest_spell
+	INT_VAR
+		cleric = 0
+		druid = 0
+		good = 0
+		neutral = 0
+		evil = 0
+	STR_VAR
+		source_file = ~~
+		destination_file = ~~
+BEGIN
+	COPY_EXISTING ~%source_file%.spl~ ~override/%destination_file%.spl~
+		WRITE_SHORT 0x1c 2
+
+		WRITE_LONG 0x1e (( NOT cleric   ) ? BIT30 : 0) BOR
+                        (( NOT druid    ) ? BIT31 : 0) BOR
+						(( NOT good     ) ? BIT2  : 0) BOR
+						(( NOT neutral  ) ? BIT3  : 0) BOR
+						(( NOT evil     ) ? BIT1  : 0)
+END
