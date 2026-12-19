@@ -45,6 +45,9 @@ COPY_EXISTING
 "smith.cre" "override"
 "ashen.cre" "override"
 
+//Temple//
+"ARDROU.CRE" "override"
+
 //Nord Nashkell//
 "PORTAL.CRE" "override"
 "lena.cre" "override"
@@ -90,6 +93,9 @@ COPY_EXISTING
 "jebado.CRE" "override"
 "sonner.CRE" "override"
 "telmen.CRE" "override"
+
+//Farmland//
+"wenric.cre" "override"
 
 //Noble//
 "nobl6.cre" "override"
