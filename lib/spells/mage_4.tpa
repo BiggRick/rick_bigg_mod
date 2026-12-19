@@ -361,7 +361,7 @@ Casting Time: 4
 Area of Effect: Target, and enemies within 5'
 Saving Throw: Death negates
 
-This spell causes a major disease and weakness in a creature. The victim is fatigued for 8 hours and suffers one damage per second for one turn unless they save vs. Poison at -4. The effects of this spell will persist until the creature receives a Cure Disease spell, or the spell duration expires. This spell ignores magic resistance.
+This spell causes a major disease and weakness in a creature. The victim is fatigued until the next rest and suffers one damage per second for one turn unless they save vs. Poison at -4. The effects of this spell will persist until the creature receives a Cure Disease spell, or the spell duration expires. This spell ignores magic resistance.
 
 Undead and Golems suffer no effect from this spell.
 "

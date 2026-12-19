@@ -19,6 +19,7 @@ OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/areas.tpa~ LAM ~rbm_inc
 
 
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/wizard_scrolls.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/priest_scrolls.tpa~ LAM ~rbm_include~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/replace_items.tpa~ LAM ~rbm_include~
 
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/bhaalspawn.tpa~ LAM ~rbm_include~

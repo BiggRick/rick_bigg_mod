@@ -314,12 +314,12 @@ COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI221.spl" "override"
 Level: 2
 School: Necromancy
 Range: Long
-Duration: 1 turn
+Duration: Special
 Casting Time: 2
 Area of Effect: 1 creature
 Saving Throw: Spell negates
 
-By means of a Ray of Enfeeblement, a wizard weakens an opponent, reducing its strength and thereby the attacks that rely upon it. The victim suffers a -6 penalty to strength, dexterity and constitution, it's fatigued and has its movement speed reduced by 50% unless they make a successful saving throw vs. spell at a -2 penalty. Multiple castings do not stack.
+By means of a Ray of Enfeeblement, a wizard weakens an opponent, reducing its strength and thereby the attacks that rely upon it. The victim suffers a -6 penalty to strength, dexterity and constitution, it's fatigued and has its movement speed reduced by 50% unless they make a successful saving throw vs. spell at a -2 penalty. All effects last one turn except Fatigue, which lasts until the victim rests. Multiple castings do not stack, except they will worsen the fatigue.
 
 Undead and Golems suffer no effect from this spell.
 "

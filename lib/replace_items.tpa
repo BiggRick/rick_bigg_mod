@@ -481,16 +481,32 @@ COPY_EXISTING_REGEXP ~^.*\.cre$~ ~override~
                     TEXT_SPRINT $rbm_cre_duplicate(~%duplicate_count%~ ~item~) ~%new_item%~
                     SPRINT cre_flags ~~
                     PATCH_IF item_flags BAND BIT0 BEGIN
-                        SPRINT cre_flags ~%cre_flags% IDENTIFIED~
+                        PATCH_IF "%cre_flags%" STRING_EQUAL_CASE "" BEGIN
+                            SPRINT cre_flags ~IDENTIFIED~
+                        END ELSE BEGIN
+                            SPRINT cre_flags ~%cre_flags%&IDENTIFIED~
+                        END
                     END
                     PATCH_IF item_flags BAND BIT1 BEGIN
-                        SPRINT cre_flags ~%cre_flags% UNSTEALABLE~
+                        PATCH_IF "%cre_flags%" STRING_EQUAL_CASE "" BEGIN
+                            SPRINT cre_flags ~UNSTEALABLE~
+                        END ELSE BEGIN
+                            SPRINT cre_flags ~%cre_flags%&UNSTEALABLE~
+                        END
                     END
                     PATCH_IF item_flags BAND BIT2 BEGIN
-                        SPRINT cre_flags ~%cre_flags% STOLEN~
+                        PATCH_IF "%cre_flags%" STRING_EQUAL_CASE "" BEGIN
+                            SPRINT cre_flags ~STOLEN~
+                        END ELSE BEGIN
+                            SPRINT cre_flags ~%cre_flags%&STOLEN~
+                        END
                     END
                     PATCH_IF item_flags BAND BIT3 BEGIN
-                        SPRINT cre_flags ~%cre_flags% UNDROPPABLE~
+                        PATCH_IF "%cre_flags%" STRING_EQUAL_CASE "" BEGIN
+                            SPRINT cre_flags ~UNDROPPABLE~
+                        END ELSE BEGIN
+                            SPRINT cre_flags ~%cre_flags%&UNDROPPABLE~
+                        END
                     END
                     PATCH_IF "%cre_flags%" STRING_EQUAL_CASE "" BEGIN
                         SPRINT cre_flags ~NONE~

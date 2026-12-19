@@ -7,6 +7,12 @@ END
 ACTION_IF !VARIABLE_IS_SET $rbm_spell_status_by_resref(~SPWI799~) BEGIN
     FAIL ~The SPWI799 test spell was not read from spells.2da.~
 END
+ACTION_IF VARIABLE_IS_SET $rbm_spell_status_by_resref(~SPWI706~) BEGIN
+    FAIL ~TBD spell SPWI706 should be ignored.~
+END
+ACTION_IF VARIABLE_IS_SET $rbm_spell_status_by_resref(~SPWI717~) BEGIN
+    FAIL ~TBD spell SPWI717 with a spell reference should be ignored.~
+END
 ACTION_IF $rbm_spell_status_by_resref(~SPWI419~) STRING_EQUAL_CASE ~SAME_LEVEL~ BEGIN
 END ELSE BEGIN
     FAIL ~SPWI419 should be marked SAME_LEVEL in spells.2da.~
@@ -18,6 +24,17 @@ END
 ACTION_IF $rbm_spell_status_by_resref(~SPWI799~) STRING_EQUAL_CASE ~NEW~ BEGIN
 END ELSE BEGIN
     FAIL ~SPWI799 should be marked NEW in spells.2da.~
+END
+ACTION_IF $rbm_spell_status_by_resref(~SPWI123~) STRING_EQUAL_CASE ~NEW~ BEGIN
+END ELSE BEGIN
+    FAIL ~SPWI123 should be marked NEW in spells.2da.~
+END
+ACTION_IF !VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~SPWI123~) BEGIN
+    FAIL ~No arcane scroll for SPWI123 was found.~
+END
+OUTER_SPRINT rbm_glitterdust_scroll $rbm_arcane_scroll_item_by_spell(~SPWI123~)
+ACTION_IF !("%rbm_glitterdust_scroll%" STRING_EQUAL_CASE ~SCRL6D~) BEGIN
+    FAIL ~SPWI123 should reuse SCRL6D.ITM, but resolved to %rbm_glitterdust_scroll%.~
 END
 ACTION_IF $rbm_spell_status_by_resref(~SPWI106~) STRING_EQUAL_CASE ~REMOVED~ BEGIN
 END ELSE BEGIN

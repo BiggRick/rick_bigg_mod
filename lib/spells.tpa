@@ -1,15 +1,6 @@
-OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/duplicate_spell.tpa~ LAM ~rbm_include~
-
-
 ACTION_BASH_FOR ~rick_bigg_mod/lib/spells~ ~^.*\.tpa$~ BEGIN
-	ACTION_IF ~%BASH_FOR_RES%~ STRING_EQUAL_CASE ~spells_overwrite~ BEGIN
-		PRINT ~SKIP %BASH_FOR_FILESPEC%~
-	END ELSE BEGIN
-		OUTER_TEXT_SPRINT rbm_file_to_include ~%BASH_FOR_FILESPEC%~ LAM ~rbm_include~
-	END
+	OUTER_TEXT_SPRINT rbm_file_to_include ~%BASH_FOR_FILESPEC%~ LAM ~rbm_include~
 END
-
-OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/spells/spells_overwrite.tpa~ LAM ~rbm_include~
 
 COPY_EXISTING_REGEXP ~^.*\.spl$~ ~override~
 	READ_LONG 0x1e unusable
@@ -44,5 +35,13 @@ COPY_EXISTING_REGEXP ~^.*\.spl$~ ~override~
 			SAY_EVALUATED UNIDENTIFIED_DESC ~%desc%~
 		END
 	END
+
+	READ_ASCII 0x3a spell_icon
+
+	GET_OFFSET_ARRAY ab_array SPL_V10_HEADERS
+	PHP_EACH ab_array AS int => ab_off BEGIN
+        WRITE_ASCIIE ab_off + 0x4 ~%spell_icon%~
+    END
+
 
 BUT_ONLY

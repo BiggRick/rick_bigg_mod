@@ -1,0 +1,17 @@
+COPY ~rick_bigg_mod/2da/spells_priest.2da~ ~weidu_external/rick_bigg_mod/workspace/spells_priest.2da~
+    READ_2DA_ENTRIES_NOW rbm_spell_rows 3
+    FOR (row = 1; row < rbm_spell_rows; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_spell_rows row 0 spell_resref
+        READ_2DA_ENTRY_FORMER rbm_spell_rows row 1 spell_ids_reference
+        READ_2DA_ENTRY_FORMER rbm_spell_rows row 2 spell_status
+        TO_UPPER spell_resref
+        TO_UPPER spell_ids_reference
+        TO_UPPER spell_status
+        INNER_ACTION BEGIN
+            ACTION_IF "%spell_status%" STRING_EQUAL_CASE ~REMOVED~ BEGIN
+                    COPY_EXISTING ~%spell_resref%.SPL~ ~override~
+                        WRITE_LONG 0x1e BIT30 BOR BIT31
+            END
+        END
+    END
+BUT_ONLY

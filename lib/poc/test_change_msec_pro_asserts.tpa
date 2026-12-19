@@ -51,3 +51,52 @@ LAF rbm_assert_spell_gender
             expected_gender = 55
     STR_VAR spell = ~SPWI609D.SPL~
 END
+
+COPY_EXISTING ~splprot.2da~ ~weidu_external/rick_bigg_mod/workspace/splprot_assert.2da~
+    READ_2DA_ENTRIES_NOW rbm_splprot_rows 4
+    SET rbm_fatigued_row_found = 0
+    SET rbm_composite_row_found = 0
+
+    FOR (row = 0; row < rbm_splprot_rows; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_splprot_rows row 0 row_name
+        READ_2DA_ENTRY_FORMER rbm_splprot_rows row 1 row_stat
+        READ_2DA_ENTRY_FORMER rbm_splprot_rows row 2 row_value
+        READ_2DA_ENTRY_FORMER rbm_splprot_rows row 3 row_relation
+
+        PATCH_IF "%row_name%" STRING_EQUAL_CASE ~171_Fatigued~ BEGIN
+            PATCH_IF row_stat != 30 || row_value != 6 || row_relation != 4 BEGIN
+                PATCH_FAIL ~171_Fatigued has incorrect SPLPROT columns.~
+            END
+            SET rbm_fatigued_row_found = 1
+        END
+        PATCH_IF "%row_name%" STRING_EQUAL_CASE ~170_TestComposite~ BEGIN
+            PATCH_IF row_stat != 0x103 || row_value != 76 || row_relation != 171 BEGIN
+                PATCH_FAIL ~The test composite SPLPROT row has %row_stat% %row_value% %row_relation%, expected 0x103 76 171.~
+            END
+            SET rbm_composite_row_found = 1
+        END
+    END
+
+    PATCH_IF !rbm_fatigued_row_found BEGIN
+        PATCH_FAIL ~SPLPROT is missing the translated Fatigued row.~
+    END
+    PATCH_IF !rbm_composite_row_found BEGIN
+        PATCH_FAIL ~SPLPROT is missing the translated test composite row.~
+    END
+
+    LAUNCH_PATCH_FUNCTION old_to_new_splprot
+        INT_VAR value = 168
+        RET decoded = decoded
+    END
+    PATCH_IF decoded != 171 BEGIN
+        PATCH_FAIL ~SPLPROT ID 168 mapped to %decoded% instead of 171.~
+    END
+
+    LAUNCH_PATCH_FUNCTION old_to_new_splprot
+        INT_VAR value = 110
+        RET decoded = decoded
+    END
+    PATCH_IF decoded != 76 BEGIN
+        PATCH_FAIL ~SPLPROT ID 110 mapped to %decoded% instead of 76.~
+    END
+BUT_ONLY

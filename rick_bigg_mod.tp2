@@ -102,6 +102,11 @@ BEGIN ~Test gender conversion~
 DESIGNATED 302
 
 APPEND ~gender.ids~ ~55 ILLUSIONARY_SUMMON_OR_IMAGE~
+COPY_EXISTING ~splprot.2da~ ~override~
+  REPLACE_TEXTUALLY ~^168[^%WNL%]*~ ~168 30 99 4~
+BUT_ONLY
+APPEND ~splprot.2da~ ~169_TestGap 30 99 4~
+APPEND ~splprot.2da~ ~170_TestComposite 0x103 110 168~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/change_msec_pro.tpa~ LAM ~rbm_include~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/poc/test_change_msec_pro_asserts.tpa~ LAM ~rbm_include~
 
