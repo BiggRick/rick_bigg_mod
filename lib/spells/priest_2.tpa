@@ -1,5 +1,80 @@
 
-//REMOVE FEAR - C //
+//FIND TRAPS - C+D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 1
+		druid = 1
+		good = 1
+		neutral = 1
+		evil = 1
+		casting_speed = 5
+	STR_VAR
+		source_file = SPWI296
+		destination_file = SPPR205
+END
+
+
+
+
+
+//SLOW POISON - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR212.spl" "override"
+	SAY NAME1 "Slow Poison"
+	SAY UNIDENTIFIED_DESC 
+"Slow Poison
+Level: 2
+School: Necromancy
+Range: Touch
+Duration: Instant
+Casting Time: 2
+Area of Effect: 1 creature
+Saving Throw: None
+
+When this spell is cast upon a poisoned individual, it greatly slows the effects of venom, actually neutralizing all but the most deadly poisons.
+"
+
+
+
+
+
+//DETECT INVISIBILITY - C+D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 1
+		druid = 1
+		good = 1
+		neutral = 1
+		evil = 1
+		casting_speed = 2
+	STR_VAR
+		source_file = SPWI203
+		destination_file = SPPR223
+END
+
+
+
+
+
+//RESIST ELEMENTS - C+D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 1
+		druid = 1
+		good = 1
+		neutral = 1
+		evil = 1
+		casting_speed = 5
+	STR_VAR
+		source_file = SPWI204
+		destination_file = SPPR210
+END
+
+
+
+
+
+
+//RESIST FEAR - C //
 LAF wizard_to_priest_spell
 	INT_VAR
 		cleric = 1
@@ -7,11 +82,214 @@ LAF wizard_to_priest_spell
 		good = 1
 		neutral = 1
 		evil = 1
+		casting_speed = 5
 	STR_VAR
 		source_file = SPWI210
 		destination_file = SPPR224
 END
 
+
+
+
+
+//AID - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR201.spl" "override"
+	SAY NAME1 "Aid"
+	SAY UNIDENTIFIED_DESC 
+"Aid
+Level: 2
+School: Necromancy
+Range: Touch
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: None
+
+The recipient of this spell gains a +1 bonus to attack rolls, damage rolls, armor class, and saving throws, plus 10 additional hit points. The Aid spell allows the recipient to temporarily have more hit points than his full normal total. The bonus hit points are lost first when the recipient takes damage. Multiple castings of this spell are not cumulative.
+"
+
+
+
+
+
+//CAUSE MODERATE WOUNDS - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR219.spl" "override"
+	SAY NAME1 "Cause Moderate Wounds"
+	SAY UNIDENTIFIED_DESC 
+"Cause Moderate Wounds
+Level: 2
+School: Necromancy
+Range: Personal
+Duration: Special
+Casting Time: 2
+Area of Effect: 1 creature
+Saving Throw: None
+
+This spell is the reverse of Cure Moderate Wounds. Instead of healing the creature touched, it causes damage. On a successful touch from the priest, the spell inflicts 2d8 + 3/level points of damage upon the target (up to a maximum of 2d8+30). The spell expires once the priest makes a successful melee attack or after 1 turn has passed. The priest gains a +4 bonus to hit the target. Magic resistance does not affect this spell.
+"
+
+
+
+
+
+
+//HOLD PERSON - C //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 1
+		druid = 0
+		good = 1
+		neutral = 1
+		evil = 1
+		casting_speed = 2
+	STR_VAR
+		source_file = SPWI306
+		destination_file = SPPR208
+END
+
+
+
+
+
+//SPIRITUAL HAMMER - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR213.spl" "override"
+	SAY NAME1 "Spiritual Hammer"
+	SAY UNIDENTIFIED_DESC 
+"Spiritual Hammer
+Level: 2
+School: Invocation
+Range: Personal
+Duration: 1 turns
+Casting Time: 2
+Area of Effect: Self
+Saving Throw: None
+
+By calling upon his deity, the caster of a Spiritual Hammer spell brings into existence a field of force shaped vaguely like a hammer. The caster wields the spiritual hammer as if proficient with the weapon, striking twice per round, at his normal THAC0, but strikes are considered melee touch attacks (+4 attack roll bonus). As long as the caster concentrates upon the hammer, it can be used to strike at any opponents within 10 feet, but the wielder does not receive the standard penalty for holding a ranged weapon when engaged in close combat. Attacks deal 2d4+2 points of magic damage, with an enchantment bonus of +3. Due to its ethereal nature, neither strength nor proficiency modifiers apply to attack rolls or damage.
+"
+
+
+
+
+
+//SILENCE - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR211.spl" "override"
+	SAY NAME1 "Silence"
+	SAY UNIDENTIFIED_DESC 
+"Silence
+Level: 2
+School: Transmutation
+Range: Long
+Duration: 1 turn
+Casting Time: 5
+Area of Effect: 15' radius
+Saving Throw: Spell negates
+
+Upon casting this spell, complete silence prevails in the affected area. All sound is stopped: conversation is impossible and spells cannot be cast unless an affected spellcaster then casts Vocalize. All enemies in the area must make a saving throw vs. spell (the save is made at -1 at 6th level and at -2 at 9th level); if the save is failed, then they are silenced for the duration of the spell. At the instant the spell is completed, it affects all creatures in a 15 foot radius centered on the point selected by the caster (thus, affected creatures leaving the area are still subject to the spell's effect; those entering the area after the casting is completed are not).
+"
+
+
+
+
+
+//BARKSKIN - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR202.spl" "override"
+	SAY NAME1 "Barkskin"
+	SAY UNIDENTIFIED_DESC 
+"Barkskin
+Level: 2
+School: Transmutation
+Range: Touch
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: Caster
+Saving Throw: None
+
+When a priest casts the Barkskin spell upon themselves, their skin becomes as tough as bark, improving their Armor Class by 2, plus 1 AC for every other three levels of the caster (up to a maximum of +4 AC at 9th level). Multiple castings of this spell are not cumulative.
+"
+
+
+
+
+
+//CHARM PERSON OR ANIMAL - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR204.spl" "override"
+	SAY NAME1 "Charm Person or Animal"
+	SAY UNIDENTIFIED_DESC 
+~Charm Person or Animal
+Level: 2
+School: Enchantment
+Range: Medium
+Duration: 5 turn
+Casting Time: 5
+Area of Effect: 1 person or animal
+Saving Throw: Spell negates
+
+This spell affects any single person or animal that it is cast upon. The term "person" includes any bipedal human, demihuman, or humanoid of man-size or smaller, such as dwarves, elves, gnolls, gnomes, half-elves, halflings, half-orcs, hobgoblins, kobolds, and others. If the target fails their save vs. spell, they regard the caster as a trusted friend and ally to be heeded and protected for the duration of the spell. The caster may give them orders, and the charmed creature will carry them out as quickly as possible.
+
+Creatures that are currently neutral to the caster are more amenable to helping them and make their saving throw with no bonus, while those that are hostile are significantly more difficult to influence and instead gain a +2 bonus to making their saving throw (+1 at 6th and +0 at 9th level). If the caster attempts to harm the charmed creature, the spell is broken and the affected creature will immediately become hostile to the caster. If two or more charm effects simultaneously affect a creature, the most recent charm takes precedence. After the duration of the spell or if a dispel magic is successfully cast upon them, the affected creature resumes their previous behavior prior to being charmed.
+~
+
+
+
+
+
+//FIRE TRAP - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR216.spl" "override"
+	SAY NAME1 "Fire Trap"
+	SAY UNIDENTIFIED_DESC 
+~Fire Trap
+Level: 2
+School: Invocation
+Range: Medium
+Duration: Special
+Casting Time: 5
+Area of Effect: 20' radius
+Saving Throw: Breath half
+
+This powerful trap harms those who enter, pass, or open the selected area or object. It can be used to guard a small bridge, to ward an entry, or as a trap on a chest or box. Any creature violating the selected area will trigger the trap.
+
+When the spell is cast, the druid weaves a tracery of faintly glowing lines around the warding sigil. When a creature comes within 15 feet of the trap, it is triggered and explodes, damaging anyone within a 20 foot radius. The damage inflicted is equal to 1d4 points of fire damage per level of the caster (up to a maximum of 10d4). Those who a roll successful saving throw vs. breath will receive only half damage.
+~
+
+
+
+
+
+//FLAME BLADE - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR206.spl" "override"
+	SAY NAME1 "Flame Blade"
+	SAY UNIDENTIFIED_DESC 
+~Flame Blade
+Level: 2
+School: Invocation
+Range: Personal
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: Self
+Saving Throw: Special
+
+With this spell, the caster causes a blazing ray of red-hot fire to spring forth from his hand. The caster wields this blade-like ray as if proficient with the weapon, striking twice per round, at his normal THAC0, but strikes are considered melee touch attacks (+4 attack roll bonus). It functions as a magical weapon, dealing 2d6+2 points of fire damage, with an enchantment bonus of +3. Creatures hit will take an additional 3 damage over the next six seconds (this additional damage will stack with multiple hits, is negated by a Saving Throw vs. Wand). Due to its ethereal nature, neither strength nor proficiency modifiers apply to attack rolls or damage.
+~
+
+
+
+
+
+//GUST OF WIND - D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR218.spl" "override"
+	SAY NAME1 "Gust of Wind"
+	SAY UNIDENTIFIED_DESC 
+~Gust of Wind
+Level: 2
+School: Conjuration
+Range: Personal
+Duration: Instant
+Casting Time: 2
+Area of Effect: Special
+Saving Throw: Special
+
+This spell creates a severe blast of air that originates from the caster, affecting all enemies in its path. Those within 6 feet must save vs. breath or be blown back by the force of the gust and knocked unconscious for 1 round. In addition, this spell will disperse all clouds (including magically created vapors such as Cloudkill) in the caster's current area.
+~
 
 
 
@@ -25,11 +303,11 @@ Level: 2
 School: Transmutation
 Range: Long
 Duration: 1 turn
-Casting Time: 6
+Casting Time: 2
 Area of Effect: 15-ft. radius
-Saving Throw: None
+Saving Throw: Breath for half
 
-This spell transforms the surrounding terrain into spiky plants. Any creature entering the area takes 1d4 points of piercing damage and 1d4 points of slashing damage every round until the spell expires.
+This spell transforms the surrounding terrain into spiky plants. Any creature entering the area takes 1d4 points of piercing damage and 1d4 points of slashing damage every round until the spell expires. Victims can save vs. Breath at -2 for half damage.
 "
 
 

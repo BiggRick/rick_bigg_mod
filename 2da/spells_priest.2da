@@ -22,12 +22,12 @@ SPPR117	    CLERIC_CAUSE_LIGHT_WOUNDS                    SAME_LEVEL
 SPPR118	    CLERIC_ANIMAL_SUMMONING_LEVEL_1              SAME_LEVEL
 SPPR119	    CLERIC_OBSCURING_MIST                        SAME_LEVEL
 SPPR120	    CLERIC_CURSE                                 SAME_LEVEL
+SPPR121     CLERIC_CHARM_ANIMAL                          NEW
 SPPR150	    CLERIC_SPIRIT_WARD                           REMOVED
-SPPR199     CLERIC_CHARM_ANIMAL                          NEW
 
 SPPR201	    CLERIC_AID                                   SAME_LEVEL
 SPPR202	    CLERIC_BARKSKIN                              SAME_LEVEL
-SPPR203	    CLERIC_CHANT                                 SAME_LEVEL
+SPPR203	    CLERIC_CHANT                                 REMOVED
 SPPR204	    CLERIC_CHARM_PERSON_OR_ANIMAL                SAME_LEVEL
 SPPR205	    CLERIC_FIND_TRAPS                            SAME_LEVEL
 SPPR206	    CLERIC_FLAME_BLADE                           SAME_LEVEL

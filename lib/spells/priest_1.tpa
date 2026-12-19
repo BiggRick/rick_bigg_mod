@@ -51,7 +51,7 @@ Casting Time: 5
 Area of Effect: Special
 Saving Throw: None
 
-This spell enables the caster to create a magical cudgel. The shillelagh inflicts 2d4+1 points of damage on a successful hit and causes tendrils to wrap around and hold the victim in place for one round unless a save vs. wand is made. The caster wields the shillelagh according to his relative proficiency, at his normal THAC0. At level 1, it functions as a magical weapon with an enchantment bonus of +1. For every other four experience levels of the spellcaster, this bonus increases by one, up to a total of +3 enchantment level, +3 to attack rolls, and +3 to damage for a 9th-level caster. The shillelagh can be used only by the caster, and remains in his hand for the duration of the spell or until dispelled.
+This spell enables the caster to create a magical cudgel. The shillelagh inflicts 1d6+1 points of damage on a successful hit and causes tendrils to wrap around and hold the victim in place for one round unless a save vs. wand is made. The caster wields the shillelagh according to his relative proficiency, at his normal THAC0. At level 1, it functions as a magical weapon with an enchantment bonus of +1. For every other four experience levels of the spellcaster, this bonus increases by one, up to a total of +3 enchantment level, +3 to attack rolls, and +3 to damage for a 9th-level caster. The shillelagh can be used only by the caster, and remains in his hand for the duration of the spell or until dispelled.
 "
 
 
@@ -205,7 +205,7 @@ When the priest casts a Sanctuary spell, it causes all of his opponents to ignor
 
 
 //CHARM ANIMAL - D //
-COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR199.spl" "override"
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR121.spl" "override"
 	SAY NAME1 "Charm Animal"
 	SAY UNIDENTIFIED_DESC 
 "Charm Animal
