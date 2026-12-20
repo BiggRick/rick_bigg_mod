@@ -1,3 +1,9 @@
+ACTION_IF !VARIABLE_IS_SET rbm_items_overwrite_working_copy_ready BEGIN
+    FAIL ~priest_scrolls.tpa must run after wizard_scrolls.tpa initializes items_overwrite.2da.~
+END
+
+ACTION_CLEAR_ARRAY rbm_priest_spell_status_by_resref
+ACTION_CLEAR_ARRAY rbm_priest_spell_ids_by_resref
 COPY ~rick_bigg_mod/2da/spells_priest.2da~ ~weidu_external/rick_bigg_mod/workspace/spells_priest.2da~
     READ_2DA_ENTRIES_NOW rbm_spell_rows 3
     FOR (row = 1; row < rbm_spell_rows; row += 1) BEGIN
@@ -8,9 +14,88 @@ COPY ~rick_bigg_mod/2da/spells_priest.2da~ ~weidu_external/rick_bigg_mod/workspa
         TO_UPPER spell_ids_reference
         TO_UPPER spell_status
         INNER_ACTION BEGIN
+            OUTER_SPRINT $rbm_priest_spell_status_by_resref(~%spell_resref%~) ~%spell_status%~
+            OUTER_SPRINT $rbm_priest_spell_ids_by_resref(~%spell_resref%~) ~%spell_ids_reference%~
             ACTION_IF "%spell_status%" STRING_EQUAL_CASE ~REMOVED~ BEGIN
-                    COPY_EXISTING ~%spell_resref%.SPL~ ~override~
-                        WRITE_LONG 0x1e BIT30 BOR BIT31
+                COPY_EXISTING ~%spell_resref%.SPL~ ~override~
+                    WRITE_LONG 0x1e BIT30 BOR BIT31
+            END
+        END
+    END
+BUT_ONLY
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+    PATCH_IF BUFFER_LENGTH > 0x71 BEGIN
+        READ_SHORT 0x1c item_type
+        PATCH_IF item_type = 11 BEGIN
+            READ_LONG 0x64 ability_offset
+            READ_SHORT 0x68 ability_count
+            READ_LONG 0x6a effects_offset
+            SET found_priest_spell = 0
+            SPRINT priest_spell_resref ~~
+
+            PATCH_IF ability_count > 0 && ability_offset >= 0x72 && ability_offset + ability_count * 0x38 <= BUFFER_LENGTH BEGIN
+                FOR (ability = 0; ability < ability_count; ability += 1) BEGIN
+                    SET ability_offset_current = ability_offset + ability * 0x38
+                    READ_SHORT ability_offset_current + 0x20 first_effect
+                    READ_SHORT ability_offset_current + 0x22 effect_count
+
+                    FOR (effect = 0; effect < effect_count; effect += 1) BEGIN
+                        SET effect_offset = effects_offset + (first_effect + effect) * 0x30
+                        PATCH_IF effects_offset >= 0x72 && effect_offset + 0x1c <= BUFFER_LENGTH BEGIN
+                            READ_SHORT effect_offset opcode
+                            PATCH_IF opcode = 146 || opcode = 148 BEGIN
+                                READ_ASCII effect_offset + 0x14 spell_resref (8) NULL
+                                TO_UPPER spell_resref
+                                PATCH_IF VARIABLE_IS_SET $rbm_priest_spell_status_by_resref(~%spell_resref%~) BEGIN
+                                    PATCH_IF found_priest_spell &&
+                                        "%priest_spell_resref%" STRING_COMPARE_CASE "%spell_resref%" BEGIN
+                                        PATCH_FAIL ~Scroll %SOURCE_RES% casts multiple priest spells.~
+                                    END
+                                    SPRINT priest_spell_resref ~%spell_resref%~
+                                    SET found_priest_spell = 1
+                                END
+                            END
+                        END
+                    END
+                END
+            END
+
+            PATCH_IF found_priest_spell BEGIN
+                SPRINT item_resref ~%SOURCE_RES%~
+                TO_UPPER item_resref
+                INNER_ACTION BEGIN
+                    ACTION_IF !FILE_EXISTS_IN_GAME ~%priest_spell_resref%.SPL~ BEGIN
+                        FAIL ~Priest scroll %item_resref% casts %priest_spell_resref%, which has no SPL file.~
+                    END ELSE BEGIN
+                        OUTER_SET rbm_priest_spell_level = 0
+                        COPY_EXISTING ~%priest_spell_resref%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_priest_scroll_spell.SPL~
+                            READ_LONG 0x34 priest_spell_level
+                            INNER_ACTION BEGIN
+                                OUTER_SET rbm_priest_spell_level = priest_spell_level
+                            END
+                        BUT_ONLY
+                        ACTION_IF rbm_priest_spell_level < 1 || rbm_priest_spell_level > 9 BEGIN
+                            FAIL ~Priest scroll %item_resref% casts %priest_spell_resref% at unsupported level %rbm_priest_spell_level%.~
+                        END
+                        OUTER_SPRINT priest_scroll_marker ~DWRNSCR%rbm_priest_spell_level%~
+                        OUTER_SPRINT spell_ids_reference $rbm_priest_spell_ids_by_resref(~%priest_spell_resref%~)
+                        OUTER_PATCH_SAVE priest_scroll_comment ~%spell_ids_reference%~ BEGIN
+                            REPLACE_TEXTUALLY ~_~ ~ ~
+                        END
+
+                        ACTION_IF VARIABLE_IS_SET $rbm_scroll_item_overwrite_by_old(~%item_resref%~) BEGIN
+                            OUTER_SPRINT existing_scroll_replacement $rbm_scroll_item_overwrite_by_old(~%item_resref%~)
+                            ACTION_IF "%existing_scroll_replacement%" STRING_EQUAL_CASE "%priest_scroll_marker%" BEGIN
+                            END ELSE BEGIN
+                                FAIL ~Priest scroll %item_resref% already maps to %existing_scroll_replacement%, not %priest_scroll_marker%.~
+                            END
+                        END ELSE BEGIN
+                            APPEND_OUTER ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~%MNL%%priest_scroll_marker%    %item_resref%    _    _    %priest_scroll_comment%%MNL%~
+                            OUTER_SPRINT $rbm_scroll_item_overwrite_by_old(~%item_resref%~) ~%priest_scroll_marker%~
+                        END
+                    END
+                END
             END
         END
     END

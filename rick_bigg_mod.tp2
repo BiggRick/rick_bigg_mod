@@ -70,6 +70,8 @@ BEGIN ~Test scrolls~
 DESIGNATED 300
 
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/wizard_scrolls.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/priest_scrolls.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/poc/test_priest_scrolls_asserts.tpa~ LAM ~rbm_include~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/replace_items.tpa~ LAM ~rbm_include~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/poc/test_scrolls_asserts.tpa~ LAM ~rbm_include~
 

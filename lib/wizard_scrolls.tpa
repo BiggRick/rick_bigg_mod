@@ -479,7 +479,6 @@ ACTION_PHP_EACH rbm_spell_status_by_resref AS spell => status BEGIN
             END
             OUTER_SPRINT removed_scroll_marker ~DWRNSCR%rbm_removed_scroll_level%~
             OUTER_PATCH_SAVE removed_scroll_comment ~%spell_ids_reference%~ BEGIN
-                REPLACE_TEXTUALLY ~^WIZARD_~ ~~
                 REPLACE_TEXTUALLY ~_~ ~ ~
             END
             ACTION_PHP_EACH rbm_arcane_scroll_spell_by_item AS item => scroll_spell BEGIN
