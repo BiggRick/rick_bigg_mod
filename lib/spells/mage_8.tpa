@@ -299,3 +299,26 @@ This spell allows a mage to prepare a magical trigger that can store spells to b
 
 
 
+
+//PIERCE SHIELD//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI805.spl" "override"
+	SAY NAME1 "Pierce Shield"
+	SAY UNIDENTIFIED_DESC 
+"Pierce Shield
+Level: 8
+School: Abjuration
+Range: Long
+Duration: Special
+Casting Time: 8
+Area of Effect: 1 creature
+Saving Throw: None
+
+By means of this spell, the wizard may launch a massive attack on a target's physical and magical defenses. Pierce Shield will dispel one spell protection of any level from the target creature. This will always dispel the highest level of spell protection on the target first. If the target has two or more protections tied for the highest level, the choice will be random. After piercing through magical protections, this powerful spell will breach each and every combat protection on the target creature. The target's Magic Resistance, if any, does not affect this spell.
+
+The spell protection spells dispelled by Pierce Shield are: Dispelling Screen, Globe of Invulnerability, Greater Spell Deflection, Minor Globe of Invulnerability, Minor Spell Deflection, Shield of the Archons, Spell Deflection, and Spell Trap.
+
+Note: This spell may be used to remove magical protections even from creatures which could not normally be targetted by spells because they are invisible. 
+"
+
+
+

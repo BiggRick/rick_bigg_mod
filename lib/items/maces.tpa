@@ -219,10 +219,10 @@ Equipped abilities:
 – Immunity to Level Drain
 
 Combat abilities:
-– Undead must save vs. Death at -4 or be utterly destroyed
+– Undead must save vs. Death at -4 or be utterly destroyed (bypass MR)
 
 THAC0: +4
-Damage: 1d6+5, +10 magical damage extra vs. undead
+Damage: 1d6+5, +10 magical damage extra vs. undead (bypass MR)
 Damage type: Crushing
 Speed Factor: 2
 Proficiency Type: Mace

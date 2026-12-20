@@ -183,3 +183,26 @@ This spell allows a mage to prepare a magical sequencer that can store spells to
 
 
 
+//UNRAVELING GAZE//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI704.spl" "override"
+	SAY NAME1 "Unraveling Gaze"
+	SAY UNIDENTIFIED_DESC 
+"Unraveling Gaze
+Level: 7
+School: Divination
+Range: Long
+Duration: Instant
+Casting Time: 7
+Area of Effect: 1 creature
+Saving Throw: None
+
+When this spell is cast it will dispel one spell protection of any level on the target. This will always dispel the highest level of spell protection on a target first. If a target has two or more protections tied for the highest level, the choice will be random. Magic Resistance does not affect this spell.
+
+The spell protection spells dispelled by Unraveling Gaze are: Dispelling Screen, Globe of Invulnerability, Greater Spell Deflection, Minor Globe of Invulnerability, Minor Spell Deflection, Shield of the Archons, Spell Deflection, and Spell Trap.
+
+Note: This spell may be used to remove magical protections even from creatures which could not normally be targetted by spells because they are invisible. 
+"
+
+
+
+

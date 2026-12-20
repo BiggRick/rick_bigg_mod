@@ -115,7 +115,7 @@ Combat abilities:
 – Returns to the wielder's hand when thrown
 
 Thac0: +2
-Damage: 1d6+3, +2d6 vs. undead
+Damage: 1d6+3, +2d6 vs. undead (bypass MR)
 Damage type (melee): slashing
 Damage type (thrown): missile
 Speed Factor: 2
@@ -405,7 +405,7 @@ Equipped abilities:
 Fire Resistance: +40%
 
 THAC0: +4 
-Damage: 1d8+5, +2 fire damage
+Damage: 1d8+5, +2 fire damage (bypass MR)
 Damage type: slashing
 Speed Factor: 3
 Proficiency Type: Axe

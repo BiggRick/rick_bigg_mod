@@ -104,7 +104,7 @@ Combat abilities:
 – 30% chance of slowing target for 3 rounds
 
 THAC0: +3
-Damage: 1d10+3, +1 acid damage, +1 cold damage, +1 fire damage
+Damage: 1d10+3, +1 acid damage, +1 cold damage, +1 fire damage (bypass MR)
 Damage type: Crushing or Piercing
 Speed Factor: 4
 Proficiency Type: Flail/Morning Star
@@ -147,7 +147,7 @@ Combat abilities:
 – 30% chance each hit that target will be slowed for 3 rounds
 
 THAC0: +4
-Damage: 1d10+4, +1 fire damage, +1 cold damage, +1 acid damage, +1 poison damage
+Damage: 1d10+4, +1 fire damage, +1 cold damage, +1 acid damage, +1 poison damage (bypass MR)
 Damage type: Crushing or Piercing
 Speed Factor: 3
 Proficiency Type: Flail/Morning Star
@@ -192,7 +192,7 @@ Combat abilities:
 – 30% chance each hit that target will be slowed for 3 rounds
 
 THAC0: +4
-Damage: 1d10+4, +1 fire damage, +1 cold damage, +1 acid damage, +1 Electricity damage
+Damage: 1d10+4, +1 fire damage, +1 cold damage, +1 acid damage, +1 electricity damage (bypass MR)
 Damage type: Crushing or Piercing
 Speed Factor: 3
 Proficiency Type: Flail/Morning Star
@@ -237,7 +237,7 @@ Combat abilities:
 – 30% chance each hit that target will be slowed for 3 rounds
 
 THAC0: +5
-Damage: 1d10+5, +2 acid damage, +2 cold damage, +2 fire damage, +2 poison damage, +2 Electricity damage
+Damage: 1d10+5, +2 acid damage, +2 cold damage, +2 fire damage, +2 poison damage, +2 electricity damage (bypass MR)
 Damage type: Crushing or Piercing
 Speed Factor: 2
 Proficiency Type: Flail/Morning Star
