@@ -11,6 +11,36 @@ COPY ~rick_bigg_mod/2da/spells_priest.2da~ ~weidu_external/rick_bigg_mod/workspa
     END
 BUT_ONLY
 
+ACTION_CLEAR_ARRAY rbm_test_priest_spell_ids_by_reference
+COPY_EXISTING ~spell.ids~ ~weidu_external/rick_bigg_mod/workspace/rbm_test_priest_spell.ids~
+    READ_2DA_ENTRIES_NOW rbm_test_priest_spell_ids 2
+    FOR (row = 1; row < rbm_test_priest_spell_ids; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_test_priest_spell_ids row 0 spell_number
+        READ_2DA_ENTRY_FORMER rbm_test_priest_spell_ids row 1 spell_ids_reference
+        INNER_ACTION BEGIN
+            OUTER_SPRINT $rbm_test_priest_spell_ids_by_reference(~%spell_ids_reference%~) ~%spell_number%~
+        END
+    END
+BUT_ONLY
+
+ACTION_PHP_EACH rbm_test_priest_spell_status AS spell => status BEGIN
+    ACTION_IF "%status%" STRING_COMPARE_CASE ~REMOVED~ &&
+        "%status%" STRING_COMPARE_CASE ~TBD~ BEGIN
+        OUTER_SPRINT spell_ids_reference $rbm_priest_spell_ids_by_resref(~%spell%~)
+        OUTER_PATCH_SAVE spell_ids_number ~%spell%~ BEGIN
+            REPLACE_TEXTUALLY ~^SPPR~ ~1~
+        END
+        ACTION_IF !VARIABLE_IS_SET $rbm_test_priest_spell_ids_by_reference(~%spell_ids_reference%~) BEGIN
+            FAIL ~Priest spell %spell% is missing %spell_ids_number% %spell_ids_reference% from spell.ids.~
+        END ELSE BEGIN
+            OUTER_SPRINT actual_priest_spell_number $rbm_test_priest_spell_ids_by_reference(~%spell_ids_reference%~)
+            ACTION_IF "%actual_priest_spell_number%" STRING_COMPARE_CASE "%spell_ids_number%" BEGIN
+                FAIL ~Priest spell %spell% has spell ID %actual_priest_spell_number%; expected %spell_ids_number%.~
+            END
+        END
+    END
+END
+
 ACTION_PHP_EACH rbm_test_priest_spell_status AS spell => status BEGIN
     ACTION_IF VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~%spell%~) BEGIN
         FAIL ~Priest spell %spell% was registered as an arcane scroll.~

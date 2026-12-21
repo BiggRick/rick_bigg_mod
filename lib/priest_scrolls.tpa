@@ -19,6 +19,14 @@ COPY ~rick_bigg_mod/2da/spells_priest.2da~ ~weidu_external/rick_bigg_mod/workspa
             ACTION_IF "%spell_status%" STRING_EQUAL_CASE ~REMOVED~ BEGIN
                 COPY_EXISTING ~%spell_resref%.SPL~ ~override~
                     WRITE_LONG 0x1e BIT30 BOR BIT31
+            END ELSE ACTION_IF "%spell_status%" STRING_EQUAL_CASE ~TBD~ ||
+                "%spell_status%" STRING_EQUAL_CASE ~CHANGEME~ ||
+                "%spell_status%" STRING_MATCHES_REGEXP ~^TBD_.*$~ = 0 BEGIN
+            END ELSE BEGIN
+                OUTER_PATCH_SAVE spell_ids_number ~%spell_resref%~ BEGIN
+                    REPLACE_TEXTUALLY ~^SPPR~ ~1~
+                END
+                APPEND ~spell.ids~ ~%spell_ids_number% %spell_ids_reference%~ UNLESS ~\b%spell_ids_reference%\b~
             END
         END
     END

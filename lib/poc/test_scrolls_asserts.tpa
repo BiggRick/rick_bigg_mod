@@ -36,10 +36,41 @@ OUTER_SPRINT rbm_glitterdust_scroll $rbm_arcane_scroll_item_by_spell(~SPWI123~)
 ACTION_IF !("%rbm_glitterdust_scroll%" STRING_EQUAL_CASE ~SCRL6D~) BEGIN
     FAIL ~SPWI123 should reuse SCRL6D.ITM, but resolved to %rbm_glitterdust_scroll%.~
 END
-ACTION_IF $rbm_spell_status_by_resref(~SPWI106~) STRING_EQUAL_CASE ~REMOVED~ BEGIN
+ACTION_IF $rbm_spell_status_by_resref(~SPWI220~) STRING_EQUAL_CASE ~REMOVED~ BEGIN
 END ELSE BEGIN
-    FAIL ~SPWI106 should be marked REMOVED in spells.2da.~
+    FAIL ~SPWI220 should be marked REMOVED in spells.2da.~
 END
+
+ACTION_PHP_EACH rbm_arcane_scroll_spell_by_item AS item => spell BEGIN
+    ACTION_IF VARIABLE_IS_SET $rbm_spell_base_status_by_resref(~%spell%~) BEGIN
+        ACTION_IF $rbm_spell_base_status_by_resref(~%spell%~) STRING_COMPARE_CASE ~REMOVED~ BEGIN
+            OUTER_SET rbm_test_wizard_scroll_spell_level = 0
+            COPY_EXISTING ~%spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_test_wizard_scroll_spell.SPL~
+                READ_LONG 0x34 wizard_scroll_spell_level
+                INNER_ACTION BEGIN
+                    OUTER_SET rbm_test_wizard_scroll_spell_level = wizard_scroll_spell_level
+                END
+            BUT_ONLY
+
+            COPY_EXISTING ~%item%.ITM~ ~weidu_external/rick_bigg_mod/workspace/rbm_test_wizard_scroll_item.ITM~
+                READ_BYTE 0x24 actual_minimum_level
+                INNER_ACTION BEGIN
+                    OUTER_SET expected_minimum_level = 0
+                    ACTION_IF rbm_test_wizard_scroll_spell_level >= 2 &&
+                        rbm_test_wizard_scroll_spell_level <= 5 BEGIN
+                        OUTER_SET expected_minimum_level = rbm_test_wizard_scroll_spell_level * 2 - 1
+                    END ELSE ACTION_IF rbm_test_wizard_scroll_spell_level >= 6 BEGIN
+                        OUTER_SET expected_minimum_level = rbm_test_wizard_scroll_spell_level * 2
+                    END
+                    ACTION_IF actual_minimum_level != expected_minimum_level BEGIN
+                        FAIL ~Wizard scroll %item% for level-%rbm_test_wizard_scroll_spell_level% spell %spell% has minimum level %actual_minimum_level%; expected %expected_minimum_level%.~
+                    END
+                END
+            BUT_ONLY
+        END
+    END
+END
+
 DEFINE_ACTION_FUNCTION rbm_assert_scroll_sequencer_description
     STR_VAR spell = ""
             memorized_spell = ""
@@ -256,24 +287,42 @@ COPY_EXISTING ~spell.ids~ ~weidu_external/rick_bigg_mod/workspace/rbm_spell_ids_
         READ_2DA_ENTRY_FORMER rbm_spell_ids_test row 0 spell_id
         READ_2DA_ENTRY_FORMER rbm_spell_ids_test row 1 spell_keyword
         PATCH_IF "%spell_keyword%" STRING_EQUAL_CASE ~WIZARD_MALISON_RBM~ BEGIN
-            PATCH_IF "%spell_id%" STRING_COMPARE_CASE ~2199~ BEGIN
-                PATCH_FAIL ~WIZARD_MALISON_RBM has spell ID %spell_id%; expected 2199.~
+            PATCH_IF "%spell_id%" STRING_COMPARE_CASE ~2109~ BEGIN
+                PATCH_FAIL ~WIZARD_MALISON_RBM has spell ID %spell_id%; expected 2109.~
             END
             SET has_malison_spell_id = 1
             SET malison_spell_id_count += 1
         END
     END
     PATCH_IF !has_malison_spell_id BEGIN
-        PATCH_FAIL ~spell.ids is missing 2199 WIZARD_MALISON_RBM.~
+        PATCH_FAIL ~spell.ids is missing 2109 WIZARD_MALISON_RBM.~
     END
     PATCH_IF malison_spell_id_count != 1 BEGIN
         PATCH_FAIL ~spell.ids contains %malison_spell_id_count% WIZARD_MALISON_RBM entries; expected exactly one.~
     END
 BUT_ONLY
 
-ACTION_IF $rbm_random_item_replacements(~SCRL71~) STRING_EQUAL_CASE ~DWRNSCR1~ BEGIN
-END ELSE BEGIN
-    FAIL ~The removed SPWI106 scroll SCRL71 should be replaced by DWRNSCR1.~
+OUTER_SET rbm_test_removed_scroll_mapping_count = 0
+ACTION_PHP_EACH rbm_arcane_scroll_spell_by_item AS item => spell BEGIN
+    ACTION_IF $rbm_spell_base_status_by_resref(~%spell%~) STRING_EQUAL_CASE ~REMOVED~ BEGIN
+        OUTER_SET rbm_test_removed_scroll_spell_level = 0
+        COPY_EXISTING ~%spell%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_test_removed_scroll_spell.SPL~
+            READ_LONG 0x34 removed_scroll_spell_level
+            INNER_ACTION BEGIN
+                OUTER_SET rbm_test_removed_scroll_spell_level = removed_scroll_spell_level
+            END
+        BUT_ONLY
+
+        OUTER_SPRINT expected_removed_scroll_marker ~DWRNSCR%rbm_test_removed_scroll_spell_level%~
+        OUTER_SPRINT actual_removed_scroll_marker $rbm_random_item_replacements(~%item%~)
+        ACTION_IF "%actual_removed_scroll_marker%" STRING_COMPARE_CASE "%expected_removed_scroll_marker%" BEGIN
+            FAIL ~Removed spell %spell% scroll %item% maps to %actual_removed_scroll_marker%; expected %expected_removed_scroll_marker%.~
+        END
+        OUTER_SET rbm_test_removed_scroll_mapping_count += 1
+    END
+END
+ACTION_IF rbm_test_removed_scroll_mapping_count = 0 BEGIN
+    FAIL ~No scrolls for removed wizard spells were checked against items_overwrite.2da.~
 END
 
 OUTER_SPRINT rbm_grease_scroll $rbm_arcane_scroll_item_by_spell(~SPWI101~)
@@ -305,9 +354,18 @@ COPY_EXISTING ~RNDTRES.2DA~ ~weidu_external/rick_bigg_mod/workspace/rbm_scroll_r
                 "%item%" STRING_MATCHES_REGEXP ~^DWRNSCR[1-9]$~ = 0 BEGIN
                 PATCH_FAIL ~%row_name% contains random-scroll marker %item% instead of a scroll.~
             END
-            PATCH_IF "%row_name%" STRING_MATCHES_REGEXP ~^DWRNSCR[1-9]$~ = 0 &&
-                "%item%" STRING_EQUAL_CASE ~SCRL71~ BEGIN
-                PATCH_FAIL ~%row_name% still contains removed scroll SCRL71.~
+            PATCH_IF "%row_name%" STRING_MATCHES_REGEXP ~^DWRNSCR[1-9]$~ = 0 BEGIN
+                SPRINT random_scroll_item ~%item%~
+                TO_UPPER random_scroll_item
+                INNER_PATCH_SAVE random_scroll_base_item ~%random_scroll_item%~ BEGIN
+                    REPLACE_TEXTUALLY ~\*[0-9]+$~ ~~
+                END
+                PATCH_IF VARIABLE_IS_SET $rbm_arcane_scroll_spell_by_item(~%random_scroll_base_item%~) BEGIN
+                    SPRINT random_scroll_spell $rbm_arcane_scroll_spell_by_item(~%random_scroll_base_item%~)
+                    PATCH_IF $rbm_spell_base_status_by_resref(~%random_scroll_spell%~) STRING_EQUAL_CASE ~REMOVED~ BEGIN
+                        PATCH_FAIL ~%row_name% still contains removed scroll %random_scroll_base_item% for %random_scroll_spell%.~
+                    END
+                END
             END
         END
     END
