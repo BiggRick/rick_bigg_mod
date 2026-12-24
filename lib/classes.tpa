@@ -33,13 +33,13 @@ CLASS FEATURES:
 - Receives one extra spell per level four levels after unlocking that spell level.
   Example: a 1st-4th level Mage has the same number of level 1 spell slots as a specialist, while a 5th level Mage gains one extra 1st level slot compared to a specialist mage.
 - Learns the following Generalist spells upon learning a new spell level:
-  - 3rd Level - Find Traps
-  - 5th Level - Knock
-  - 7th Level - Simbul's Spell Matrix
+  - 3rd Level - Melf's Acid Arrow
+  - 5th Level - Slow
+  - 7th Level - Greater Malison
   - 9th Level - Enchanted Weapon
-  - 12th Level - Limited Wish
-  - 14th Level - Simbul's Spell Sequencer
-  - 16th Level - Simbul's Spell Trigger
+  - 12th Level - Chain Lightning
+  - 14th Level - Power Word: Stun
+  - 16th Level - Pierce Shield
   - 18th Level - Wish
 – Hit Die: d4
 
@@ -104,8 +104,8 @@ Advantages:
   - 7th Level - Unveiling Sight
   - 9th Level - Mass Luck
   - 12th Level - Contingency
-  - 14th Level - Unveiling Gaze
-  - 16th Level - Preemptive Sight
+  - 14th Level - Preemptive Sight
+  - 16th Level - Moment of Prescience
   - 18th Level - Ancient Recall
 
 Disadvantages:
@@ -149,8 +149,8 @@ Advantages:
   - 5th Level - Invisibility Sphere
   - 7th Level - Shadow Form
   - 9th Level - Phantom Blade
-  - 12th Level - Illusionary Monsters
-  - 14th Level - Mislead
+  - 12th Level - Project Image
+  - 14th Level - Illusionary Monsters
   - 16th Level - Maze
   - 18th Level - Illusionary Dragon
 
@@ -174,7 +174,7 @@ Advantages:
   - 9th Level - Cone of Cold
   - 12th Level - Disintegrate
   - 14th Level - Mordekainen's Sword
-  - 16th Level - Bigby's Icy Grasp
+  - 16th Level - Matick's Force Missiles
   - 18th Level - Meteor Swarm
 
 Disadvantages:
