@@ -41,7 +41,7 @@ COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI716.spl" "override"
 	SAY UNIDENTIFIED_DESC 
 "Mordenkainen's Sword
 Level: 7
-School: Evocation
+School: Invocation
 Range: Personal
 Duration: 1 turn
 Casting Time: 7

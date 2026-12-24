@@ -84,6 +84,7 @@ SPWI323     WIZARD_ICELANCE                              SAME_LEVEL
 SPWI324     WIZARD_HALT_UNDEAD                           SAME_LEVEL
 SPWI325     WIZARD_MELF_METEOR                           SAME_LEVEL
 SPWI326     WIZARD_CLEANSE_SPELLS                        SAME_LEVEL
+SPWI328     WIZARD_ANIMATE_DEAD_RBM                      NEW
 SPWI401     WIZARD_CONFUSION                             CHANGED_LEVEL
 
 SPWI315     WIZARD_SHADOW_FORM_RBM                       CHANGED_LEVEL

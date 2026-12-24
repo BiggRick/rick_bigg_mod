@@ -33,14 +33,14 @@ CLASS FEATURES:
 - Receives one extra spell per level four levels after unlocking that spell level.
   Example: a 1st-4th level Mage has the same number of level 1 spell slots as a specialist, while a 5th level Mage gains one extra 1st level slot compared to a specialist mage.
 - Learns the following Generalist spells upon learning a new spell level:
-  - 3rd Level - Melf's Acid Arrow
+  - 3rd Level - Sound Burst
   - 5th Level - Slow
   - 7th Level - Greater Malison
-  - 9th Level - Enchanted Weapon
-  - 12th Level - Chain Lightning
-  - 14th Level - Power Word: Stun
+  - 9th Level - Darts of Bone
+  - 12th Level - Summon Invisible Stalker
+  - 14th Level - Unraveling Gaze
   - 16th Level - Pierce Shield
-  - 18th Level - Wish
+  - 18th Level - Wraithform
 – Hit Die: d4
 
 Prime Requisites For Dual-Classing: Intelligence" )
@@ -75,7 +75,7 @@ Advantages:
 – Receives a +2 bonus when making Saving Throws against spells from the Conjuration school.
 – Targets suffer a -2 penalty when making Saving Throws against spells from the Conjuration school.
 - All the party's summoned creatures (other than illusory ones) receive +1 THAC0, damage, AC and Saving Throws. This increases to +2 at 12th level.
-- Learns the following Abjuration spells upon learning a new spell level:
+- Learns the following Conjuration spells upon learning a new spell level:
   - 3rd Level - Stinking Cloud
   - 5th Level - Monster Summoning 3
   - 7th Level - Vitriolic Sphere
@@ -126,8 +126,8 @@ Advantages:
     - 5th Level - Dire Charm
     - 7th Level - Emotion: Courage
     - 9th Level - Hold Monster
-    - 12th Level - Chaos
-    - 14th Level - Blinding Rage
+    - 12th Level - Blinding Rage
+    - 14th Level - Chaos
     - 16th Level - Power Word Blind
     - 18th Level - Subjugation
 
@@ -228,6 +228,34 @@ Disadvantages:
 - Must memorize at least one Transmutation spell per level.
 
 Requires at least 13 Dexterity." )
+    SET $class_new_description( "BARD" ) = RESOLVE_STR_REF ( "BARD: BARD: The Bard is a rogue, but <PRO_HESHE> is very different from the Thief. The Bard's strength is <PRO_HISHER> pleasant and charming personality. With it and <PRO_HISHER> wits, <PRO_HESHE> makes <PRO_HISHER> way through the world. A Bard is a talented musician and a walking storehouse of gossip, tall tales, and lore; <PRO_HESHE> learns a little bit about everything that crosses <PRO_HISHER> path and is a jack-of-all-trades but master of none. While many Bards are scoundrels, their stories and songs are welcome almost everywhere.
+
+CLASS FEATURES:
+
+– May not wear armor heavier than leather. (Spells can be cast while wearing such armor.)
+– May not equip shields larger than bucklers.
+– May only use the following weapons: Axe, Quarterstaff, Club, Mace, Dagger, Short Sword, Long Sword, Scimitar, Katana, Spear, Short Bow, Long Bow, Light Crossbow, Sling, Dart.
+– May only become Specialized (two slots) in any weapon class.
+– May only become Proficient (one slot) in any fighting style.
+– Thieving abilities: Pick Pockets.
+– Increased Lore score.
+– May cast arcane spells starting at 2nd level (maximum spell level: 7).
+– May use Bard Song ability. While active, the Bard Song has the following effects:
+    1st level: +1 THAC0, damage, AC, Saving Throws
+    6th level: immunity to fear
+    11th level: +2 THAC0, damage, AC, Saving Throws
+    16th level: immunity to Confusion and Stun
+- Learns the following spells upon learning a new spell level:
+  - 2nd Level - Charm Person
+  - 4th Level - Luck
+  - 7th Level - Ghost Armor
+  - 10th Level - Cloak of Fear
+  - 13th Level - Wyvern Call
+  - 16th Level - Improved Haste
+  - 19th Level - Greater Spell Deflection
+Cannot lay any traps.
+– Alignment restricted to any neutral.
+– Hit Die: d6" )
 
     SET $class_new_description ( "FIGHTER" ) = RESOLVE_STR_REF ( "FIGHTER: The Fighter is a champion, swords<PRO_MANWOMAN>, soldier, and brawler who lives or dies by <PRO_HISHER> knowledge of weapons and tactics. Fighters can be found at the front of any battle, contesting toe-to-toe with monsters and villains. A good Fighter needs to be strong and healthy if <PRO_HESHE> hopes to survive.
 
