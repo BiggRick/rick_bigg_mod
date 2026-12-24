@@ -115,7 +115,7 @@ Combat abilities:
 – Returns to the wielder's hand when thrown
 
 Thac0: +2
-Damage: 1d6+3, +2d6 vs. undead (bypass MR)
+Damage: 1d6+3, +2d6 vs. undead (bypass Magic Resistance)
 Damage type (melee): slashing
 Damage type (thrown): missile
 Speed Factor: 2
@@ -262,7 +262,7 @@ Weight: 5"
 
 
 
-//WIZARD SLAYER +2 - 6000mo//
+//WIZARD SLAYER +3 - 6000mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/AX1H07.itm" "override"
 	SAY NAME1 "Battle Axe"
 	SAY UNIDENTIFIED_DESC "The most common version of the battle axe is a stout pole about four feet in length with a single-edged, trumpet-shaped blade mounted on one end. This axe, in particular, appears to be very poorly made and slightly smaller than the average battle axe.
@@ -278,17 +278,17 @@ Requires:
 
 Weight: 7"
 
-	SAY NAME2 "Wizard Slayer +2"
+	SAY NAME2 "Wizard Slayer +3"
 	SAY DESC "Bala was a foul-tempered prince of a gully dwarf clan, which was enslaved by a cruel elven mage in Thesk. Though Bala managed to escape the more cowardly traits of his race, he was even more filthy and obnoxious than the average gully dwarf. Sickened of his enslavement, Bala crept into the mage's lair and cracked the elf's skull open. Although rumor has it that it was the dwarf's stench that overcame the mage, it was, in fact, his enchanted axe that dispelled the elf's magical defenses. It is obvious from the poor workmanship that Bala himself crafted the axe. The mystery lies in where its power originates. After a lengthy career of mage-slaying, Bala died, never having revealed his secret to those who were willing to risk a lice infestation by approaching him. Some say that the axe was powered by Bala's intense hatred of wizards.
 
 STATISTICS:
 
 Combat abilities:
-– Hit target is affected by Miscast Magic for 100 seconds (80% chance of spellcasting failure, Save vs. Rod at -2 negates)
+– Hit target is affected by Miscast Magic for 100 seconds (80% chance of arcane spellcasting failure, save vs. Rod at -2 negates)
 
-THAC0: +2
-Damage: 1d8+3 (slashing)
-Speed Factor: 5
+THAC0: +3
+Damage: 1d8+4 (slashing)
+Speed Factor: 4
 Proficiency Type: Axe
 Type: One-handed
 Requires:
@@ -405,7 +405,7 @@ Equipped abilities:
 Fire Resistance: +40%
 
 THAC0: +4 
-Damage: 1d8+5, +2 fire damage (bypass MR)
+Damage: 1d8+5, +2 fire damage
 Damage type: slashing
 Speed Factor: 3
 Proficiency Type: Axe
@@ -482,7 +482,7 @@ Equipped abilities:
 – Armor Class: +2
 
 Combat abilities:
-– 10% chance of decapitating opponent with each successful attack (Save vs. Death at -4 negates)
+– 10% chance of decapitating opponent with each successful attack (Save vs. Death at -4 negates, bypass Magic Resistance)
 
 THAC0: +5 
 Damage: 1d8+5 (slashing)

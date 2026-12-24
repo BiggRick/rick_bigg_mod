@@ -202,7 +202,7 @@ SAY NAME2 "Astral Crossbow +3"
 STATISTICS:
 
 Combat abilities:
-- 20% chance that Evil targets must save vs. Wand (at -2) or be held for 5 round
+- 20% chance that Evil targets must save vs. Rod at -2 or be held for 5 round (bypass Magic Resistance)
 
 THAC0: +2
 Damage: +4, +3 extra damage vs. Evil
@@ -286,7 +286,7 @@ Combat abilities:
 – 10% chance per hit of casting Flame Strike (at level 15) on the target
 
 THAC0: +3
-Damage: +5, +2 fire damage
+Damage: +5, +2 fire damage (bypass Magic Resistance)
 Damage type: Missile
 Speed Factor: 2
 Proficiency Type: Crossbow

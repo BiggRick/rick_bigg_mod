@@ -228,7 +228,7 @@ Combat abilities:
 – Slays flesh golems, stone golems and clay golems
 
 THAC0: +5
-Damage: 2d3+6, +5 electricity (bypass MR)
+Damage: 2d3+6, +5 electricity (bypass Magic Resistance)
 Damage type: Crushing
 Speed Factor: 1
 Proficiency Type: War Hammer
@@ -313,7 +313,7 @@ Combat abilities:
 	- 6% Mass Cure
 	- 6% Magic Circle against Evil
 	- 6% Defensive Harmony
-	- 9% Holy Smite
+	- 9% Holy Smite (all saves are made against Rod)
 
 THAC0: +5
 Damage: 2d3+6 (crushing)

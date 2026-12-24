@@ -197,7 +197,7 @@ Weight: 2"
 STATISTICS:
 
 Combat abilities:
-– 10% chance target is stunned for 4 rounds (save vs. Rod at -4)
+– 10% chance target is stunned for 4 rounds (save vs. Rod at -4, bypass Magic Resistance)
 
 THAC0: +3
 Damage: +3
@@ -213,7 +213,7 @@ Weight: 2"
 
 
 
-//DARKFIRE BOW +2 - 5500mo//
+//COLDFIRE BOW +2 - 5500mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/BOW20.itm" "override"
 	SAY NAME1 "Shortbow"
 	SAY UNIDENTIFIED_DESC "Shortbows were the first bows to be developed, although they were not called such. This is more of a default term that refers to anything which is not a longbow. Shortbow staves are about five feet long on the average. As the years passed, attempts were made to increase bow ranges. Bows were either given longer staves or flexibility was increased with no change to the length. The former resulted in what is now called the longbow.
@@ -250,7 +250,7 @@ Weight: 2"
 
 
 
-//DARKFIRE BOW +3 - 11000mo//
+//COLDFIRE BOW +3 - 11000mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/BOW21.itm" "override"
 	SAY NAME1 "Shortbow"
 	SAY UNIDENTIFIED_DESC "Shortbows were the first bows to be developed, although they were not called such. This is more of a default term that refers to anything which is not a longbow. Shortbow staves are about five feet long on the average. As the years passed, attempts were made to increase bow ranges. Bows were either given longer staves or flexibility was increased with no change to the length. The former resulted in what is now called the longbow.
@@ -278,7 +278,7 @@ Equipped abilities:
 – 1 extra attack per round 
 
 THAC0: +3
-Damage: +3, +4 fire/magical damage
+Damage: +3, +4 fire/magical damage (bypass Magic Resistance)
 Speed Factor: 3
 Proficiency Type: Shortbow
 Type: Two-handed

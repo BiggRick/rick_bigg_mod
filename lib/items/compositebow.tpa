@@ -96,7 +96,7 @@ STATISTICS:
 
 Charge abilities:
 – Aim: +7 to hit once per day
-  Duration: 18 seconds
+  Duration: 5 rounds
 
 THAC0: +3
 Damage: +3 (missile)
@@ -213,6 +213,7 @@ Combat abilities:
 - 10% chance to force target to save vs. Rod or die as if hit by Wail of the Banshee
 - 20% chance target must save vs. Rod at -4 or panic for 5 rounds
 - Deals 6 extra point of magic damage to panicked targets
+- These effects bypass Magic Resistance
 
 THAC0: +4
 Damage: +4

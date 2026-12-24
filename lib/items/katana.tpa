@@ -231,6 +231,7 @@ STATISTICS:
 Combat abilities:
 – Hit target must save vs. Rod or be stunned for 1 round
 – 20% chance of an extra 20 Electricity damage to hit target
+These abilities bypass Magic Resistance
 
 THAC0: +4
 Damage: 1d8+4 (slashing)

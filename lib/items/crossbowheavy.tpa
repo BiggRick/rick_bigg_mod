@@ -201,7 +201,7 @@ Equipped abilities:
 - Critical hit chance: +5% with this weapon 
 
 Combat abilities:
-- On a Critical hit opponent is knocked back and stunned for one round (Save vs. Wand at -4 negates)
+- On a Critical hit opponent is knocked back and stunned for one round (save vs. Wand at -4 negates, bypass Magic Resistance)
 
 THAC0: +3
 Damage: +7, +4 crushing damage

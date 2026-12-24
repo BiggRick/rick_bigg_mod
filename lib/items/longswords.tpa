@@ -136,7 +136,7 @@ Equipped abilities:
 - Magic Resistance: +10%
 
 Combat abilities:
-– Struck arcane spellcasters receive an extra 25% chance to Miscast Magic
+– Struck arcane spellcasters receive an extra 25% chance to Miscast Magic (bypass Magic Resistance)
 
 Charge abilities:
 - Deny Defenses once per day
@@ -275,7 +275,7 @@ Equipped abilities:
 - Armor Class vs. Missile: +3
 
 Charge abilities:
-- Charged Beam three times per day: 10d10 magical damage (Save vs. Rod at -4 for half)
+- Charged Beam three times per day: 10d10 magical damage (Save vs. Rod at -4 for half, bypass Magic Resistance)
 
 THAC0: +5
 Damage: 1d8+5, +5 extra vs. evil

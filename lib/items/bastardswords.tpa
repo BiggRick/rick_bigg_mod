@@ -282,7 +282,7 @@ Weight: 10"
 STATISTICS:
 
 Combat abilities:
-– 2 extra damage every round until 10 Hit Points of damage done
+– 2 extra damage every round until 10 Hit Points of damage done (bypass Magic Resistance)
 
 THAC0: +4
 Damage: 2d4+5 (slashing)
@@ -339,6 +339,7 @@ Combat abilities:
 71-86 Poison self (1 damage per second for twenty seconds)
 86-95 Paralyze self for 7 seconds (Save vs. Rod -4 negates)
 96-100 Petrify self (Save vs. Petrification at -4 negates)
+These abilities bypass Magic Resistance
 
 STATISTICS:
 
@@ -359,7 +360,7 @@ Weight: 6
 
 
 
-//ANGURVADAL +4 - valore 7500mo//
+//ANGURVADAL +3 - valore 7500mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/SW1H60.itm" "override"
 	SAY NAME1 "Bastard Sword"
 	SAY UNIDENTIFIED_DESC "Also known as the hand-and-a-half sword, the bastard sword derives its name from the fact that it is halfway between the two-handed sword and the long sword. The bastard sword has a double-edged blade and a long grip, which can accommodate both hands if preferred. The overall length of the bastard sword ranges between four feet and four feet ten inches.
@@ -376,15 +377,15 @@ Requires:
 
 Weight: 10"
 
-	SAY NAME2 "Angurvadal +4"
+	SAY NAME2 "Angurvadal +3"
 	SAY DESC "Angurvadal, often translated as the 'Stream of Anguish,' is a blade of ancient and terrible renown. While common legends speak of it as a noble heirloom of Northern heroes, those who have held the blade in the heat of battle know a darker truth. Etched within its heat-darkened steel are ancient runes that bind more than just solar fire; they act as a cage for the restless spirit of an ancient Black Dragon.	No one knows what would happen if the real power of this sword were unleashed.
 
 STATISTICS:
 
-THAC0: +4
-Damage: 2d4+5, +2 acid damage
+THAC0: +3
+Damage: 2d4+4, +2 acid damage
 Damage type: Slashing
-Speed Factor: 4
+Speed Factor: 5
 Proficiency Type: Bastard Sword
 Type: One-handed
 
@@ -466,7 +467,7 @@ Equipped abilities:
 - Critical hit chance: +5% with this weapon 
 
 Combat abilities:
-- On a critical hit deals 10 extra magical damage
+- On a critical hit deals 10 extra magical damage (bypass Magic Resistance)
 
 THAC0: +5
 Damage: 2d4+6

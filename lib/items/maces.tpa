@@ -38,7 +38,7 @@ Weight: 7"
 
 
 
-//MAULER'S ARM +2 - 4000mo//
+//MAULER'S ARM +2 - 5000mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/BLUN19.itm" "override"
 	SAY NAME1 "Mace"
 	SAY UNIDENTIFIED_DESC "The mace is a direct descendant of the basic club, being nothing more than a wooden shaft with a stone or iron head mounted on the end. The head design varies: Some are spiked, others flanged, and still others have pyramidal knobs.
@@ -219,10 +219,10 @@ Equipped abilities:
 – Immunity to Level Drain
 
 Combat abilities:
-– Undead must save vs. Death at -4 or be utterly destroyed (bypass MR)
+– Undead must save vs. Death at -4 or be utterly destroyed (bypass Magic Resistance)
 
 THAC0: +4
-Damage: 1d6+5, +10 magical damage extra vs. undead (bypass MR)
+Damage: 1d6+5, +10 magical damage extra vs. undead (bypass Magic Resistance)
 Damage type: Crushing
 Speed Factor: 2
 Proficiency Type: Mace
@@ -267,7 +267,7 @@ Weight: 1"
 
 
 
-//STORM STAR +4 - valore 8000mo//
+//STORM STAR +3 - valore 7000mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/BLUN28.itm" "override"
 	SAY NAME1 "Mace"
 	SAY UNIDENTIFIED_DESC "The mace is a direct descendant of the basic club, being nothing more than a wooden shaft with a stone or iron head mounted on the end. The head design varies: Some are spiked, others flanged, and still others have pyramidal knobs.
@@ -283,21 +283,21 @@ Requires:
 
 Weight: 10"
 
-	SAY NAME2 "Storm Star +4"
+	SAY NAME2 "Storm Star +3"
 	SAY DESC "The Storm Star is a weapon born of the tempest, forged in a place where the Elemental Plane of Air bleeds into the Material Plane. Legend has it that the first of these maces was gifted by Akadi, Queen of the Air, to a mortal champion who defended her shrines. The head of the mace is crafted from a strange, silver-blue alloy that crackles with spectacular arcs of lightning when wielded.
 
 STATISTICS:
 
-THAC0: +4
-Damage: 1d6+5, +2 electricity damage
+THAC0: +3
+Damage: 1d6+4, +2 electricity damage
 Damage type: Crushing
-Speed Factor: 2
+Speed Factor: 3
 Proficiency Type: Mace
 Type: One-handed
 Requires:
  11 Strength
 
-Weight: 5"
+Weight: 6"
 
 
 
@@ -331,7 +331,7 @@ Combat abilities:
 – 20% chance of casting Chain Lightning (at level 12) at the target with each successful attack
 
 THAC0: +5
-Damage: 1d6+6, +4 electricity damage
+Damage: 1d6+6, +4 electricity damage (bypass Magic Resistance)
 Damage type: Crushing
 Speed Factor: 1
 Proficiency Type: Mace

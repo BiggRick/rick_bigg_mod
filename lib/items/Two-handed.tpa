@@ -214,7 +214,7 @@ SAY NAME2 "Silver Sword +3"
 STATISTICS:
 
 Combat abilities:
-– 10% chance per hit that target must save vs. Death at -4 or die
+– 10% chance per hit that target must save vs. Death at -4 or die (bypass Magic Resistance)
 
 THAC0: +3
 Damage: 2d6+3 (slashing)
@@ -257,7 +257,7 @@ Equipped abilities:
 
 Combat abilities:
 - Extended range 3
-- Demons and Devils must save vs. Death at -4 or be utterly destroyed
+- Demons and Devils must save vs. Death at -4 or be utterly destroyed (bypass Magic Resistance)
 – While enraged, deals an extra 4d4 points of crushing damage at the target on a critical hit
 
 THAC0: +5
@@ -351,7 +351,7 @@ Weight: 7"
 
 
 
-//GRAM THE SWORD OF GRIEF +4 - only evil - 14000mo//
+//GRAM THE SWORD OF GRIEF +4 - only evil - 11000mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/SW2H17.itm" "override"
 	SAY NAME1 "Two-Handed Sword"
 	SAY UNIDENTIFIED_DESC "The two-handed sword is a derivative of the long sword. Weaponsmiths have always looked for ways to improve existing weapons. In an effort to improve the long sword, the blade was lengthened. Eventually, the handle had to be extended and two hands became necessary to properly swing the sword. The primary function of two-handed swords is cleaving mounted knights and breaking up pike formations.
@@ -373,7 +373,7 @@ SAY NAME2 "Gram the Sword of Grief +4"
 STATISTICS:
 
 Combat abilities:
-– Inflicts 10 points of bleeding damage per hit (two point per round)
+– 2 extra damage every round until 10 Hit Points of damage done (bypass Magic Resistance)
 
 THAC0: +4
 Damage: 2d6+4 (slashing)
@@ -417,8 +417,9 @@ Equipped abilities:
 - Protection from Good
 
 Combat abilities:
-– Inflicts 10 points of bleeding damage per hit (two point per round)
+– 2 extra damage every round until 10 Hit Points of damage done
 – 20% chance to drain 2 points of Strength from the target and transfer them to the wielder for 5 rounds
+These abilities bypass Magic Resistance
 
 THAC0: +5
 Damage: 2d6+5 (slashing)
@@ -477,7 +478,7 @@ Type: Two-handed
 Requires:
  15 Strength
 
-Weight: 7"
+Weight: 10"
 
 
 
@@ -531,7 +532,7 @@ Type: Two-handed
 Requires:
  15 Strength
 
-Weight: 6"
+Weight: 10"
 
 
 
@@ -560,7 +561,7 @@ Equipped abilities:
 – Immunity to confusion and all psionic attacks
 
 Combat abilities:
-– 10% chance per hit that target must save vs. Death at -4 or die
+– 10% chance per hit that target must save vs. Death at -4 or die (bypass Magic Resistance)
 - Slays Mind Flayers
 
 THAC0: +5
