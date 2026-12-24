@@ -1,0 +1,130 @@
+ACTION_CLEAR_ARRAY rbm_test_priest_spell_status
+COPY ~rick_bigg_mod/2da/spells_priest.2da~ ~weidu_external/rick_bigg_mod/workspace/rbm_test_spells_priest.2da~
+    READ_2DA_ENTRIES_NOW rbm_test_priest_spell_rows 3
+    FOR (row = 1; row < rbm_test_priest_spell_rows; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_test_priest_spell_rows row 0 spell
+        READ_2DA_ENTRY_FORMER rbm_test_priest_spell_rows row 2 status
+        TO_UPPER spell
+        INNER_ACTION BEGIN
+            OUTER_SPRINT $rbm_test_priest_spell_status(~%spell%~) ~%status%~
+        END
+    END
+BUT_ONLY
+
+ACTION_CLEAR_ARRAY rbm_test_priest_spell_ids_by_reference
+COPY_EXISTING ~spell.ids~ ~weidu_external/rick_bigg_mod/workspace/rbm_test_priest_spell.ids~
+    READ_2DA_ENTRIES_NOW rbm_test_priest_spell_ids 2
+    FOR (row = 1; row < rbm_test_priest_spell_ids; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_test_priest_spell_ids row 0 spell_number
+        READ_2DA_ENTRY_FORMER rbm_test_priest_spell_ids row 1 spell_ids_reference
+        INNER_ACTION BEGIN
+            OUTER_SPRINT $rbm_test_priest_spell_ids_by_reference(~%spell_ids_reference%~) ~%spell_number%~
+        END
+    END
+BUT_ONLY
+
+ACTION_PHP_EACH rbm_test_priest_spell_status AS spell => status BEGIN
+    ACTION_IF "%status%" STRING_COMPARE_CASE ~REMOVED~ &&
+        "%status%" STRING_COMPARE_CASE ~TBD~ BEGIN
+        OUTER_SPRINT spell_ids_reference $rbm_priest_spell_ids_by_resref(~%spell%~)
+        OUTER_PATCH_SAVE spell_ids_number ~%spell%~ BEGIN
+            REPLACE_TEXTUALLY ~^SPPR~ ~1~
+        END
+        ACTION_IF !VARIABLE_IS_SET $rbm_test_priest_spell_ids_by_reference(~%spell_ids_reference%~) BEGIN
+            FAIL ~Priest spell %spell% is missing %spell_ids_number% %spell_ids_reference% from spell.ids.~
+        END ELSE BEGIN
+            OUTER_SPRINT actual_priest_spell_number $rbm_test_priest_spell_ids_by_reference(~%spell_ids_reference%~)
+            ACTION_IF "%actual_priest_spell_number%" STRING_COMPARE_CASE "%spell_ids_number%" BEGIN
+                FAIL ~Priest spell %spell% has spell ID %actual_priest_spell_number%; expected %spell_ids_number%.~
+            END
+        END
+    END
+END
+
+ACTION_PHP_EACH rbm_test_priest_spell_status AS spell => status BEGIN
+    ACTION_IF VARIABLE_IS_SET $rbm_arcane_scroll_item_by_spell(~%spell%~) BEGIN
+        FAIL ~Priest spell %spell% was registered as an arcane scroll.~
+    END
+END
+
+ACTION_CLEAR_ARRAY rbm_test_priest_scroll_replacement_by_item
+COPY ~weidu_external/rick_bigg_mod/workspace/2da/items_overwrite.2da~ ~weidu_external/rick_bigg_mod/workspace/rbm_test_priest_items_overwrite.2da~
+    READ_2DA_ENTRIES_NOW rbm_test_priest_items_overwrite_rows 3
+    FOR (row = 1; row < rbm_test_priest_items_overwrite_rows; row += 1) BEGIN
+        READ_2DA_ENTRY_FORMER rbm_test_priest_items_overwrite_rows row 0 new_item
+        READ_2DA_ENTRY_FORMER rbm_test_priest_items_overwrite_rows row 1 old_item
+        INNER_ACTION BEGIN
+            OUTER_SPRINT $rbm_test_priest_scroll_replacement_by_item(~%old_item%~) ~%new_item%~
+        END
+    END
+BUT_ONLY
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+    PATCH_IF BUFFER_LENGTH > 0x71 BEGIN
+        READ_SHORT 0x1c item_type
+        PATCH_IF item_type = 11 BEGIN
+            READ_LONG 0x64 ability_offset
+            READ_SHORT 0x68 ability_count
+            READ_LONG 0x6a effects_offset
+            SET found_priest_cast_spell = 0
+            SET found_priest_learn_effect = 0
+            SPRINT priest_spell_resref ~~
+
+            PATCH_IF ability_count > 0 && ability_offset >= 0x72 && ability_offset + ability_count * 0x38 <= BUFFER_LENGTH BEGIN
+                FOR (ability = 0; ability < ability_count; ability += 1) BEGIN
+                    SET ability_offset_current = ability_offset + ability * 0x38
+                    READ_SHORT ability_offset_current + 0x20 first_effect
+                    READ_SHORT ability_offset_current + 0x22 effect_count
+
+                    FOR (effect = 0; effect < effect_count; effect += 1) BEGIN
+                        SET effect_offset = effects_offset + (first_effect + effect) * 0x30
+                        PATCH_IF effects_offset >= 0x72 && effect_offset + 0x1c <= BUFFER_LENGTH BEGIN
+                            READ_SHORT effect_offset opcode
+                            PATCH_IF opcode = 146 || opcode = 148 || opcode = 147 BEGIN
+                                READ_ASCII effect_offset + 0x14 spell_resref (8) NULL
+                                TO_UPPER spell_resref
+                                PATCH_IF VARIABLE_IS_SET $rbm_test_priest_spell_status(~%spell_resref%~) BEGIN
+                                    PATCH_IF opcode = 147 BEGIN
+                                        SET found_priest_learn_effect = 1
+                                    END ELSE BEGIN
+                                        PATCH_IF found_priest_cast_spell &&
+                                            "%priest_spell_resref%" STRING_COMPARE_CASE "%spell_resref%" BEGIN
+                                            PATCH_FAIL ~Scroll %SOURCE_RES% casts multiple priest spells.~
+                                        END
+                                        SPRINT priest_spell_resref ~%spell_resref%~
+                                        SET found_priest_cast_spell = 1
+                                    END
+                                END
+                            END
+                        END
+                    END
+                END
+            END
+
+            PATCH_IF found_priest_learn_effect BEGIN
+                PATCH_FAIL ~Priest scroll %SOURCE_RES% contains a learn-spell effect (opcode 147).~
+            END
+
+            PATCH_IF found_priest_cast_spell BEGIN
+                SPRINT item_resref ~%SOURCE_RES%~
+                TO_UPPER item_resref
+                INNER_ACTION BEGIN
+                    COPY_EXISTING ~%priest_spell_resref%.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbm_test_priest_spell.SPL~
+                        READ_LONG 0x34 priest_spell_level
+                        INNER_ACTION BEGIN
+                            OUTER_SPRINT expected_replacement ~DWRNSCR%priest_spell_level%~
+                        END
+                    BUT_ONLY
+                    ACTION_IF !VARIABLE_IS_SET $rbm_test_priest_scroll_replacement_by_item(~%item_resref%~) BEGIN
+                        FAIL ~Priest scroll %item_resref% casting %priest_spell_resref% has no items_overwrite.2da replacement.~
+                    END ELSE BEGIN
+                        OUTER_SPRINT actual_replacement $rbm_test_priest_scroll_replacement_by_item(~%item_resref%~)
+                        ACTION_IF "%actual_replacement%" STRING_COMPARE_CASE "%expected_replacement%" BEGIN
+                            FAIL ~Priest scroll %item_resref% maps to %actual_replacement%; expected %expected_replacement%.~
+                        END
+                    END
+                END
+            END
+        END
+    END
+BUT_ONLY

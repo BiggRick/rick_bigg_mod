@@ -10198,7 +10198,7 @@ LAUNCH_PATCH_FUNCTION remove_bg2_cre_proficency
 	REMOVE_CRE_ITEM "chan04"
 	REMOVE_CRE_ITEM "shld03a"
 	ADD_CRE_ITEM "plat01" #1 #0 #0 ~NONE~ ~ARMOR~ 
-	ADD_CRE_ITEM "shld05a" #1 #0 #0 ~NONE~ ~SHIELD~~ 
+	ADD_CRE_ITEM "shld05a" #1 #0 #0 ~NONE~ ~SHIELD~
 	ADD_CRE_ITEM "helm11" #1 #0 #0 ~NONE~ ~HELMET~
 	ADD_CRE_ITEM "potn08" #1 #1 #1 "IDENTIFIED" "INV"	
 	
