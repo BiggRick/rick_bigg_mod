@@ -165,9 +165,10 @@ Weight: 3"
 STATISTICS:
 
 Combat abilities:
-- Hit arcane casters:
-  Receive an extra 25% chance to Miscast Magic
-  Forget one spell (highest level first)
+
+Arcane Denial:
+-  Struck arcane casters suffer an extra 25% chance to Miscast Magic and forget one spell (highest level first)
+-  These abilities bypass Magic Resistance
 
 THAC0: +3
 Damage: +2
@@ -207,7 +208,7 @@ Equipped abilities:
 - 1/2 extra attack per round
 
 THAC0: +4
-Damage: +3, +3 electricity damage
+Damage: +3, +3 electricity damage (bypass Magic Resistance)
 Damage Type: Missile
 Speed Factor: 4
 Proficiency Type: Longbow
@@ -280,10 +281,10 @@ This weapon was further enhanced with the legendary Bowstring of Gond to grant t
 STATISTICS:
 
 Equipped abilities:
-- Free Action to wielder
+- Free Action 
 
 Combat abilities:
-- Struck target must save vs. Polymorph at -4 or be slowed for 5 rounds
+- Struck target must save vs. Polymorph at -4 or be slowed for 5 rounds (bypass Magic Resistance)
 
 THAC0: +4
 Damage: +3

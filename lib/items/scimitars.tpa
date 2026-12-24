@@ -172,7 +172,7 @@ Equipped abilities:
 – Fire Resistance: +50%
 
 THAC0: +3
-Damage: 2d4+3, +2d10 against cold damage against fire creatures
+Damage: 2d4+3, +2d10 against cold damage against fire creatures (bypass Magic Resistance)
 Damage Type: slashing
 Speed Factor: 3
 Proficiency Type: Scimitar/Wakizashi/Ninjatō
@@ -245,7 +245,7 @@ Weight: 4"
 STATISTICS:
 
 Combat abilities:
-- 30% chance that the target receive a cumulative 1 point penalty to their THAC0 for 4 rounds
+- 30% chance that the target receive a cumulative 1 point penalty to their THAC0 for 4 rounds (bypass Magic Resistance)
 
 THAC0: +4
 Damage: 2d4+4 (slashing)
@@ -345,7 +345,7 @@ Combat abilities:
 – Each hit makes the target receive a non-cumulative 20% penality to their Slashing Resistance and Cold Resistance for 2 rounds
 
 THAC0: +5
-Damage: 2d4+5, +4 cold damage
+Damage: 2d4+5, +4 cold damage (bypass Magic Resistance)
 Damage type: Slashing
 Speed Factor: 1
 Proficiency Type: Scimitar/Wakizashi/Ninjatō

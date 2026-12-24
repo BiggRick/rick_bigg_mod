@@ -133,7 +133,7 @@ Weight: 12"
 STATISTICS:
 
 Combat abilities:
-- Each hit makes the target receive a cumulative 1 point penalty to their AC for 4 rounds
+- Each hit makes the target receive a cumulative 1 point penalty to their AC for 4 rounds (bypass Magic Resistance)
 
 THAC0: +4
 Damage: 1d8+5 (crushing or piercing)
@@ -172,7 +172,7 @@ Equipped abilities:
 – Fire Resistance: +40%
 
 THAC0: +5
-Damage: 1d8+6, +8 cold damage
+Damage: 1d8+6, +8 cold damage (bypass Magic Resistance)
 Damage type: Crushing or Piercing
 Speed Factor: 2
 Proficiency Type: Flail/Morning Star

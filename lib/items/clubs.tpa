@@ -130,7 +130,7 @@ Weight: 3"
 STATISTICS:
 
 Combat abilities:
-– Hit target must save vs. Poison or take 5 Hit Points of poison damage
+– Hit target must save vs. Poison at -2 or take 5 Hit Points of poison damage
 
 THAC0: +3
 Damage: 1d6+3 (crushing)
@@ -291,11 +291,11 @@ Equipped abilities:
 – Fire Resistance: +40%
 
 Combat abilities:
-– 30% chance per hit target will take an additional 10 points of fire damage
+– 30% chance per hit target will take an additional 10 points of fire damage (bypass Magic Resistance)
 – 5% chance per hit a 15-ft. radius fireball will automatically detonate 10d6 fire damage, save vs. Rod for half)
 
 THAC0: +5
-Damage: 1d6+5, +5 fire damage
+Damage: 1d6+5, +5 fire damage (bypass Magic Resistance)
 Damage type: Crushing
 Speed Factor: 1
 Proficiency Type: Club

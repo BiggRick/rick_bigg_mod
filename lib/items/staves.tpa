@@ -108,74 +108,6 @@ Weight: 4"
 
 
 
-//STAFF SPEAR +2 - 3500mo//
-COPY "weidu_external/rick_bigg_mod/workspace/items/STAF07.itm" "override"
-	SAY NAME1 "Staff"
-	SAY UNIDENTIFIED_DESC "The simplest and humblest of staff weapons, the quarterstaff is a length of wood ranging six to nine feet in length. High-quality quarterstaves are made of stout oak and are shod with metal at both ends. The quarterstaff must be wielded with both hands.
-
-STATISTICS:
-
-Damage: 1d6 (crushing)
-Speed Factor: 4
-Proficiency Type: Quarterstaff
-Type: Two-handed
-Requires:
- 5 Strength
-
-Weight: 4"
-
-	SAY NAME2 "Staff Spear +2"
-	SAY DESC "When this seemingly ordinary quarterstaff is examined magically, it has an aura of alteration. Upon command, a long sharp spear blade will shoot forth from its upper end, making the staff into a spear. Likely made by a wizard or priest hoping to increase their melee abilities, it is usable by anybody capable of handling a staff.
-
-STATISTICS:
-
-THAC0: +2
-Damage: 1d8+2 (piercing)
-Speed Factor: 4
-Proficiency Type: Quarterstaff
-Type: Two-handed
-Requires:
- 5 Strength
-"
-
-
-
-
-//STAFF MACE +2 - 3500mo//
-COPY "weidu_external/rick_bigg_mod/workspace/items/STAF06.itm" "override"
-	SAY NAME1 "Staff"
-	SAY UNIDENTIFIED_DESC "The simplest and humblest of staff weapons, the quarterstaff is a length of wood ranging six to nine feet in length. High-quality quarterstaves are made of stout oak and are shod with metal at both ends. The quarterstaff must be wielded with both hands.
-
-STATISTICS:
-
-Damage: 1d6 (crushing)
-Speed Factor: 4
-Proficiency Type: Quarterstaff
-Type: Two-handed
-Requires:
- 5 Strength
-
-Weight: 4"
-
-	SAY NAME2 "Staff Mace +2"
-	SAY DESC "This weapon appears to be a normal large walking staff, but it has a faint aura of alteration magic. Uttering the command word causes the staff to assume the attributes of a mace, allowing it to be wielded with one hand. This was likely designed for Clerics or Druids, though that does not preclude use by most others.
-
-STATISTICS:
-
-THAC0: +2
-Damage: 2d4+2 (crushing)
-Speed Factor: 2
-Proficiency Type: Quarterstaff
-Type: One-handed
-Requires:
- 5 Strength
-
-Weight: 4
-"
-
-
-
-
 //ROD OF SMITING +3 - 7500mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/RODS04.itm" "override"
 	SAY NAME1 "Staff"
@@ -205,6 +137,89 @@ Weight: 3
 
 
 
+//MARTIAL STAFF +3 - 5000mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/TB#STAFM.itm" "override"
+	SAY NAME1 "Staff"
+	SAY UNIDENTIFIED_DESC "The simplest and humblest of staff weapons, the quarterstaff is a length of wood ranging six to nine feet in length. High-quality quarterstaves are made of stout oak and are shod with metal at both ends. The quarterstaff must be wielded with both hands.
+
+STATISTICS:
+
+Damage: 1d6 (crushing)
+Speed Factor: 4
+Proficiency Type: Quarterstaff
+Type: Two-handed
+Requires:
+ 5 Strength
+
+Weight: 4"
+
+	SAY NAME2 "Martial Staff +3"
+	SAY DESC "Hailing from the distant eastern lands of Kara-Tur, where the quarterstaff is revered as a master's weapon, these balanced staves are crafted from fire-hardened bamboo and capped with steel. Subtle enchantments woven into their core guide the wielder's strikes toward vital weak points, turning a deceptively simple tool into a lethal martial instrument.
+
+STATISTICS:
+
+Equipped abilities:
+– Critical hit chance: +5% with this weapon 
+
+THAC0: +3
+Damage: 1d6+3 (crushing)
+Speed Factor: 1
+Proficiency Type: Quarterstaff
+Type: Two-handed
+Requires:
+ 5 Strength
+
+Weight: 3
+"
+
+
+
+
+
+//STAFF OF CURING +2 - solo chierici - 6500mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/STAF10.itm" "override"
+	SAY NAME1 "Staff"
+	SAY UNIDENTIFIED_DESC "The simplest and humblest of staff weapons, the quarterstaff is a length of wood ranging six to nine feet in length. High-quality quarterstaves are made of stout oak and are shod with metal at both ends. The quarterstaff must be wielded with both hands.
+
+STATISTICS:
+
+Damage: 1d6 (crushing)
+Speed Factor: 4
+Proficiency Type: Quarterstaff
+Type: Two-handed
+Requires:
+ 5 Strength
+
+Weight: 4"
+
+	SAY NAME2 "Staff of Curing +2"
+	SAY DESC "These relics are consecrated within ancient temples during times of great trouble, entrusted to devoted servants of the faith who tend the wounded, diseased, and poisoned. Its soothing magic responds solely to the touch of those ordained in the sacred mysteries, and even in their hands, the enchantment is fleeting. It must be used with all due care.
+
+STATISTICS:
+
+Equipped abilities:
+– Armor Class: +2
+
+Charge abilities:
+– Cure
+  Special: Heals 3d6+3 Hit Points and cures disease and poison
+  Range: Touch
+  Area of Effect: 1 creature
+
+THAC0: +2
+Damage: 1d6+2 (crushing)
+Speed Factor: 2
+Proficiency Type: Quarterstaff
+Type: Two-handed
+Requires:
+ 5 Strength
+
+Weight: 4
+"
+
+
+
+
 
 
 //STAFF OF THUNDER AND LIGHTNING +2 - solo druidi - 6000mo//
@@ -223,22 +238,17 @@ Requires:
 
 Weight: 4"
 
-	SAY NAME2 "Staff of Thunder and Lighning +2"
+	SAY NAME2 "Staff of Thunder and Lightning +2"
 	SAY DESC "There are stories that tell of these staves sprouting in the growth around druid groves when the forest is threatened. Fanciful tales, but truth or not, this staff is a powerful tool. It draws energy from storms, and there is a chance that any blow might trigger a thunderclap that knocks enemies down. It casts Lightning Bolt, and if circumstances warrant it, it can summon a lightning storm to blast enemies to dust. Some abilities are limited by charges.
 
 STATISTICS:
 
-Cast Lightning Bolt once per day
-  Damage: 10d6 Electricity (Save vs. Spell at -4 for half)
-  Area of Effect: Path of bolt
-  Range: 25 ft.
-
 Cast Call Lightning once per day
-  Damage: 6d6 Electricity per strike (Save vs. Breath at -2 for half), three strikes
+  Damage: 6d6 Electricity per strike (Save vs. Breath at -2 for half), three times strikes
   Range: 80 ft.
   
 Combat abilities:
-– Thunderclap: 20% chance of stunning hit target for 2 rounds (save vs. Rod negates)
+– Thunderclap: 20% chance of stunning hit target for 2 rounds (save vs. Staff negates)
 
 THAC0: +2
 Damage: 1d6+2 (crushing)
@@ -312,16 +322,16 @@ Equipped abilities:
 - +30% Electricity resistance
 
 Combat abilities:
-– Struck air elementals save vs. Spell or be destroyed
+– Struck air elementals save vs. Staff or be destroyed
 
 Charge abilities:
 – Summon 8-HD Lesser Air Elemental once per day
   Range: 20 ft.
   Duration: 1 hour
 
-– Sleep Cloud (Save vs. Death negates) once per day
+– Sleep Cloud (save vs. Staff at -2 negates) once per day
   Range: 40 ft.
-  Duration: 3 rounds
+  Duration: 5 rounds
 
 THAC0: +3
 Damage: 1d6+3 (crushing)
@@ -363,7 +373,7 @@ Equipped abilities:
 - +2 AC vs Slashing, Piercing and Missile
 
 Combat abilities:
-– Struck earth elementals must save vs Spell or be destroyed
+– Struck earth elementals must save vs. Staff or be destroyed
 
 Charge abilities:
 – Summon 8-HD Lesser Earth Elemental once per day
@@ -415,7 +425,7 @@ Equipped abilities:
 - +10% Magic Resistance
 
 Combat abilities:
-– Struck water elementals must save vs Spell or be destroyed
+– Struck water elementals must save vs. Staff or be destroyed
 
 Charge abilities:
 – Summon 8-HD Lesser Water Elemental once per day
@@ -464,17 +474,17 @@ Equipped abilities:
 - +30% Fire resistance
 
 Combat abilities:
-– Struck fire elementals must save vs. Spell or be destroyed
+– Struck fire elementals must save vs. Staff or be destroyed
 
 Charge abilities:
 – Summon 8-HD Lesser Fire Elemental once per day
   Range: 20 ft.
   Duration: 1 hour
 
-– Fireshield (Red) once per day
-  Fire Resistance: +50%
-  Special: Any who strike the user within a 5-ft. radius suffers 1d8+2 fire damage
-  Duration: 13 rounds
+– Fireshield once per day
+  Cold Resistance: +50%
+  Special: Any who strike the user within a 5-ft. radius suffers 1d6+10 fire damage (save vs. Breath at -2 for half)
+  Duration: 3 turns
   Area of Effect: The user
 
 THAC0: +3
@@ -492,7 +502,7 @@ Weight: 2
 
 
 
-//STAFF OF COMMAND +3 - 10000mo//
+//STAFF OF COMMAND +3 - solo maghi, chierici, druidi e bardi - 10000mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/STAF09.itm" "override"
 	SAY NAME1 "Staff"
 	SAY UNIDENTIFIED_DESC "The simplest and humblest of staff weapons, the quarterstaff is a length of wood ranging six to nine feet in length. High-quality quarterstaves are made of stout oak and are shod with metal at both ends. The quarterstaff must be wielded with both hands.
@@ -517,9 +527,9 @@ Equipped abilities:
 - Charisma: +1
 
 Charge abilities:
-– Domination (save vs. Rod -4 negates) three times per day
-  Range: 40 ft.
-  Duration: 12 hours
+– Domination (save vs. Staff -4 negates) three times per day
+  Range: Long
+  Duration: 5 turns
   Area of Effect: 1 creature
 
 THAC0: +3
@@ -557,7 +567,7 @@ Weight: 4"
 STATISTICS:
 
 Combat abilities:
-– Poison opponents with every successful attack. The poison lasts for 1 rounds and does 3 HP of damage/second (Save vs. Death at -4 negates)
+– Poison opponents with every successful attack. The poison lasts for 1 rounds and does 3 HP of damage/second (Save vs. Death at -4 negates, bypass Magic Resistance)
 
 THAC0: +4
 Damage: 1d6+4 (crushing)
@@ -599,7 +609,7 @@ Equipped abilities:
 - Magic Resistance: +10%
 
 Combat abilities:
-- Struck Humans must save vs Death or be killed
+- Struck Humans must save vs. Death or be killed (bypass Magic Resistance)
 
 THAC0: +4
 Damage: 1d6+4 (crushing)
@@ -649,7 +659,7 @@ Charge abilities:
 – Entangle at will
 
 Combat abilities:
-- Target is entangled (save vs Paralysis -4)
+- Target is entangled (save vs. Paralysis -4)
 
 THAC0: +5
 Damage: 1d6+5 (crushing)
@@ -683,7 +693,9 @@ Requires:
 Weight: 4"
 
 	SAY NAME2 "Staff of the Magi +5"
-	SAY DESC "
+	SAY DESC "They say Archmage Vaelen grew tired of dueling men who still remembered how to cast. During the Night of Shattered Towers, he stood alone upon the obsidian bridge of Myth Drannor, waiting for his fiercest rivals to unleash their finest ninth-circle horrors. Instead of raising a shield, Vaelen drove this silver-veined stave into the stone—and tore the knowledge of the Art straight from their skulls.
+	
+By dawn, his enemies were found wandering the ash, weeping because they could no longer recall the words for fire, fear, or their own names. Vaelen vanished shortly after, leaving only his stave behind, still humming with the stolen mastery of greater men.
 
 STATISTICS:
 
@@ -695,9 +707,10 @@ Equipped abilities:
 
 Charge abilities:
 – Cognitive Void once per day 
-  Damage: 6d6 (magical), bypasses all protections
+  Damage: 6d6 (magical, bypass Magic Resistance and all protections)
   Target forgets two ninth level spells (or lower) and suffers a -4 penalty to caster level for 5 rounds
-  Range: 40 ft.
+  Range: Long
+  Area: 5 ft.
   
 THAC0: +5
 Damage: 1d6+5, no Strength bonus
@@ -739,7 +752,7 @@ Weight: 4"
 STATISTICS:
 
 Combat abilities: 
-– 10% chance opponent is knocked back and stunned (save vs. Rod at -4 negates)
+– 10% chance opponent is knocked back and stunned (save vs. Staff at -4 negates, bypass Magic Resistance)
 
 THAC0: +4
 Damage: 1d6+9
@@ -758,7 +771,7 @@ Weight: 3
 
 
 
-//STAFF OF THE RAM +6 - 20000mo//
+//STAFF OF THE RAM +5 - 18000mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/STAF22.itm" "override"
 	SAY NAME1 "Staff"
 	SAY UNIDENTIFIED_DESC "The simplest and humblest of staff weapons, the quarterstaff is a length of wood ranging six to nine feet in length. High-quality quarterstaves are made of stout oak and are shod with metal at both ends. The quarterstaff must be wielded with both hands.
@@ -786,7 +799,8 @@ Equipped abilities:
 
 Combat abilities:
 – Deals extra 10 points of piercing damage on a critical hit
-– 10% chance opponent is knocked back and stunned (no save)
+– 10% chance opponent is knocked back and stunned
+These abilities bypass Magic Resistance
 
 THAC0: +5
 Damage: 1d6+10

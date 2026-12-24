@@ -166,7 +166,7 @@ Weight: 1"
 STATISTICS:
 
 Combat abilities:
-– Target must save vs. Poison (-2 penalty) or suffer 2 points of damage per second for 10 seconds
+– Target must save vs. Poison (-2 penalty) or suffer 2 points of damage per second for 10 seconds (bypass Magic Resistance)
 
 THAC0: +3
 Damage: 1d4+3 (piercing)
@@ -249,8 +249,9 @@ STATISTICS:
 Combat abilities:
 – Deals an extra 4d4 cold damage to fire elementals
 – Deals an extra 4d4 fire damage to water elementals
-– Deals an extra 4d4 acid damage to earth elementals
-– Deals an extra 4d4 Electricity damage to air elementals
+– Deals an extra 4d4 acid damage to air elementals
+– Deals an extra 4d4 electricity damage to earth elementals
+These abilities bypass Magic Resistance
 
 THAC0: +3
 Damage: 1d4+3, +2 fire, cold, Electricity and acid damage (random)
@@ -347,7 +348,7 @@ Weight: 1"
 
 
 
-//DAGGER OF THE STAR +4 - 6000mo/
+//DAGGER OF THE STAR +3 - 5000mo/
 COPY "weidu_external/rick_bigg_mod/workspace/items/DAGG21.itm" "override"
 	SAY NAME1 "Dagger"
 	SAY UNIDENTIFIED_DESC "The typical dagger has a pointed, usually double-edged blade, as opposed to a knife, which has a single edge and is a bit shorter.
@@ -364,13 +365,13 @@ Requires:
 Weight: 1"
 
 
-	SAY NAME2 "Dagger of the Star +4"
+	SAY NAME2 "Dagger of the Star +3"
 	SAY DESC "Forged from a fallen meteor that streaked across the Amnian sky, this blade does not merely reflect the light of the stars—it drinks it. Once a simple curiosity of starlight, your modifications have awakened the dormant celestial power within the metal. Furthermore, the dagger acts as a lightning rod for hostile sorcery, grounding harmful spells before they can touch the wielder, while lashing out with a searing brilliance that burns the flesh with pure magical force.
 
 STATISTICS:
    
-THAC0: +4
-Damage: 1d4+4, +2 magical damage
+THAC0: +3
+Damage: 1d4+3, +2 magical damage
 Damage type: Piercing
 Speed Factor: 0
 Proficiency Type: Dagger
@@ -408,9 +409,10 @@ STATISTICS:
 Combat abilities:
 - Each hit makes the target receive a cumulative 10% point penalty to their Magic Resistance for 4 rounds
 - Each hit makes the target receive a cumulative 1 point penalty to their Saving Throws for 4 rounds
+These abilities bypass Magic Resistance
 
 THAC0: +5
-Damage: 1d4+5, +4 magical damage
+Damage: 1d4+5, +4 magical damage (bypass Magic Resistance)
 Damage type: Piercing
 Speed Factor: 0
 Proficiency Type: Dagger

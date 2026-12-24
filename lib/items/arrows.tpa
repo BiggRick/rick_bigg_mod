@@ -1,4 +1,173 @@
-//ARROW OF BITING//
+//ARROW +1 - valore 10mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/AROW02.itm" "override"
+	SAY NAME1 "Arrow"
+	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
+
+STATISTICS:
+
+Damage: 1d6 (missile)
+Launcher: Bow
+
+Weight: 0"
+
+
+	SAY NAME2 "Arrow +1"
+	SAY DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long. This special arrow is enchanted, allowing it to strike its target more accurately and deal greater damage.
+
+STATISTICS:
+
+THAC0: +1
+Damage: 1d6+1 (missile)
+Launcher: Bow
+
+Weight: 0" 
+
+
+
+
+
+
+//ARROW +2 - valore 20mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/AROW11.itm" "override"
+	SAY NAME1 "Arrow"
+	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
+
+STATISTICS:
+
+Damage: 1d6 (missile)
+Launcher: Bow
+
+Weight: 0"
+
+
+	SAY NAME2 "Arrow +2"
+	SAY DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long. This special arrow is enchanted, allowing it to strike its target more accurately and deal greater damage.
+
+STATISTICS:
+
+THAC0: +2
+Damage: 1d6+2 (missile)
+Launcher: Bow
+
+Weight: 0" 
+
+
+
+
+//ARROW +3 - valore 50mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/AROW15.itm" "override"
+	SAY NAME1 "Arrow"
+	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
+
+STATISTICS:
+
+Damage: 1d6 (missile)
+Launcher: Bow
+
+Weight: 0"
+
+
+	SAY NAME2 "Arrow +3"
+	SAY DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long. This special arrow is enchanted, allowing it to strike its target more accurately and deal greater damage.
+
+STATISTICS:
+
+THAC0: +3
+Damage: 1d6+3 (missile)
+Launcher: Bow
+
+Weight: 0" 
+
+
+
+
+//ARROW OF FIRE - valore 30mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/AROW08.itm" "override"
+	SAY NAME1 "Arrow"
+	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
+
+STATISTICS:
+
+Damage: 1d6 (missile)
+Launcher: Bow
+
+Weight: 0"
+
+
+	SAY NAME2 "Arrow of Fire"
+	SAY DESC "This is a magical arrow that will burst into flames as it is fired at an enemy. The effect is similar to an arrow doused in oil and set to flame.
+
+STATISTICS:
+
+THAC0: +1
+Damage: 1d6+1, +1d6 fire damage (save vs. Wand for half)
+Damage type: Missile
+Launcher: Bow
+
+Weight: 0" 
+
+
+
+
+//ARROW OF ACID - valore 30mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/AROW04.itm" "override"
+	SAY NAME1 "Arrow"
+	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
+
+STATISTICS:
+
+Damage: 1d6 (missile)
+Launcher: Bow
+
+Weight: 0"
+
+
+	SAY NAME2 "Arrow of Acid"
+	SAY DESC "This arrow is coated in acid. When it strikes an enemy, it not only pierces flesh but also eats it away, enlarging and deepening the wound.
+
+STATISTICS:
+
+THAC0: +1
+Damage: 1d6+1, +1d6 acid damage (save vs. Wand for half)
+Damage type: Missile
+Launcher: Bow
+
+Weight: 0" 
+
+
+
+
+//ARROW OF ICE - valore 30mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/AROW09.itm" "override"
+	SAY NAME1 "Arrow"
+	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
+
+STATISTICS:
+
+Damage: 1d6 (missile)
+Launcher: Bow
+
+Weight: 0"
+
+
+	SAY NAME2 "Arrow of Ice"
+	SAY DESC "This arrow is magically enhanced so as to burst into a rolling ball of ice and cold when fired. When the arrow strikes its victim, a shock of cold will travel through its body, both burning and numbing to the very core.
+
+STATISTICS:
+
+THAC0: +1
+Damage: 1d6+1, +1d6 cold damage (save vs. Wand for half)
+Damage type: Missile
+Launcher: Bow
+
+Weight: 0" 
+
+
+
+
+
+
+//ARROW OF BITING - valore 50mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/AROW05.itm" "override"
 	SAY NAME1 "Arrow"
 	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
@@ -27,8 +196,8 @@ Weight: 0"
 
 
 
-//ARROW OF BITING//
-COPY "weidu_external/rick_bigg_mod/workspace/items/AROW12.itm" "override"
+//ARROW OF PIERCING - valore 50mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/AROW10.itm" "override"
 	SAY NAME1 "Arrow"
 	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
 
@@ -40,51 +209,17 @@ Launcher: Bow
 Weight: 0"
 
 
-	SAY NAME2 "Arrow of Biting"
-	SAY DESC "The Arrow of Biting was designed as a deadly compliment to the archer. Poison smeared on the barbed arrowhead infiltrates the bloodstream of its victims, causing agony and often death.
+	SAY NAME2 "Arrow of Piercing"
+	SAY DESC "This arrow is long and thin, imbued with magical properties that allow it to push itself through armor, striking out towards the heart of the victim.
 
 STATISTICS:
 
-Combat abilities:
-– Target must save vs. Death or take 30 points of poison damage in 15 seconds
-
-Damage: 1d6 (missile)
-Launcher: Bow
-
-Weight: 0" 
-
-
-
-
-
-//ARROW OF ACID//
-COPY "weidu_external/rick_bigg_mod/workspace/items/AROW04.itm" "override"
-	SAY NAME1 "Arrow"
-	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
-
-STATISTICS:
-
-Damage: 1d6 (missile)
-Launcher: Bow
-
-Weight: 0"
-
-
-	SAY NAME2 "Arrow of Acid"
-	SAY DESC "This enchanted arrow coated in acid. When it strikes an enemy, it not only pierces flesh but also eats it away, enlarging and deepening the wound.
-
-STATISTICS:
-
-Damage: 1d6, +1d6 acid damage
+THAC0: +4
+Damage: 1d6+1, +6 piercing damage (save vs. Death for none)
 Damage type: Missile
 Launcher: Bow
 
 Weight: 0" 
-
-
-
-
-
 
 
 
@@ -107,7 +242,7 @@ Weight: 0"
 
 STATISTICS:
 
-Damage: 0d6, 3d6 explosion upon impact
+Damage: 3d6 explosion upon impact
 Damage type: Missile
 Launcher: Bow
 
@@ -140,90 +275,3 @@ Damage type: Missile
 Launcher: Bow
 
 Weight: 0" 
-
-
-
-
-//ARROW OF FIRE//
-COPY "weidu_external/rick_bigg_mod/workspace/items/AROW08.itm" "override"
-	SAY NAME1 "Arrow"
-	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
-
-STATISTICS:
-
-Damage: 1d6 (missile)
-Launcher: Bow
-
-Weight: 0"
-
-
-	SAY NAME2 "Arrow of Fire"
-	SAY DESC "This is a magical arrow that will burst into flames as it is fired at an enemy. The effect is similar to an arrow doused in oil and set to flame.
-
-STATISTICS:
-
-Damage: 1d6, +1d6 fire damage
-Damage type: Missile
-Launcher: Bow
-
-Weight: 0" 
-
-
-
-
-
-
-
-//ARROW OF FIRE//
-COPY "weidu_external/rick_bigg_mod/workspace/items/AROWKC.itm" "override"
-	SAY NAME1 "Arrow"
-	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
-
-STATISTICS:
-
-Damage: 1d6 (missile)
-Launcher: Bow
-
-Weight: 0"
-
-
-	SAY NAME2 "Arrow of Fire"
-	SAY DESC "This is a magical arrow that will burst into flames as it is fired at an enemy. The effect is similar to an arrow doused in oil and set to flame.
-
-STATISTICS:
-
-Damage: 1d6, +1d6 fire damage
-Damage type: Missile
-Launcher: Bow
-
-Weight: 0" 
-
-
-
-
-
-//ARROW OF ICE//
-COPY "weidu_external/rick_bigg_mod/workspace/items/AROW09.itm" "override"
-	SAY NAME1 "Arrow"
-	SAY UNIDENTIFIED_DESC "The flight arrow, as its name implies, is built for distance. These are lightweight arrows and are often used for hunting. Most of these arrows are made of ash or birch and are thirty to forty inches long.
-
-STATISTICS:
-
-Damage: 1d6 (missile)
-Launcher: Bow
-
-Weight: 0"
-
-
-	SAY NAME2 "Arrow of Ice"
-	SAY DESC "This arrow is magically enhanced so as to burst into a rolling ball of ice and cold when fired. When the arrow strikes its victim, a shock of cold will travel through its body, both burning and numbing to the very core.
-
-STATISTICS:
-
-Damage: 1d6, +1d8 cold damage
-Damage type: Missile
-Launcher: Bow
-
-Weight: 0" 
-
-

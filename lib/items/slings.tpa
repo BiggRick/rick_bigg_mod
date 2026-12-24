@@ -186,12 +186,12 @@ Requires:
 Weight: 0"
 
 SAY NAME2 "Rainbow Sling +3"
-	SAY DESC "Crafted in ancient Cormanthyr, this elegant weapon is woven from enchanted starlight and rare Moonwood. During the tragic fall of Myth Drannor, its elven bearer sacrificed his life force to infuse the sling with elemental power, ensuring it would never serve evil. When fired, the sling transforms ordinary bullets into streaks of iridescent light. It strikes enemies with physical force combined with a chaotic, multi-colored explosion of fire, frost, lightning, acid, and venom.
+	SAY DESC "Crafted in ancient Cormanthyr, this elegant weapon is woven from enchanted starlight and rare Moonwood. During the tragic fall of Myth Drannor, its elven bearer sacrificed his life force to infuse the sling with elemental power, ensuring it would never serve evil. When fired, the sling transforms ordinary bullets into streaks of iridescent light. It strikes enemies with physical force combined with a chaotic, multi-colored explosion of fire, frost, lightning and acid.
 	
 STATISTICS:
 
 THAC0: +3 
-Damage: +3, +1 fire, cold, electricity, acid and poison damage
+Damage: +3, +1 fire, cold, electricity and acid
 Damage Type: Missile
 Speed Factor: 3
 Proficiency Type: Sling

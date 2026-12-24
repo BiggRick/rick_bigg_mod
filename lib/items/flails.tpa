@@ -15,7 +15,7 @@ Requires:
 Weight: 15"
 
 	SAY NAME2 "Flesh-Tearer +2"
-	SAY DESC "This brutal weapon was forged by a mad duergar smith who sought to combine the bone-shattering impact of a flail with the horrific lacerations of a broadsword. The spiked iron heads feature jagged, razor-sharp ridges that spin violently when swung. The result is a terrifying weapon that not only crushes the armor of its victims but also shears through leather and flesh with a grotesque tearing sound.o commemorate the defeat of the devil Belhifet. It was meant to always remain within the town of Easthaven to remind the people of the great evil that had been barely defeated. 
+	SAY DESC "This brutal weapon was forged by a mad duergar smith who sought to combine the bone-shattering impact of a flail with the horrific lacerations of a broadsword. The spiked iron heads feature jagged, razor-sharp ridges that spin violently when swung. The result is a terrifying weapon that not only crushes the armor of its victims but also shears through leather and flesh with a grotesque tearing sound.
 
 STATISTICS:
 
@@ -49,7 +49,7 @@ Requires:
 
 Weight: 15"
 
-	SAY NAME2 "Defender of Eastheaven +3"
+	SAY NAME2 "Defender of Eastheaven +4"
 	SAY DESC "This flail was created a century ago to commemorate the defeat of the devil Belhifet. It was meant to always remain within the town of Easthaven to remind the people of the great evil that had been barely defeated. 
 
 STATISTICS:
@@ -101,10 +101,10 @@ Equipped abilities:
 - Armor Class: +1 vs. Slashing, Piercing and Crushing
 
 Combat abilities:
-– 30% chance of slowing target for 3 rounds
+– 30% chance of slowing target for 3 rounds (bypass Magic Resistance)
 
 THAC0: +3
-Damage: 1d10+3, +1 acid damage, +1 cold damage, +1 fire damage
+Damage: 1d10+3, +1 acid damage, +1 cold damage, +1 fire damage (bypass Magic Resistance)
 Damage type: Crushing or Piercing
 Speed Factor: 4
 Proficiency Type: Flail/Morning Star
@@ -144,10 +144,10 @@ Equipped abilities:
 - Armor Class: +1 vs. Slashing, Piercing and Crushing
 
 Combat abilities:
-– 30% chance each hit that target will be slowed for 3 rounds
+– 30% chance each hit that target will be slowed for 3 rounds (bypass Magic Resistance)
 
 THAC0: +4
-Damage: 1d10+4, +1 fire damage, +1 cold damage, +1 acid damage, +1 poison damage
+Damage: 1d10+4, +1 fire damage, +1 cold damage, +1 acid damage, +1 poison damage (bypass Magic Resistance)
 Damage type: Crushing or Piercing
 Speed Factor: 3
 Proficiency Type: Flail/Morning Star
@@ -189,10 +189,10 @@ Equipped abilities:
 - Armor Class: +1 vs. Slashing, Piercing and Crushing
 
 Combat abilities:
-– 30% chance each hit that target will be slowed for 3 rounds
+– 30% chance each hit that target will be slowed for 3 rounds (bypass Magic Resistance)
 
 THAC0: +4
-Damage: 1d10+4, +1 fire damage, +1 cold damage, +1 acid damage, +1 Electricity damage
+Damage: 1d10+4, +1 fire damage, +1 cold damage, +1 acid damage, +1 electricity damage (bypass Magic Resistance)
 Damage type: Crushing or Piercing
 Speed Factor: 3
 Proficiency Type: Flail/Morning Star
@@ -234,10 +234,10 @@ Equipped abilities:
 - Armor Class: +2 vs. Slashing, Piercing and Crushing
 
 Combat abilities: 
-– 30% chance each hit that target will be slowed for 3 rounds
+– 30% chance each hit that target will be slowed for 3 rounds (bypass Magic Resistance)
 
 THAC0: +5
-Damage: 1d10+5, +2 acid damage, +2 cold damage, +2 fire damage, +2 poison damage, +2 Electricity damage
+Damage: 1d10+5, +2 acid damage, +2 cold damage, +2 fire damage, +2 poison damage, +2 electricity damage (bypass Magic Resistance)
 Damage type: Crushing or Piercing
 Speed Factor: 2
 Proficiency Type: Flail/Morning Star

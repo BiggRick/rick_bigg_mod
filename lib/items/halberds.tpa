@@ -98,7 +98,7 @@ Weight: 15"
 STATISTICS:
 
 Combat abilities:
-– 20% chance per hit of draining 1 level from the target
+– 20% chance per hit of draining 1 level from the target (bypass Magic Resistance)
 
 THAC0: +3
 Damage: 1d10+3
@@ -151,7 +151,7 @@ Weight: 12"
 
 
 
-//DRAGON'S BREATH +5 - 10000mo//
+//DRAGON'S BREATH +4 - 10000mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/HALB05.itm" "override"
 	SAY NAME1 "Halberd"
 	SAY UNIDENTIFIED_DESC "By far the oldest and most often used polearm, the halberd consists of a cleaver-like axe blade mounted on a staff averaging six feet in length. The axe blade is balanced at the rear with a fluke and surmounted by a sharp spike, usually of quadrangular design. The fluke is sometimes replaced by a hook used to dismount cavalry. A halberd can be best described as a cross between a spear and an axe.
@@ -168,22 +168,22 @@ Requires:
 Weight: 15"
 
 
-	SAY NAME2 "Dragon's Breath +5"
+	SAY NAME2 "Dragon's Breath +4"
 	SAY DESC "Trying to profit from the strength of greater beings, many years ago the mage Ullion founded a dragon-worshipping cult under the moniker Son of Drago. Attracting followers with promises of conquest, he sought to secure his authority by enchanting this symbolic weapon for his bodyguard, Jaramor Bold. When the Dragon's Breath strikes an opponent, it releases the harsh flames of a red dragon, the poisonous vapor of the green dragon, the blue dragon's lightning bolt, a spray of a black dragon's acid, and the white dragon's penetrating cold. Unfortunately, Ullion was the first to feel its effects, slain by the ambitious Jaramor, who sought to rule. There was no real power to be had without the mage, so the entire organization soon collapsed on itself. 
 
 STATISTICS:
 
-THAC0: +5
+THAC0: +4
 Damage: 1d10
-Elemental damage: +1 cold damage, +1 fire damage, +1 Electricity damage, +1 acid damage, +1 poison damage (bypass MR)
+Elemental damage: +1 cold, fire, electricity and acid damage (bypass Magic Resistance)
 Damage type: Piercing
-Speed Factor: 4
+Speed Factor: 5
 Proficiency Type: Halberd
 Type: Two-handed
 Requires:
  13 Strength
 
-Weight: 10" 
+Weight: 11" 
 
 
 
@@ -211,7 +211,7 @@ Weight: 15"
 STATISTICS:
 
 Combat abilities:  
-– 25% chance of draining the victim of water (+15 cold damage, bypass MR)
+– 30% chance of draining the victim of water dealing an extra 15 cold damage (bypass Magic Resistance)
 – Slays fire elementals, efreet, and salamanders
 
 THAC0: +4
@@ -226,7 +226,7 @@ Weight: 11"
 
 
 
-//RAVAGER +4 - 9000mo - no good//
+//RAVAGER +4 - 11000mo - no good//
 COPY "weidu_external/rick_bigg_mod/workspace/items/HALB10.itm" "override"
 	SAY NAME1 "Halberd"
 	SAY UNIDENTIFIED_DESC "By far the oldest and most often used polearm, the halberd consists of a cleaver-like axe blade mounted on a staff averaging six feet in length. The axe blade is balanced at the rear with a fluke and surmounted by a sharp spike, usually of quadrangular design. The fluke is sometimes replaced by a hook used to dismount cavalry. A halberd can be best described as a cross between a spear and an axe.
@@ -249,7 +249,7 @@ Weight: 15"
 STATISTICS:
 
 Combat abilities:
-– 10% chance of decapitating opponent with each successful attack (Save vs. Death -4 negates)
+– 10% chance of decapitating opponent with each successful attack (Save vs. Death -4 negates, bypass Magic Resistance)
 
 THAC0: +4
 Damage: 1d10+4 (piercing)
@@ -290,8 +290,9 @@ Weight: 15"
 STATISTICS:
 
 Combat abilities:
-– Hit target suffer 3d6 points of poison damage (no save, bypass MR)
-– 10% chance of decapitating opponent with each successful attack (no save)
+– Hit target suffer 3d6 points of poison damage
+– 10% chance of decapitating opponent with each successful attack (saving throw allowed)
+These abilities bypass Magic Resistance
 
 THAC0: +5
 Damage: 1d10+5 (piercing)
