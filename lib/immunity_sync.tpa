@@ -1,0 +1,148 @@
+// Immunity sync.
+// For every SPL/ITM effect with an immunity-type opcode (206, 207, 266, 318, 321, 324) whose resource is an
+// OLD spell from workspace/spell_map.2da, add a copy of that effect with the resource set to each NEW spell,
+// unless an effect with the same opcode and that NEW resource already exists.
+//
+// Effect layout (48 bytes): opcode WORD at +0x00, resource 8 chars at +0x18.
+// Header: abilities offset DWORD at 0x64, ability count WORD at 0x68, effect table offset DWORD at 0x6a,
+// global effect count WORD at 0x70. Ability: effect count WORD at +0x1e, first effect index WORD at +0x20,
+// size passed as ab_size (SPL 40, ITM 56). Effect indices are relative to the effect table start; global effects come first.
+//
+// Matches are handled from the highest index down, so an insertion at i+1 only shifts entries that were
+// already handled. Insertions go into the middle of the effect table, the header counts and first-effect
+// indices are updated to match.
+
+// the map is read once here; the patch below reads it from the global variables set by this copy
+COPY ~weidu_external/rick_bigg_mod/workspace/spell_map.2da~ ~weidu_external/rick_bigg_mod/workspace/spell_map_sync.2da~
+	READ_2DA_ENTRIES_NOW rbm_sync_rows 3
+BUT_ONLY
+
+// ab_size: size of one ability record. SPL abilities are 0x28 (40) bytes, ITM extended headers are 0x38 (56).
+// Ability count is WORD at +0x1e and first-effect index is WORD at +0x20 in both.
+DEFINE_PATCH_FUNCTION rbm_sync_immunity_effects
+	INT_VAR ab_size = 40
+BEGIN
+	READ_LONG 0x64 rbm_ab_off
+	READ_SHORT 0x68 rbm_ab_cnt
+	READ_LONG 0x6a rbm_fx_off
+	READ_SHORT 0x70 rbm_g_cnt
+
+	SET rbm_total = (BUFFER_LENGTH - rbm_fx_off) / 48
+
+	FOR (rbm_k = 0; rbm_k < rbm_total; rbm_k += 1) BEGIN
+		SET rbm_i = rbm_total - 1 - rbm_k
+		SET rbm_src = rbm_fx_off + rbm_i * 48
+		READ_SHORT rbm_src rbm_op
+
+		SET rbm_imm = 0
+		PATCH_IF rbm_op = 206 BEGIN
+			SET rbm_imm = 1
+		END
+		PATCH_IF rbm_op = 207 BEGIN
+			SET rbm_imm = 1
+		END
+		PATCH_IF rbm_op = 266 BEGIN
+			SET rbm_imm = 1
+		END
+		PATCH_IF rbm_op = 318 BEGIN
+			SET rbm_imm = 1
+		END
+		PATCH_IF rbm_op = 321 BEGIN
+			SET rbm_imm = 1
+		END
+		PATCH_IF rbm_op = 324 BEGIN
+			SET rbm_imm = 1
+		END
+
+		PATCH_IF rbm_imm = 1 BEGIN
+			SET rbm_res_off = rbm_src + 24
+			READ_ASCII rbm_res_off rbm_res (8) NULL
+
+			FOR (rbm_r = 0; rbm_r < rbm_sync_rows; rbm_r += 1) BEGIN
+				READ_2DA_ENTRY_FORMER rbm_sync_rows rbm_r 1 rbm_old
+				READ_2DA_ENTRY_FORMER rbm_sync_rows rbm_r 2 rbm_new
+
+				PATCH_IF ("%rbm_res%" STRING_EQUAL_CASE ~%rbm_old%~) BEGIN
+					// does an effect with the same opcode and the new resource already exist?
+					SET rbm_exists = 0
+					SET rbm_tcur = (BUFFER_LENGTH - rbm_fx_off) / 48
+					FOR (rbm_j = 0; rbm_j < rbm_tcur; rbm_j += 1) BEGIN
+						SET rbm_jo = rbm_fx_off + rbm_j * 48
+						READ_SHORT rbm_jo rbm_jop
+						PATCH_IF rbm_jop = rbm_op BEGIN
+							SET rbm_jres_off = rbm_jo + 24
+							READ_ASCII rbm_jres_off rbm_jres (8) NULL
+							PATCH_IF ("%rbm_jres%" STRING_EQUAL_CASE ~%rbm_new%~) BEGIN
+								SET rbm_exists = 1
+							END
+						END
+					END
+
+					PATCH_IF rbm_exists = 0 BEGIN
+						// find the ability that owns effect i (if it is not a global effect)
+						SET rbm_owner = 0 - 1
+						FOR (rbm_a = 0; rbm_a < rbm_ab_cnt; rbm_a += 1) BEGIN
+							SET rbm_ao = rbm_ab_off + rbm_a * ab_size
+							SET rbm_fo = rbm_ao + 32
+							SET rbm_co = rbm_ao + 30
+							READ_SHORT rbm_fo rbm_af
+							READ_SHORT rbm_co rbm_ac
+							PATCH_IF rbm_i >= rbm_af BEGIN
+								PATCH_IF rbm_i < rbm_af + rbm_ac BEGIN
+									SET rbm_owner = rbm_ao
+								END
+							END
+						END
+
+						SET rbm_can = 0
+						PATCH_IF rbm_i < rbm_g_cnt BEGIN
+							SET rbm_can = 1
+						END
+						PATCH_IF rbm_owner >= 0 BEGIN
+							SET rbm_can = 1
+						END
+
+						PATCH_IF rbm_can = 1 BEGIN
+							SET rbm_p = rbm_i + 1
+
+							// shift the first-effect index of every ability at or after the insertion point
+							FOR (rbm_a = 0; rbm_a < rbm_ab_cnt; rbm_a += 1) BEGIN
+								SET rbm_ao = rbm_ab_off + rbm_a * ab_size
+								SET rbm_fo = rbm_ao + 32
+								READ_SHORT rbm_fo rbm_af
+								PATCH_IF rbm_af >= rbm_p BEGIN
+									SET rbm_nv = rbm_af + 1
+									WRITE_SHORT rbm_fo rbm_nv
+								END
+							END
+
+							// update the count that grew
+							PATCH_IF rbm_i < rbm_g_cnt BEGIN
+								SET rbm_g_cnt = rbm_g_cnt + 1
+								WRITE_SHORT 0x70 rbm_g_cnt
+							END
+							PATCH_IF rbm_owner >= 0 BEGIN
+								SET rbm_co2 = rbm_owner + 30
+								READ_SHORT rbm_co2 rbm_ac2
+								SET rbm_nc = rbm_ac2 + 1
+								WRITE_SHORT rbm_co2 rbm_nc
+							END
+
+							// insert a blank effect slot and fill it with a copy of effect i
+							SET rbm_dst = rbm_fx_off + rbm_p * 48
+							INSERT_BYTES rbm_dst 48
+							FOR (rbm_q = 0; rbm_q < 12; rbm_q += 1) BEGIN
+								SET rbm_so = rbm_src + rbm_q * 4
+								READ_LONG rbm_so rbm_v
+								SET rbm_do = rbm_dst + rbm_q * 4
+								WRITE_LONG rbm_do rbm_v
+							END
+							SET rbm_ro = rbm_dst + 24
+							WRITE_ASCII rbm_ro ~%rbm_new%~ #8
+						END
+					END
+				END
+			END
+		END
+	END
+END

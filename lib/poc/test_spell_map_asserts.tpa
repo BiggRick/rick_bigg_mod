@@ -1,0 +1,152 @@
+// Component 303: tests for workspace/spell_map.2da, written by duplicate_spell_change_save
+// and wizard_to_priest_spell. Each check PATCH_FAILs the install when the file does not hold the expected rows.
+
+// duplicate SPWI221 -> RBMTST1
+LAUNCH_ACTION_FUNCTION "duplicate_spell_change_save"
+	INT_VAR
+		save_bonus = 0
+	STR_VAR
+		source_file = "SPWI221"
+		destination_file = "RBMTST1"
+		destination_save = "SPELL"
+END
+
+// same pair again: must not be added twice
+LAUNCH_ACTION_FUNCTION "duplicate_spell_change_save"
+	INT_VAR
+		save_bonus = 0
+	STR_VAR
+		source_file = "SPWI221"
+		destination_file = "RBMTST1"
+		destination_save = "SPELL"
+END
+
+// second new spell for the same old spell (one-to-many)
+LAUNCH_ACTION_FUNCTION "duplicate_spell_change_save"
+	INT_VAR
+		save_bonus = 0
+	STR_VAR
+		source_file = "SPWI221"
+		destination_file = "RBMTST2"
+		destination_save = "SPELL"
+END
+
+// wizard_to_priest on a different old spell
+LAUNCH_ACTION_FUNCTION "wizard_to_priest_spell"
+	INT_VAR
+		cleric = 1
+		druid = 1
+		good = 1
+		neutral = 1
+		evil = 1
+		casting_speed = 3
+	STR_VAR
+		source_file = "SPWI302"
+		destination_file = "RBMTST3"
+END
+
+// read the mapping file back and count the matching rows
+COPY ~weidu_external/rick_bigg_mod/workspace/spell_map.2da~ ~weidu_external/rick_bigg_mod/workspace/spell_map_assert.2da~
+	READ_2DA_ENTRIES_NOW rbm_test_map_rows 3
+	SET rbm_test_c_221_1 = 0
+	SET rbm_test_c_221_2 = 0
+	SET rbm_test_c_302_3 = 0
+	FOR (rbm_test_row = 0; rbm_test_row < rbm_test_map_rows; rbm_test_row += 1) BEGIN
+		READ_2DA_ENTRY_FORMER rbm_test_map_rows rbm_test_row 1 rbm_test_old
+		READ_2DA_ENTRY_FORMER rbm_test_map_rows rbm_test_row 2 rbm_test_new
+		PATCH_IF ("%rbm_test_old%" STRING_EQUAL_CASE ~SPWI221~) BEGIN
+			PATCH_IF ("%rbm_test_new%" STRING_EQUAL_CASE ~RBMTST1~) BEGIN
+				SET rbm_test_c_221_1 += 1
+			END
+			PATCH_IF ("%rbm_test_new%" STRING_EQUAL_CASE ~RBMTST2~) BEGIN
+				SET rbm_test_c_221_2 += 1
+			END
+		END
+		PATCH_IF ("%rbm_test_old%" STRING_EQUAL_CASE ~SPWI302~) BEGIN
+			PATCH_IF ("%rbm_test_new%" STRING_EQUAL_CASE ~RBMTST3~) BEGIN
+				SET rbm_test_c_302_3 += 1
+			END
+		END
+	END
+	PATCH_IF !(rbm_test_c_221_1 = 1) BEGIN
+		PATCH_FAIL ~spell_map.2da: SPWI221 -> RBMTST1 should appear exactly once~
+	END
+	PATCH_IF !(rbm_test_c_221_2 = 1) BEGIN
+		PATCH_FAIL ~spell_map.2da: SPWI221 -> RBMTST2 should appear exactly once~
+	END
+	PATCH_IF !(rbm_test_c_302_3 = 1) BEGIN
+		PATCH_FAIL ~spell_map.2da: SPWI302 -> RBMTST3 should appear exactly once~
+	END
+BUT_ONLY
+
+PRINT ~spell_map.2da tests passed~
+
+// immunity sync test on a fixture:
+// RBMSCAN.SPL is a copy of PROJIMAG.SPL with effect 14 (opcode 206) changed to resource SPWI221.
+// The sync must add opcode 206 copies naming RBMTST1 and RBMTST2, once each, even after a second run.
+INCLUDE ~rick_bigg_mod/lib/immunity_sync.tpa~
+
+COPY_EXISTING ~PROJIMAG.SPL~ ~override/RBMSCAN.SPL~
+	READ_LONG 0x6a rbm_fixture_fx
+	SET rbm_fixture_total = (BUFFER_LENGTH - rbm_fixture_fx) / 48
+	SET rbm_fixture_done = 0
+	FOR (rbm_fixture_k = 0; rbm_fixture_k < rbm_fixture_total; rbm_fixture_k += 1) BEGIN
+		SET rbm_fixture_o = rbm_fixture_fx + rbm_fixture_k * 48
+		READ_SHORT rbm_fixture_o rbm_fixture_op
+		PATCH_IF rbm_fixture_op = 206 BEGIN
+			PATCH_IF rbm_fixture_done = 0 BEGIN
+				SET rbm_fixture_res = rbm_fixture_o + 24
+				WRITE_ASCII rbm_fixture_res ~SPWI221~ #8
+				SET rbm_fixture_done = 1
+			END
+		END
+	END
+	PATCH_IF rbm_fixture_done = 0 BEGIN
+		PATCH_FAIL ~fixture: PROJIMAG.SPL has no opcode 206 effect to use~
+	END
+BUT_ONLY
+
+COPY_EXISTING ~RBMSCAN.SPL~ ~override~
+	LPF rbm_sync_immunity_effects END
+BUT_ONLY
+
+COPY_EXISTING ~RBMSCAN.SPL~ ~override~
+	LPF rbm_sync_immunity_effects END
+BUT_ONLY
+
+COPY ~override/RBMSCAN.SPL~ ~weidu_external/rick_bigg_mod/workspace/rbmscan_assert.spl~
+	READ_LONG 0x6a rbm_scan_fx
+	READ_SHORT 0x70 rbm_scan_g
+	SET rbm_scan_total = (BUFFER_LENGTH - rbm_scan_fx) / 48
+	SET rbm_scan_c1 = 0
+	SET rbm_scan_c2 = 0
+	SET rbm_scan_orig = 0
+	FOR (rbm_scan_k = 0; rbm_scan_k < rbm_scan_total; rbm_scan_k += 1) BEGIN
+		SET rbm_scan_o = rbm_scan_fx + rbm_scan_k * 48
+		READ_SHORT rbm_scan_o rbm_scan_op
+		SET rbm_scan_ro = rbm_scan_o + 24
+		READ_ASCII rbm_scan_ro rbm_scan_res (8) NULL
+		PATCH_IF rbm_scan_op = 206 BEGIN
+			PATCH_IF ("%rbm_scan_res%" STRING_EQUAL_CASE ~RBMTST1~) BEGIN
+				SET rbm_scan_c1 += 1
+			END
+			PATCH_IF ("%rbm_scan_res%" STRING_EQUAL_CASE ~RBMTST2~) BEGIN
+				SET rbm_scan_c2 += 1
+			END
+			PATCH_IF ("%rbm_scan_res%" STRING_EQUAL_CASE ~SPWI221~) BEGIN
+				SET rbm_scan_orig += 1
+			END
+		END
+	END
+	PATCH_IF !(rbm_scan_c1 = 1) BEGIN
+		PATCH_FAIL ~immunity sync: expected exactly one opcode 206 effect naming RBMTST1, found %rbm_scan_c1%~
+	END
+	PATCH_IF !(rbm_scan_c2 = 1) BEGIN
+		PATCH_FAIL ~immunity sync: expected exactly one opcode 206 effect naming RBMTST2, found %rbm_scan_c2%~
+	END
+	PATCH_IF !(rbm_scan_orig = 1) BEGIN
+		PATCH_FAIL ~immunity sync: the original SPWI221 effect is missing or duplicated, count %rbm_scan_orig%~
+	END
+BUT_ONLY
+
+PRINT ~immunity sync tests passed~

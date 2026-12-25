@@ -11,15 +11,6 @@ LAUNCH_ACTION_FUNCTION "duplicate_spell_change_save"
 END
 
 
-LAUNCH_ACTION_FUNCTION "duplicate_spell_change_save"
-	INT_VAR
-		save_bonus = 0 - 4
-	STR_VAR
-		source_file = "SPPR707"
-		destination_file = "TB#PR707"
-		destination_save = "WAND" // DEATH, POLYMORPH, BREATH, WAND, SPELL
-END
-
 
 LAUNCH_ACTION_FUNCTION "duplicate_spell_change_save"
 	INT_VAR

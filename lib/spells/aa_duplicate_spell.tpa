@@ -12,6 +12,9 @@ BEGIN
 		SPELL => BIT0
 	END
 
+		// record source_file -> destination_file in the global rbm_spell_map (one-to-many)
+	APPEND_OUTER ~weidu_external/rick_bigg_mod/workspace/spell_map.2da~ ~ROW %source_file% %destination_file%~ UNLESS ~ %source_file% %destination_file%\b~
+
 	COPY_EXISTING ~%source_file%.spl~ ~override/%destination_file%.spl~
 		SET all_save_flags = BIT0 BOR BIT1 BOR BIT2 BOR BIT3 BOR BIT4
 	
