@@ -1,0 +1,8 @@
+// Mapping of old spell -> new spell(s), written by duplicate_spell_change_save and
+// wizard_to_priest_spell into workspace/spell_map.2da. One row per pair, columns OLD NEW.
+// One old spell can have several rows (one-to-many).
+// Both functions append rows inline. Writes to associative arrays inside functions do not
+// reach the global scope, so the file is used instead.
+// The file is reset from the empty template once per install, before any spell function runs.
+
+COPY ~rick_bigg_mod/2da/rbm_spell_map_empty.2da~ ~weidu_external/rick_bigg_mod/workspace/spell_map.2da~

@@ -7737,7 +7737,7 @@ COPY_EXISTING "hgmis02.cre" "override"
 
 //VAMPIRIC MIST//	
 COPY_EXISTING "hgmis01.cre" "override"
-"spelh01.cre" "override"
+"spellh01.cre" "override"
 
 	SAY NAME1 "Vampiric Mist"
 	SAY NAME2 "Vampiric Mist"

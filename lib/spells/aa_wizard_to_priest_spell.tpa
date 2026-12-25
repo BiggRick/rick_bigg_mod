@@ -10,6 +10,9 @@ DEFINE_ACTION_FUNCTION wizard_to_priest_spell
 		source_file = ~~
 		destination_file = ~~
 BEGIN
+		// record source_file -> destination_file in the global rbm_spell_map (one-to-many)
+	APPEND_OUTER ~weidu_external/rick_bigg_mod/workspace/spell_map.2da~ ~ROW %source_file% %destination_file%~ UNLESS ~ %source_file% %destination_file%\b~
+
 	COPY_EXISTING ~%source_file%.spl~ ~override/%destination_file%.spl~
 		WRITE_SHORT 0x1c 2
 		WRITE_BYTE  0x14 80 // "CAS_Pxx" not "CAS_Wxx"

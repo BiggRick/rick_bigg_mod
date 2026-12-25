@@ -8,6 +8,7 @@ COPY ~weidu_external/rick_bigg_mod/workspace/copy~ ~override~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/borrowed_from_cdtweaks/joinable_npc_array.tpa~ LAM ~rbm_include~
 
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/items.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/spell_map.tpa~ LAM ~rbm_include~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/spells.tpa~ LAM ~rbm_include~
 
 // FIXME - HP recalculation
@@ -21,6 +22,20 @@ OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/areas.tpa~ LAM ~rbm_inc
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/wizard_scrolls.tpa~ LAM ~rbm_include~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/priest_scrolls.tpa~ LAM ~rbm_include~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/replace_items.tpa~ LAM ~rbm_include~
+
+// Immunity sync: if a SPL/ITM has an immunity-type effect (206, 207, 266, 318, 321, 324) naming an old spell,
+// it gets a copy naming each new spell from workspace/spell_map.2da (e.g. SPWI221 -> TB#WI221, SPWI302 -> SPPR303).
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/immunity_sync.tpa~ LAM ~rbm_include~
+COPY_EXISTING_REGEXP ~^.*\.spl$~ ~override~
+	LPF rbm_sync_immunity_effects
+		INT_VAR ab_size = 40
+	END
+BUT_ONLY
+COPY_EXISTING_REGEXP ~^.*\.itm$~ ~override~
+	LPF rbm_sync_immunity_effects
+		INT_VAR ab_size = 56
+	END
+BUT_ONLY
 
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/bhaalspawn.tpa~ LAM ~rbm_include~
 
