@@ -26,8 +26,8 @@ LAF wizard_to_priest_spell
 		evil = 1
 		casting_speed = 3
 	STR_VAR
-		source_file = SPPR303
-		destination_file = SPPR205
+		source_file = SPWI302
+		destination_file = SPPR303
 END
 
 //CLEANSE SPELLS - C+D //
@@ -41,7 +41,7 @@ LAF wizard_to_priest_spell
 		casting_speed = 3
 	STR_VAR
 		source_file = SPWI326
-		destination_file = SPPR205
+		destination_file = SPPR336
 END
 
 
