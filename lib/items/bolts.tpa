@@ -1,7 +1,111 @@
+//BOLT +1 - 15mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/BOLT02.itm" "override"
+	SAY NAME1 "Bolt"
+	SAY UNIDENTIFIED_DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size.
+
+STATISTICS:
+
+Damage: 1d8 (missile)
+Launcher: Crossbow
+
+Weight: 0"
+
+
+	SAY NAME2 "Bolt +1"
+	SAY DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size. However, this bolt has been imbued with a small amount of magical properties which enhances performance in flight, almost as if the bolt was guided towards its target.
+
+STATISTICS:
+
+THAC0: +1
+Damage: 1d8+1 (missile)
+Launcher: Crossbow
+
+Weight: 0" 
 
 
 
-//BOLT OF LIGHTNING//
+
+//BOLT +2 - 30mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/BOLT06.itm" "override"
+	SAY NAME1 "Bolt"
+	SAY UNIDENTIFIED_DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size.
+
+STATISTICS:
+
+Damage: 1d8 (missile)
+Launcher: Crossbow
+
+Weight: 0"
+
+
+	SAY NAME2 "Bolt +2"
+	SAY DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size. However, this bolt has been imbued with magical properties which enhances performance in flight, almost as if the bolt was guided towards its target.
+
+STATISTICS:
+
+THAC0: +2
+Damage: 1d8+2 (missile)
+Launcher: Crossbow
+
+Weight: 0" 
+
+
+
+//BOLT +3 - 60mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/BOLT09.itm" "override"
+	SAY NAME1 "Bolt"
+	SAY UNIDENTIFIED_DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size.
+
+STATISTICS:
+
+Damage: 1d8 (missile)
+Launcher: Crossbow
+
+Weight: 0"
+
+
+	SAY NAME2 "Bolt +3"
+	SAY DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size. However, this bolt has been imbued with powerful magical properties which enhances performance in flight, almost as if the bolt was guided towards its target.
+
+STATISTICS:
+
+THAC0: +3
+Damage: 1d8+3 (missile)
+Launcher: Crossbow
+
+Weight: 0" 
+
+
+
+//BOLT OF FORCE +2 - 60mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/BDBOLT02.itm" "override"
+	SAY NAME1 "Bolt"
+	SAY UNIDENTIFIED_DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size.
+
+STATISTICS:
+
+Damage: 1d8 (missile)
+Launcher: Crossbow
+
+Weight: 0"
+
+
+	SAY NAME2 "Bolt of Force +2"
+	SAY DESC "Condensed from pure arcane energy, this weightless quarrel shimmers faintly on the string before detonating on impact in a tight burst of magical force.
+
+STATISTICS:
+
+THAC0: +2
+Damage: 1d8+2, 1d10 magical damage (save vs. Rod for Half)
+Damage type: Missile
+Launcher: Crossbow
+
+Weight: 0" 
+
+
+
+
+//BOLT OF LIGHTNING +1 - 60mo//
 COPY "weidu_external/rick_bigg_mod/workspace/items/BOLT03.itm" "override"
 	SAY NAME1 "Bolt"
 	SAY UNIDENTIFIED_DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size.
@@ -14,13 +118,42 @@ Launcher: Crossbow
 Weight: 0"
 
 
-	SAY NAME2 "Bolt of Lightning"
-	SAY DESC "This bolt seems to crackle with energy as it is held in the hand. When shot from the crossbow, it seems to leap towards its target, leaving behind an Electricity sulfuric smell. As it hits, there is a crackle as the energy stored is released into the target's wound.
+	SAY NAME2 "Bolt of Lightning +1"
+	SAY DESC "This bolt seems to crackle with energy as it is held in the hand. When shot from the crossbow, it seems to leap towards its target, leaving behind an electricity sulfuric smell. As it hits, there is a crackle as the energy stored is released into the target's wound.
 
 STATISTICS:
 
-Damage: 1d8, +4d4 Electricity damage (Save vs. Breath for half)
+Damage: 1d8, +4d4 electricity damage (save vs. Rod for half)
 Damage type: Missile
+Launcher: Crossbow
+
+Weight: 0" 
+
+
+
+
+//BOLT OF BITING - 50mo//
+COPY "weidu_external/rick_bigg_mod/workspace/items/BOLT04.itm" "override"
+	SAY NAME1 "Bolt"
+	SAY UNIDENTIFIED_DESC "Quarrels or bolts are the ammunition fired by crossbows regardless of the weapon's size.
+
+STATISTICS:
+
+Damage: 1d8 (missile)
+Launcher: Crossbow
+
+Weight: 0"
+
+
+	SAY NAME2 "Bolt of Biting"
+	SAY DESC "This bolt was designed as a deadly complement to the crossbow. Poison smeared on its barbed tip infiltrates the bloodstream of its victims, causing agony and often death. 
+
+STATISTICS:
+
+Combat abilities:
+– Target must save vs. Death or take 30 points of poison damage in 15 seconds
+
+Damage: 1d8 (missile)
 Launcher: Crossbow
 
 Weight: 0" 
