@@ -18,6 +18,11 @@ COPY ~weidu_external/rick_bigg_mod/workspace/spell/tb#cl001.spl~ ~override/tb#cl
     TEXT_SPRINT code ~BIT%levelm1%~
     WRITE_LONG 0xa2 EVALUATE_BUFFER ~%%code%%~
 
+COPY ~weidu_external/rick_bigg_mod/workspace/spell/tb#cl017.spl~ ~override/tb#cl017.spl~
+    SAY NAME1 ~Friends~
+    SAY NAME2 ~Friends~
+    SAY DESC ~Once per day, the Enchanter can call on Friends to gain a +1 bonus to Charisma for five rounds. This increases to +2 at 12th level.~
+
 
 
 OUTER_PATCH ~~ BEGIN
@@ -51,7 +56,7 @@ Advantages:
 – Receives a +15% bonus when scribing scrolls from the Abjuration school.
 – Receives a +2 bonus when making Saving Throws against spells from the Abjuration school.
 – Targets suffer a -2 penalty when making Saving Throws against spells from the Abjuration school.
-- Gains a +1 to all Saving Throws; this increases to +2 at 12th level.
+- Gains a +1 to AC and all Saving Throws; this increases to +2 at 12th level.
 - Learns the following Abjuration spells upon learning a new spell level:
   - 3rd Level - Resist Elements
   - 5th Level - Minor Spell Deflection
