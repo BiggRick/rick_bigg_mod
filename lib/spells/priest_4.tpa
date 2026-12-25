@@ -1,14 +1,250 @@
+//BREAK ENCHANTMENT - C+D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 1
+		druid = 1
+		good = 1
+		neutral = 1
+		evil = 1
+		casting_speed = 4
+	STR_VAR
+		source_file = SPWI410
+		destination_file = SPPR432
+END
 
-//DEFENSIVE HARMONY//
+
+
+
+//DEATH WARD - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR409.spl" "override"
+	SAY NAME1 "Death Ward"
+	SAY UNIDENTIFIED_DESC 
+"Death Ward
+Level: 4
+School: Abjuration
+Range: Touch
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: None
+
+While under the effects of this spell, the recipient is immune to all forms of death magic. This includes, but is not limited to, Death Spell, Disintegrate, Power Word Kill, Finger of Death, and Wail of the Banshee. This effect will last for the duration of the spell or until dispelled.
+"
+
+
+
+
+//FREE ACTION - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR403.spl" "override"
+	SAY NAME1 "Free Action"
+	SAY UNIDENTIFIED_DESC 
+"Free Action
+Level: 4
+School: Abjuration
+Range: Touch
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: None
+
+While under the effects of this spell, the recipient becomes immune to everything, magical or otherwise, that limits his mobility in any way. This includes, but is not limited to, Entangle, Grease, Web, Hold, Slow, and Stun. This effect will last for the duration of the spell or until dispelled.
+"
+
+
+
+
+
+
+//PROTECTION FROM ELEMENTAL ENERGY//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR431.spl" "override"
+	SAY NAME1 "Protection From Elemental Energy"
+	SAY UNIDENTIFIED_DESC 
+"Protection From Elemental Energy
+Level: 4
+School: Abjuration
+Range: Touch
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: None
+
+When this spell is cast, the recipient receives complete protection from one damage type: acid, cold, fire, or lightning. 100% of the damage from the selected source of energy will be absorbed, and the target creature will become completely immune to the effects of spells based on that element. Multiple castings of this spell are not cumulative, but each time a different damage type can be selected.
+"
+
+
+
+
+//PROTECTION FROM FIRE - C+D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 0
+		druid = 0
+		good = 0
+		neutral = 0
+		evil = 0
+		casting_speed = 5
+	STR_VAR
+		source_file = SPWI319
+		destination_file = SPPR451
+END
+
+
+
+
+//PROTECTION FROM COLD - C+D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 0
+		druid = 0
+		good = 0
+		neutral = 0
+		evil = 0
+		casting_speed = 5
+	STR_VAR
+		source_file = SPWI320
+		destination_file = SPPR452
+END
+
+
+
+
+//PROTECTION FROM ELECTRICITY - C+D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 0
+		druid = 0
+		good = 0
+		neutral = 0
+		evil = 0
+		casting_speed = 5
+	STR_VAR
+		source_file = SPWI512
+		destination_file = SPPR453
+END
+
+
+
+
+//PROTECTION FROM ACID - C+D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 0
+		druid = 0
+		good = 0
+		neutral = 0
+		evil = 0
+		casting_speed = 5
+	STR_VAR
+		source_file = SPWI517
+		destination_file = SPPR454
+END
+
+
+
+
+//CONTAGION - C - ONLY E //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 1
+		druid = 0
+		good = 0
+		neutral = 0
+		evil = 1
+		casting_speed = 4
+	STR_VAR
+		source_file = SPWI409
+		destination_file = SPPR433
+END
+
+
+
+
+//MAGIC CIRCLE AGAINST EVIL - C - NO E//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR408.spl" "override"
+	SAY NAME1 "Magic Circle against Evil"
+	SAY UNIDENTIFIED_DESC 
+"Magic Circle against Evil
+Level: 4
+School: Abjuration
+Range: Personal
+Duration: 5 turns
+Casting Time: 9
+Area of Effect: 30' radius
+Saving Throw: None
+
+Upon casting this spell, the priest causes all friendly creatures within the area of effect to be affected by the spell Protection from Evil. Creatures leaving the area are still subject to the spell's effect; those entering the area after the casting is completed are not.
+
+This spell cannot be cast by evil-aligned characters.
+"
+
+
+
+
+//MISCAST MAGIC - C//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR434.spl" "override"
+	SAY NAME1 "Miscast Magic"
+	SAY UNIDENTIFIED_DESC 
+"Miscast Magic
+Level: 3
+School: Enchantment
+Range: Long
+Duration: 5 rounds
+Casting Time: 4
+Area of Effect: Target, and enemies within 5'
+Saving Throw: Spell negates
+
+Miscast Magic causes spells cast by the affected creature to fizzle out half the time, wasting the attempt. The target must make save vs. spell at -2 or suffer a 50% chance to fail to cast any spell they attempt to conjure. Those who fail the save can make another save each round to avoid the effects of Miscast Magic for that round. The effects of the spell last for 5 rounds, or until dispelled.
+"
+
+
+
+
+//CAUSE CRITICAL WOUNDS - C//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR414.spl" "override"
+	SAY NAME1 "Cause Critical Wounds"
+	SAY UNIDENTIFIED_DESC 
+"Cause Critical Wounds
+Level: 4
+School: Necromancy
+Range: Personal
+Duration: Special
+Casting Time: 4
+Area of Effect: 1 creature
+Saving Throw: None
+
+This spell is the reverse of Cure Critical Wounds. Instead of healing the creature touched, it causes damage. On a successful touch from the priest, the spell inflicts 4d8 + 5/level points of damage upon the target (up to a maximum of 4d8+50). The spell expires once the priest makes a successful melee attack or after 1 turn has passed. The priest gains a +4 bonus to hit the target. Magic resistance does not affect this spell.
+"
+
+
+
+
+//CLOAK OF FEAR - C //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 1
+		druid = 0
+		good = 1
+		neutral = 1
+		evil = 1
+		casting_speed = 4
+	STR_VAR
+		source_file = SPWI497
+		destination_file = SPPR416
+END
+
+
+
+
+
+//DEFENSIVE HARMONY - C//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR406.spl" "override"
 	SAY NAME1 "Defensive Harmony"
 	SAY UNIDENTIFIED_DESC 
 "Defensive Harmony
 Level: 4
-School: Enchantment
-Sphere: Law
+School: Abjuration
 Range: Personal
-Duration: 1 turn
+Duration: 5 rounds
 Casting Time: 1
 Area of Effect: 10' radius
 Saving Throw: None
@@ -19,21 +255,133 @@ Defensive Harmony grants affected creatures a defensive bonus by enhancing the c
 
 
 
-//MAGIC CIRCLE AGAINST EVIL//
-COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR408.spl" "override"
-	SAY NAME1 "Magic Circle against Evil"
+
+//DIVINE POWER - C//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR412.spl" "override"
+	SAY NAME1 "Divine Power"
 	SAY UNIDENTIFIED_DESC 
-"Magic Circle against Evil
+"Divine Power
 Level: 4
-School: Abjuration
-Sphere: Protection
+School: Transmutation
 Range: Personal
-Duration: 5 turns
-Casting Time: 5
+Duration: 1 turn
+Casting Time: 4
+Area of Effect: Caster
+Saving Throw: None
+
+Through this spell, the caster imbues himself with the strength and skill of a fighter of the same level. The priest's strength is set to 18/00 (unless it is normally higher), his THAC0 becomes that of a fighter of the same level, and he gains 15 temporary hit points. The caster gains extra attacks as a fighter of the same level, thus an extra half an attack per round at 7th level and another half attack per round at 13th level. This lasts for the duration of the spell or until successfully dispelled. Multiple castings of this spell are not cumulative.
+
+Note: this spell does not give any extra attacks to multiclassed or dual-classed fighter/clerics or ranger/clerics, as they normally gain additional attacks per round due to their fighter or ranger levels.
+"
+
+
+
+
+//POWER OF THE BEAST - D//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR435.spl" "override"
+	SAY NAME1 "Power of the Beast"
+	SAY UNIDENTIFIED_DESC 
+"Power of the Beast
+Level: 4
+School: Transmutation
+Range: Long
+Duration: 1 turn
+Casting Time: 4
 Area of Effect: 30' radius
 Saving Throw: None
 
-Upon casting this spell, the priest causes all friendly creatures within the area of effect to be affected by the spell Protection from Evil. Creatures leaving the area are still subject to the spell's effect; those entering the area after the casting is completed are not.
+When this spell is cast, the caster causes all friendly animals within range to become tougher, stronger and more tenacious. The alteration grants +2 bonus to attack rolls, damage rolls, as well as one extra half attack per round. It also increases the recipient's hit points by 50%, and these bonus hit points are lost first when the recipient takes damage. Multiple castings of this spell are not cumulative.
+"
+
+
+
+
+//ICELANCE - D//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR436.spl" "override"
+	SAY NAME1 "Icelance"
+	SAY UNIDENTIFIED_DESC 
+"Icelance
+Level: 4
+School: Conjuration
+Range: Short
+Duration: Special
+Casting Time: 4
+Area of Effect: 1 creature
+Saving Throw: Paralyzation partial
+
+When this spell is cast, a sharp spear of ice impales the target, inflicting 2d6 piercing damage plus 4d6 points of ice damage. The target must make a save vs. paralyzation at -2 or be held for three rounds.
+"
+
+
+
+
+//MOLD TOUCH - D//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR437.spl" "override"
+	SAY NAME1 "Mold Touch"
+	SAY UNIDENTIFIED_DESC 
+"Mold Touch
+Level: 3
+School: Transmutation
+Range: Touch
+Duration: Special
+Casting Time: 4
+Area of Effect: 10-ft. radius
+Saving Throw: Special
+
+This spell infects the creature the caster touches with a rapidly spreading brown mold. If the infected creature fails a Save vs. Poison at -2, the infection is severe and the creature takes magic damage as follows:
+
+1st round: 4d6 damage
+2nd round: 3d6 damage
+3rd round: 2d6 damage
+4th round: 1d6 damage
+
+If the Saving Throw is successful, the damage is reduced as follows:
+
+1st round: 2d6 damage
+2nd round: 1d6 damage
+3rd round: 1d6 damage
+
+Each round after the first, the nearest creature within 10 ft. of the victim must make a Save vs. Poison at -2 or be infected by the mold at full strength. This process continues until the mold fails to infect a suitable host in time. Creatures already under the effects of the mold cannot contract it again. The brown mold quickly dies once the spell expires.
+
+Undead and Golems are immune to this spell.
+"
+
+
+
+
+//STONE SKIN - D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 0
+		druid = 1
+		good = 1
+		neutral = 1
+		evil = 1
+		casting_speed = 1
+	STR_VAR
+		source_file = SPWI408
+		destination_file = SPPR438
+END
+
+
+
+
+
+
+//WALL OF MOONLIGHT - D//
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR429.spl" "override"
+	SAY NAME1 "Wall of Moonlight"
+	SAY UNIDENTIFIED_DESC 
+"Wall of Moonlight
+Level: 4
+School: Invocation
+Range: Visual range of the caster
+Duration: 1 turn
+Casting Time: 4
+Area of Effect: 8 ft. long, 2 ft. wide wall
+Saving Throw: None
+
+This spell invokes a shimmering tapestry of blue-white force. This wall is intangible, requiring no physical anchor, and can easily be passed through. Unnatural creatures passing through the wall take 5d10 magic damage. A creature that has passed through the wall can only take damage from it once. This spell bypasses Magic Resistance.
 "
 
 

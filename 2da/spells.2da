@@ -80,7 +80,7 @@ SPWI317     WIZARD_GHOST_ARMOR                           SAME_LEVEL
 SPWI318     WIZARD_MINOR_SPELL_DEFLECTION                SAME_LEVEL
 SPWI321     WIZARD_SPELL_THRUST                          SAME_LEVEL
 SPWI322     WIZARD_DETECT_ILLUSION                       SAME_LEVEL
-SPWI323     WIZARD_ICELANCE                              SAME_LEVEL
+SPWI323     WIZARD_ICELANCE                              REMOVED
 SPWI324     WIZARD_HALT_UNDEAD                           SAME_LEVEL
 SPWI325     WIZARD_MELF_METEOR                           SAME_LEVEL
 SPWI326     WIZARD_CLEANSE_SPELLS                        SAME_LEVEL

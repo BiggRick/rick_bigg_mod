@@ -182,25 +182,6 @@ Undead suffer no effect from this spell.
 
 
 
-//ICELANCE//
-COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI323.spl" "override"
-	SAY NAME1 "Icelance"
-	SAY UNIDENTIFIED_DESC 
-"Icelance
-Level: 3
-School: Conjuration
-Range: Medium
-Duration: Special
-Casting Time: 3
-Area of Effect: 1 creature
-Saving Throw: Wand partial
-
-When this spell is cast, a sharp spear of ice impales the target, inflicting 5d6 points of damage. The target must make a save vs. wand at -2 or be held for three rounds.
-"
-
-
-
-
 //FLAME ARROW//
 COPY "weidu_external/rick_bigg_mod/workspace/spell/SPWI303.spl" "override"
 	SAY NAME1 "Flame Arrow"
