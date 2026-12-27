@@ -11,6 +11,17 @@ LAF wizard_to_priest_spell
 	STR_VAR
 		source_file = SPWI296
 		destination_file = SPPR205
+		description = ~Find Traps
+Level: 2
+School: Divination
+Range: Personal
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 30' radius
+Saving Throw: None
+
+When a character casts a find traps spell, all traps - concealed normally or magically - of magical or mechanical nature become apparent to him. Once per round, all traps within a 30 foot radius of the caster will be revealed. A trap is any device or magical ward that meets three criteria: it can inflict a sudden or unexpected result, the spellcaster would view the result as undesirable or harmful, and the creator specifically intended the harmful or undesirable result as such. Thus, traps include glyphs and similar spells or devices.
+~
 END
 
 
@@ -49,6 +60,16 @@ LAF wizard_to_priest_spell
 	STR_VAR
 		source_file = SPWI203
 		destination_file = SPPR223
+		description = ~Detect Invisibility
+Level: 2
+School: Divination
+Range: Personal
+Duration: 5 rounds
+Casting Time: 2
+Area of Effect: 50' radius
+Saving Throw: None
+
+When a character casts a Detect Invisibility spell, he becomes able to see clearly any objects or beings that are invisible within a 50 foot radius, as well as any that are astral, ethereal, or out of phase. Instantly and once each round for 5 rounds after the spell is cast, all concealed enemies within the area of effect will become visible to the caster and his allies. Invisible objects carried into the warded area will also become visible. This spell does not reveal illusions or enable the caster to see through physical objects. Magic resistance does not affect this spell.~
 END
 
 
@@ -86,6 +107,17 @@ LAF wizard_to_priest_spell
 	STR_VAR
 		source_file = SPWI210
 		destination_file = SPPR224
+		description = ~Resist Fear
+Level: 2
+School: Abjuration
+Range: Long
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 30' radius
+Saving Throw: None
+
+The priest instills courage in allies, raising their morale to its highest. If the recipients are affected by magical fear, this is negated. In addition, the recipients are protected from magical fear for the duration of the spell.
+~
 END
 
 

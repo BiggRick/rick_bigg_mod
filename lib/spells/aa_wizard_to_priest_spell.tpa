@@ -9,6 +9,7 @@ DEFINE_ACTION_FUNCTION wizard_to_priest_spell
 	STR_VAR
 		source_file = ~~
 		destination_file = ~~
+		description = ~~
 BEGIN
 		// record source_file -> destination_file in the global rbm_spell_map (one-to-many)
 	APPEND_OUTER ~weidu_external/rick_bigg_mod/workspace/spell_map.2da~ ~ROW %source_file% %destination_file%~ UNLESS ~ %source_file% %destination_file%\b~
@@ -22,6 +23,10 @@ BEGIN
 						(( NOT good     ) ? BIT2  : 0) BOR
 						(( NOT neutral  ) ? BIT3  : 0) BOR
 						(( NOT evil     ) ? BIT1  : 0)
+
+		PATCH_IF ~%description%~ STRING_COMPARE_CASE ~~ BEGIN
+			SAY_EVALUATED UNIDENTIFIED_DESC ~%description%~
+		END
 
 		GET_OFFSET_ARRAY ab_array SPL_V10_HEADERS
 		PHP_EACH ab_array AS int => ab_off BEGIN

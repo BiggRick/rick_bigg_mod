@@ -1,0 +1,365 @@
+//CHAOTIC COMMANDS - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR508.spl" "override"
+	SAY NAME1 "Chaotic Commands"
+	SAY UNIDENTIFIED_DESC 
+"Chaotic Commands
+Level: 5
+School: Abjuration
+Range: Touch
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: None
+
+While under the effects of this spell, the recipient becomes immune to magical commands. Charm, Command, Confusion, Domination, Hold, and Sleep are all spells that fit into this category. This spell also protects from psionic mind attacks such as a mind flayer's Psionic Blast, but it will not confer complete immunity to psionics. This effect will last for the duration of the spell or until dispelled.
+"
+
+
+
+//FLAME STRIKE - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR503.spl" "override"
+	SAY NAME1 "Flame Strike"
+	SAY UNIDENTIFIED_DESC 
+"Flame Strike
+Level: 5
+School: Invocation
+Range: Long
+Duration: Instant
+Casting Time: 5
+Area of Effect: Target, and enemies within 5'
+Saving Throw: Breath half
+
+Upon casting this spell, a vertical column of fire roars downward, striking a victim selected by the caster, along with every creature within 5 feet of the target. Those who fail on their saving throw vs. breath at -4 sustain 1d6 points of fire damage per level of the caster (up to a maximum of 15d6), and those who succeed receive half damage.
+"
+
+
+
+//LESSER RESTORATION - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR531.spl" "override"
+	SAY NAME1 "Lesser Restoration"
+	SAY UNIDENTIFIED_DESC 
+"Lesser Restoration
+Level: 5
+School: Necromancy
+Range: Touch
+Duration: Permanent
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: None
+
+When this spell is cast, the life energy level of the recipient is raised. This reverses any previous life energy level drain of the creature by a force or monster.
+"
+
+
+
+//MAGIC RESISTANCE - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR509.spl" "override"
+	SAY NAME1 "Magic Resistance"
+	SAY UNIDENTIFIED_DESC 
+"Magic Resistance
+Level: 5
+School: Abjuration
+Range: Touch
+Duration: 1 turn
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: None
+
+Upon the casting of this spell, the recipient's resistance to all forms of magic is increased by 2% per level of the priest, up to a maximum bonus of 40% at 20th level. This effect will last for the duration of the spell or until dispelled. Multiple castings of this spell are not cumulative.
+"
+
+
+
+//UNFAILING ENDURANCE - C+D //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR532.spl" "override"
+	SAY NAME1 "Unfailing Endurance"
+	SAY UNIDENTIFIED_DESC 
+"Unfailing Endurance
+Level: 4
+School: Necromancy
+Range: Personal
+Duration: Instant
+Casting Time: 5
+Area of Effect: Sight
+Saving Throw: None
+
+This spell restores the stamina of the caster and any allies within sight, eliminating any fatigue.
+"
+
+
+
+//CHAMPION'S STRENGTH - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR507.spl" "override"
+	SAY NAME1 "Champion's Strength"
+	SAY UNIDENTIFIED_DESC 
+"Champion's Strength
+Level: 5
+School: Transmutation
+Range: Medium
+Duration: 1 turn
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: None
+
+When this spell is cast, the priest draws on the power of his god and lends it to the target creature, in effect creating a champion. The target gains a bonus to strength, dexterity, and constitution scores of 3 (4 at 12th, 5 at 14th). The effect lasts for 1 turn or until dispelled. This spell is not cumulative with itself or with other similar spells.
+"
+
+
+
+//GREATER COMMAND - C //
+COPY "weidu_external/rick_bigg_mod/workspace/spell/SPPR512.spl" "override"
+	SAY NAME1 "Greater Command"
+	SAY UNIDENTIFIED_DESC 
+"Greater Command
+Level: 5
+School: Enchantment
+Range: Long
+Duration: 1 turn
+Casting Time: 1
+Area of Effect: Target, and enemies within 20'
+Saving Throw: Special
+
+As with the first level spell Command, this spell enables the priest to command other creatures to lie down and take no action (sleep), but the effects of this spell last up to 10 rounds, and every enemy within 20 feet of the target is affected (save vs. spell at -2 negates). At the start of each round after the first, those affected get another save to attempt to break free from the spell. When the spell duration expires, any creatures still sleeping will awaken.
+"
+
+
+
+// MASS CAUSE WOUNDS - C //
+COPY ~weidu_external/rick_bigg_mod/workspace/spell/SPPR530.SPL~ ~override~
+SAY NAME1 "Mass Cause Light Wounds"
+SAY UNIDENTIFIED_DESC "Mass Light Wounds
+Level: 5
+School: Necromancy
+Range: Personal
+Duration: Instant
+Casting Time: 5
+Area of Effect: 15' radius
+Saving Throw: 1/2
+
+By casting this spell, the priest deals 1d8 + 1/level points of damage to nearby enemies. A successful Save vs. Spell at -2 halves the damage. This spell has no effect on undead and constructs."
+
+
+
+// RECITATION - C //
+COPY ~weidu_external/rick_bigg_mod/workspace/spell/SPPR533.SPL~ ~override~
+SAY NAME1 "Recitation"
+SAY UNIDENTIFIED_DESC "Recitation
+Level: 4
+School: Enchantment
+Range: Long
+Duration: 5 turns
+Casting Time: 5
+Area of Effect: 30' radius
+Saving Throw: None
+
+By reciting a sacred passage or declaration, the priest invokes <PRO_HISHER> deity's blessing upon <PRO_HIMHER>self and <PRO_HISHER> allies. The priest's allies gain a +3 bonus to their attack rolls, damage and morale; the effects are not cumulative with itself or with the Bless spell."
+
+
+
+
+
+
+// ANIMAL RAGE - D //
+COPY ~weidu_external/rick_bigg_mod/workspace/spell/SPPR529.SPL~ ~override~
+SAY NAME1 "Animal Rage"
+SAY UNIDENTIFIED_DESC "Animal Rage
+Level: 5
+School: Transmutation
+Range: Personal
+Duration: 1 turn
+Casting Time: 1
+Area of Effect: Caster
+Saving Throw: None
+
+This spell imbues the druid with animal ferocity. The caster gains a +2 THAC0 and Damage bonus (melee only), one extra attack per round, 15 extra Hit Points and 10% extra resistance to physical damage. The druid, however, must be very careful to cast this spell, as it will transform the druid into their Ursine Form (with all related bonuses), with no way of returning to their natural form for the duration of the spell; once the spell ends, the Druid can stay in Ursine Form or return to natural form. This spell does not consume a daily usage of Ursine Form.
+"
+
+
+
+
+
+
+
+//CONJURE LESSER ELEMENTAL - D //
+COPY ~weidu_external/rick_bigg_mod/workspace/spell/SPPR534.SPL~ ~override~
+SAY NAME1 "Conjure Lesser Elemental"
+SAY UNIDENTIFIED_DESC "Conjure Lesser Elemental
+Level: 5
+School: Conjuration
+Range: Medium
+Duration: 3 turns
+Casting Time: 5
+Area of Effect: Special
+Saving Throw: None
+
+Upon casting Conjure Lesser Elemental, the caster chooses an element and opens a special gate to the relative Plane, and an elemental is summoned to the vicinity of the spellcaster. The elemental serves the caster's every whim until banished back to its home plane, the spell duration expires, or upon the elemental's death.
+
+Lesser Air Elemental (8 Hit Dice):
+STR 14, DEX 17, CON 16, INT 6, WIS 11, CHA 11;  AL Neutral
+HP 80, AC 0, THAC0 8, Saving Throws 10/12/11/11/13
+3 Attacks Per Round, 1d6+2 Piercing Damage (Fist +2)
+Special Qualities:
+Immune to normal weapons
+Immune to hold, poison, sleep, & stun effects
+Slashing, Crushing, & Piercing Resistance 20%; Missile Resistance 60%
+
+
+Lesser Earth Elemental (8 Hit Dice):
+STR 19, DEX 8, CON 18, INT 6, WIS 11, CHA 11;  AL Neutral
+HP 96, AC 4, THAC0 8, Saving Throws 10/12/11/11/13
+2 Attacks Per Round, 2d6+9 Crushing Damage (Fist +2)
+Special Qualities:
+Immune to normal weapons
+Immune to hold, poison, polymorph, sleep, & stun effects
+Slashing, Piercing, & Missile Resistance 40%
+
+
+Lesser Fire Elemental (8 Hit Dice):
+STR 14, DEX 16, CON 16, INT 6, WIS 11, CHA 11;  AL Neutral
+HP 80, AC 2, THAC0 10, Saving Throws 10/12/11/11/13
+2 Attacks Per Round, 2d4+2 Slashing +2d4 Fire Damage (Fist +2)
+Special Qualities:
+Immune to normal weapons
+Immune to hold, poison, polymorph, sleep, & stun effects
+Fire Resistance 100%
+Slashing, Crushing, Piercing, & Missile Resistance 20%
+
+
+Lesser Water Elemental (8 Hit Dice):
+STR 10, DEX 17, CON 16, INT 6, WIS 11, CHA 11;  AL Neutral
+HP 64, AC 2, THAC0 10, Saving Throws 10/12/11/11/13
+2 Attacks Per Round, 2d4+2 Missile +1d6 Magic Damage (Wave +2)
+Special Qualities:
+Immune to normal weapons
+Immune to hold, poison, polymorph, sleep, & stun effects
+Magic Damage Resistance 100%
+Slashing, Crushing, & Piercing Resistance 20%; Missile Resistance 60%
+
+"
+
+
+
+
+
+
+
+//CONJURE LESSER AIR ELEMENTAL - D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 0
+		druid = 0
+		good = 0
+		neutral = 0
+		evil = 0
+		casting_speed = 5
+	STR_VAR
+		source_file = SPWI520
+		destination_file = SPPR551
+END
+
+
+
+
+
+//CONJURE LESSER EARTH ELEMENTAL - D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 0
+		druid = 0
+		good = 0
+		neutral = 0
+		evil = 0
+		casting_speed = 5
+	STR_VAR
+		source_file = SPWI521
+		destination_file = SPPR552
+END
+
+
+
+
+
+//CONJURE LESSER FIRE ELEMENTAL - D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 0
+		druid = 0
+		good = 0
+		neutral = 0
+		evil = 0
+		casting_speed = 5
+	STR_VAR
+		source_file = SPWI516
+		destination_file = SPPR553
+END
+
+
+
+
+
+//CONJURE LESSER WATER ELEMENTAL - D //
+LAF wizard_to_priest_spell
+	INT_VAR
+		cleric = 0
+		druid = 0
+		good = 0
+		neutral = 0
+		evil = 0
+		casting_speed = 5
+	STR_VAR
+		source_file = SPWI526
+		destination_file = SPPR554
+END
+
+
+
+//INSECT PLAGUE - D //
+COPY ~weidu_external/rick_bigg_mod/workspace/spell/SPPR517.SPL~ ~override~
+SAY NAME1 "Insect Plague"
+SAY UNIDENTIFIED_DESC "Insect Plague
+Level: 5
+School: Conjuration
+Range: Long
+Duration: 6 rounds
+Casting Time: 5
+Area of Effect: Target, and enemies within 30'
+Saving Throw: Special
+
+When this spell is cast, a mass of creeping, hopping, and flying insects gather and swarm, first attacking the target, and then moving on to all enemies of the caster within the spell's radius.
+
+For the duration of the spell, those affected fight with a -2 penalty to attack rolls and armor class. In addition, each round the victims suffer 2d3 points of damage from insect bites and have a 100% chance of spell failure. If a successful save vs. breath at -2 is made, the target manages to avoid most of the swarm, reducing damage from bites by half and completely negating the spell failure penalty. Magic resistance does not affect this spell.
+"
+
+
+
+//PIXIE DUST - D //
+COPY ~weidu_external/rick_bigg_mod/workspace/spell/SPPR515.SPL~ ~override~
+SAY NAME1 "Pixie Dust"
+SAY UNIDENTIFIED_DESC "Pixie Dust
+Level: 5
+School: Conjuration
+Range: Personal
+Duration: 1 turn
+Casting Time: 5
+Area of Effect: 30' radius
+Saving Throw: None
+
+This spell creates a handful of pixie dust that the caster can toss into the air. Allies covered by the dust become invisible and blurred (as per the Blur spell, granting a +2 bonus to AC and saves vs. Breath) for 1 turn.
+"
+
+
+
+//THORN SPRAY - D //
+COPY ~weidu_external/rick_bigg_mod/workspace/spell/SPPR535.SPL~ ~override~
+SAY NAME1 "Thorn Spray"
+SAY UNIDENTIFIED_DESC "Thorn Spray
+Level: 4
+School: Conjuration
+Range: 30 ft.
+Duration: Instant
+Casting Time: 5
+Area of Effect: 17-ft. cone with 90-deg. arc
+Saving Throw: Breath halves
+
+By means of this spell, the caster can cause a spray of barbs, spikes, thorns, and spines to spring forth from <PRO_HISHER> hand. The thorn spray covers a 17-ft.-long cone, inflicting 15d4 points of piercing damage to all creatures within the area of effect. Targets are entitles to a save vs. breath at -2 to take half damage, while magic resistance offers no protection.
+"
