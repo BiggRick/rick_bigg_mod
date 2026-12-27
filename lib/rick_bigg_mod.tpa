@@ -63,4 +63,4 @@ END
 
 
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/item_rules.tpa~ LAM ~rbm_include~
-// OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/weaponproficiencies.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/weaponproficiencies.tpa~ LAM ~rbm_include~

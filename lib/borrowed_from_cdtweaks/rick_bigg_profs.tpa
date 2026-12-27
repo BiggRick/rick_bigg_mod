@@ -272,9 +272,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_96_name = RESOLVE_STR_REF(~Large Sword~)
 			SET cd_96_desc = RESOLVE_STR_REF(~LARGE SWORDS: This weapon class allows the character to use bastard swords and long swords. Only fighters, rangers and paladins can wield bastard swords, unless they are a gnome or halfling. Thieves can backstab with long swords.
 
@@ -284,9 +282,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_97_name = RESOLVE_STR_REF(~Curved Sword~)
 			SET cd_97_desc = RESOLVE_STR_REF(~CURVED SWORDS: This weapon class allows the character to use scimitars and katanas.
 
@@ -296,9 +292,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_98_name = RESOLVE_STR_REF(~Two Handed Swords~)
 			SET cd_98_desc = RESOLVE_STR_REF(~TWO HANDED SWORDS: This weapon class allows the character to use two handed swords. *IMPORTANT*: gnomes and halflings and choose this category but they are unable to wield any such weapons.
 
@@ -308,9 +302,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_99_name = RESOLVE_STR_REF(~Polearms~)
 			SET cd_99_desc = RESOLVE_STR_REF(~POLEARMS: This weapon class allows the character to use spears and halberds. Only fighters, rangers and paladins can wield halberds, unless they are a gnome or halfling.
 
@@ -320,9 +312,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_100_name = RESOLVE_STR_REF(~Staves~)
 			SET cd_100_desc = RESOLVE_STR_REF(~STAVES: This weapon class allows the character to use staves.
 
@@ -332,9 +322,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_101_name = RESOLVE_STR_REF(~Maces~)
 			SET cd_101_desc = RESOLVE_STR_REF(~MACES: This weapon class allows the character to use clubs, maces and morning stars. Druids and thieves can choose this category, but are restricted to clubs only. Bards cannot wield morning stars.
 
@@ -344,9 +332,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_102_name = RESOLVE_STR_REF(~Warhammers~)
 			SET cd_102_desc = RESOLVE_STR_REF(~WARHAMMERS: This weapon class allows the character to use warhammers.
 
@@ -356,9 +342,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_103_name = RESOLVE_STR_REF(~Flails~)
 			SET cd_103_desc = RESOLVE_STR_REF(~FLAILS: This weapon class allows the character to use flails.
 
@@ -368,9 +352,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_104_name = RESOLVE_STR_REF(~Axes~)
 			SET cd_104_desc = RESOLVE_STR_REF(~AXES: This weapon class allows the character to use axes and throwing axes.
 
@@ -380,9 +362,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_105_name = RESOLVE_STR_REF(~Bows~)
 			SET cd_105_desc = RESOLVE_STR_REF(~BOWS: This weapon class allows the character to use shortbows, longbows and composite longbows. Thieves, druids, gnomes and halflings can choose this category, but are restricted to shortbows only. Only fighters, rangers and paladins can wield composite longbows.
 
@@ -392,9 +372,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_106_name = RESOLVE_STR_REF(~Crossbows~)
 			SET cd_106_desc = RESOLVE_STR_REF(~CROSSBOWS: This weapon class allows the character to use light and heavy crossbows. Only fighters, rangers and paladins can wield heavy crossbows.
 
@@ -404,9 +382,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			SET cd_107_name = RESOLVE_STR_REF(~Missile weapons~)
 			SET cd_107_desc = RESOLVE_STR_REF(~MISSILE WEAPONS: This weapon class allows the character to use darts and slings.
 
@@ -416,9 +392,7 @@ ACTION_FOR_EACH file IN weapprof racethac BEGIN
 
 <DOTS3>
 
-<DOTS4>
-
-<DOTS5>~)
+<DOTS4>~)
 			PATCH_IF (col_start = 4) BEGIN // descript updates only needed for weapprof
 				FOR (row = (skip_rows + 1) ; row < (skip_rows + 7) ; ++row) BEGIN // eliminate first profs
 					SET_2DA_ENTRY row 2 col_num 0 // ref

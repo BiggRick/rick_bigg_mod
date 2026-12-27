@@ -1,4 +1,9 @@
 
+STRING_SET 32116 ~Proficient (1 slot): The character can use the weapon with no penalties, and (for warriors only) gain an extra 1/2 attack per round with the selected weapon.~
+STRING_SET 32117 ~Specialized (2 slots): The character receives +1 to hit, +2 to damage, and (for warriors only) an extra 1/2 attack per round with the selected weapon at 1st and 5th level (total 1 extra attack).~
+STRING_SET 32118 ~Expert (3 slots): The character receives +3 to hit, +3 to damage, and (for warriors only) an extra 1/2 attack per round with the selected weapon at 1st, 5th and 10th level (total 1 and half extra attacks).~
+STRING_SET 32119 ~Master (4 slots): The character receives +3 to hit, +5 to damage, and (for warriors only) an extra 1/2 attack per round with the selected weapon at 1st, 5th, 10th and 15th level (total 2 extra attacks).~
+
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/borrowed_from_cdtweaks/profs_racethac.tpa~ LAM ~rbm_include~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/borrowed_from_cdtweaks/profs_common.tpa~ LAM ~rbm_include~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/borrowed_from_cdtweaks/rick_bigg_profs.tpa~ LAM ~rbm_include~
