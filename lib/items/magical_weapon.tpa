@@ -36,3 +36,7 @@ COPY "weidu_external/rick_bigg_mod/workspace/items/GBERRY4.itm" "override"
 	SAY NAME2 "Goodberry"
 	SAY UNIDENTIFIED_DESC "Created by the Goodberry spell, this simple-looking berry will heal 1d4+5 point of damage."
 	
+COPY "weidu_external/rick_bigg_mod/workspace/items/SMCUDGE.itm" "override"
+	SAY NAME1 "Star Metal Cudgel +4"
+	SAY NAME2 "Star Metal Cudgel +4"
+	
