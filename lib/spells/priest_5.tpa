@@ -333,7 +333,7 @@ For the duration of the spell, those affected fight with a -2 penalty to attack 
 
 
 //PIXIE DUST - D //
-COPY ~weidu_external/rick_bigg_mod/workspace/spell/SPPR515.SPL~ ~override~
+COPY ~weidu_external/rick_bigg_mod/workspace/spell/SPPR516.SPL~ ~override~
 SAY NAME1 "Pixie Dust"
 SAY UNIDENTIFIED_DESC "Pixie Dust
 Level: 5

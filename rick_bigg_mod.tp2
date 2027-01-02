@@ -124,6 +124,15 @@ OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/spells/aa_duplicate_spe
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/spells/aa_wizard_to_priest_spell.tpa~ LAM ~rbm_include~
 OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/poc/test_spell_map_asserts.tpa~ LAM ~rbm_include~
 
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+BEGIN ~Test weapprof patch~
+DESIGNATED 304
+
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/weapprof.tpa~ LAM ~rbm_include~
+OUTER_TEXT_SPRINT rbm_file_to_include ~rick_bigg_mod/lib/poc/weapprof_asserts.tpa~ LAM ~rbm_include~
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 BEGIN ~List EFF files~

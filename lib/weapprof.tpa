@@ -1,0 +1,38 @@
+ACTION_CLEAR_ARRAY rbm_weapprof_source_data
+COPY ~rick_bigg_mod/2da/weapprof.2da~ ~weidu_external/rick_bigg_mod/workspace/rbm_weapprof_source.2da~
+	READ_2DA_ENTRIES_NOW rbm_weapprof_source 29
+	FOR (rbm_weapprof_source_row = 1; rbm_weapprof_source_row < rbm_weapprof_source; rbm_weapprof_source_row += 1) BEGIN
+		READ_2DA_ENTRY_FORMER rbm_weapprof_source rbm_weapprof_source_row 0 rbm_weapprof_proficiency_id
+		TO_UPPER rbm_weapprof_proficiency_id
+
+		FOR (rbm_weapprof_source_column = 0; rbm_weapprof_source_column < 29; rbm_weapprof_source_column += 1) BEGIN
+			READ_2DA_ENTRY_FORMER rbm_weapprof_source 0 rbm_weapprof_source_column rbm_weapprof_class
+			TO_UPPER rbm_weapprof_class
+			READ_2DA_ENTRY_FORMER rbm_weapprof_source rbm_weapprof_source_row (rbm_weapprof_source_column + 1) rbm_weapprof_value
+			SPRINT $rbm_weapprof_source_data(~%rbm_weapprof_proficiency_id%~ ~%rbm_weapprof_class%~) ~%rbm_weapprof_value%~
+		END
+	END
+BUT_ONLY
+
+COPY_EXISTING ~weapprof.2da~ ~override~
+	READ_2DA_ENTRIES_NOW rbm_weapprof_override 4
+	SET rbm_weapprof_header_columns = EVALUATE_BUFFER ~%rbm_weapprof_override_columns_row_0%~
+
+	FOR (rbm_weapprof_override_row = 1; rbm_weapprof_override_row < rbm_weapprof_override; rbm_weapprof_override_row += 1) BEGIN
+		READ_2DA_ENTRY_FORMER rbm_weapprof_override rbm_weapprof_override_row 0 rbm_weapprof_proficiency_id
+		TO_UPPER rbm_weapprof_proficiency_id
+		SET rbm_weapprof_row_columns = EVALUATE_BUFFER ~%rbm_weapprof_override_columns_row_%rbm_weapprof_override_row%%~
+
+		FOR (rbm_weapprof_override_column = 0; rbm_weapprof_override_column < rbm_weapprof_header_columns && (rbm_weapprof_override_column + 1) < rbm_weapprof_row_columns; rbm_weapprof_override_column += 1) BEGIN
+			READ_2DA_ENTRY_FORMER rbm_weapprof_override 0 rbm_weapprof_override_column rbm_weapprof_class
+			TO_UPPER rbm_weapprof_class
+
+			PATCH_IF VARIABLE_IS_SET $rbm_weapprof_source_data(~%rbm_weapprof_proficiency_id%~ ~%rbm_weapprof_class%~) BEGIN
+				SPRINT rbm_weapprof_value $rbm_weapprof_source_data(~%rbm_weapprof_proficiency_id%~ ~%rbm_weapprof_class%~)
+				SET_2DA_ENTRY_LATER rbm_weapprof_write rbm_weapprof_override_row (rbm_weapprof_override_column + 1) ~%rbm_weapprof_value%~
+			END
+		END
+	END
+
+	SET_2DA_ENTRIES_NOW rbm_weapprof_write 4
+BUT_ONLY

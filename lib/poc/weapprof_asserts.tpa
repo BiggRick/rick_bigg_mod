@@ -1,0 +1,60 @@
+ACTION_CLEAR_ARRAY rbm_test_weapprof_source_data
+COPY ~rick_bigg_mod/2da/weapprof.2da~ ~weidu_external/rick_bigg_mod/workspace/rbm_test_weapprof_source.2da~
+	READ_2DA_ENTRIES_NOW rbm_test_weapprof_source 29
+	FOR (rbm_test_source_row = 1; rbm_test_source_row < rbm_test_weapprof_source; rbm_test_source_row += 1) BEGIN
+		READ_2DA_ENTRY_FORMER rbm_test_weapprof_source rbm_test_source_row 0 rbm_test_proficiency_id
+		TO_UPPER rbm_test_proficiency_id
+
+		FOR (rbm_test_source_column = 0; rbm_test_source_column < 29; rbm_test_source_column += 1) BEGIN
+			READ_2DA_ENTRY_FORMER rbm_test_weapprof_source 0 rbm_test_source_column rbm_test_class
+			TO_UPPER rbm_test_class
+			READ_2DA_ENTRY_FORMER rbm_test_weapprof_source rbm_test_source_row (rbm_test_source_column + 1) rbm_test_value
+			SPRINT $rbm_test_weapprof_source_data(~%rbm_test_proficiency_id%~ ~%rbm_test_class%~) ~%rbm_test_value%~
+		END
+	END
+BUT_ONLY
+
+COPY_EXISTING ~weapprof.2da~ ~weidu_external/rick_bigg_mod/workspace/rbm_test_weapprof_actual.2da~
+	READ_2DA_ENTRIES_NOW rbm_test_weapprof_actual 4
+	SET rbm_test_weapprof_header_columns = EVALUATE_BUFFER ~%rbm_test_weapprof_actual_columns_row_0%~
+	SET rbm_test_weapprof_shared_cells = 0
+	SET rbm_test_weapprof_expected_cell = 0
+
+	FOR (rbm_test_override_row = 1; rbm_test_override_row < rbm_test_weapprof_actual; rbm_test_override_row += 1) BEGIN
+		READ_2DA_ENTRY_FORMER rbm_test_weapprof_actual rbm_test_override_row 0 rbm_test_proficiency_id
+		TO_UPPER rbm_test_proficiency_id
+		SET rbm_test_weapprof_row_columns = EVALUATE_BUFFER ~%rbm_test_weapprof_actual_columns_row_%rbm_test_override_row%%~
+
+		FOR (rbm_test_override_column = 0; rbm_test_override_column < rbm_test_weapprof_header_columns && (rbm_test_override_column + 1) < rbm_test_weapprof_row_columns; rbm_test_override_column += 1) BEGIN
+			READ_2DA_ENTRY_FORMER rbm_test_weapprof_actual 0 rbm_test_override_column rbm_test_class
+			TO_UPPER rbm_test_class
+
+			PATCH_IF VARIABLE_IS_SET $rbm_test_weapprof_source_data(~%rbm_test_proficiency_id%~ ~%rbm_test_class%~) BEGIN
+				READ_2DA_ENTRY_FORMER rbm_test_weapprof_actual rbm_test_override_row (rbm_test_override_column + 1) rbm_test_actual_value
+				SPRINT rbm_test_expected_value $rbm_test_weapprof_source_data(~%rbm_test_proficiency_id%~ ~%rbm_test_class%~)
+				rbm_test_weapprof_shared_cells += 1
+
+				PATCH_IF "%rbm_test_actual_value%" STRING_COMPARE_CASE "%rbm_test_expected_value%" BEGIN
+					PATCH_FAIL ~weapprof.2da: %rbm_test_proficiency_id% / %rbm_test_class% is %rbm_test_actual_value%; expected %rbm_test_expected_value%.~
+				END
+
+				PATCH_IF "%rbm_test_proficiency_id%" STRING_EQUAL_CASE ~WARHAMMER~ &&
+					"%rbm_test_class%" STRING_EQUAL_CASE ~FIGHTER~ BEGIN
+					PATCH_IF "%rbm_test_actual_value%" STRING_COMPARE_CASE ~4~ BEGIN
+						PATCH_FAIL ~weapprof.2da: WARHAMMER / FIGHTER should be 4.~
+					END
+					rbm_test_weapprof_expected_cell = 1
+				END
+			END
+		END
+	END
+
+	PATCH_IF rbm_test_weapprof_shared_cells = 0 BEGIN
+		PATCH_FAIL ~weapprof.2da: no shared proficiency/class cells were checked.~
+	END
+	PATCH_IF NOT rbm_test_weapprof_expected_cell BEGIN
+		PATCH_FAIL ~weapprof.2da: WARHAMMER / FIGHTER was not checked.~
+	END
+BUT_ONLY
+
+PRINT ~weapprof.2da tests passed~
